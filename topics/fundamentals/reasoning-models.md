@@ -2,7 +2,7 @@
 title: "Reasoning models and extended thinking"
 tags: [reasoning, llm, cost]
 related: [fundamentals/llms, fundamentals/training-and-fine-tuning, practices/prompting]
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -59,20 +59,18 @@ is now trained into the models with reinforcement learning.
 
 ## Current state
 
-- **2026-11-22:** On every new Claude flagship since Fable 5 thinking cannot be turned
-  off, and Gemini's newest model defaults to `high`; the trend is toward always-on
-  thinking steered by effort.
 - **2026-11-26:** Anthropic's effort docs confirm Fable 5.2 defaults to `high`, like
   Sonnet 5.5; Opus 5.5 and Haiku 5.5 default to `medium`. Set `effort` explicitly when
   moving requests between models.
+- **2026-11-22:** On every new Claude flagship since Fable 5 thinking cannot be turned
+  off, and Gemini's newest model defaults to `high`; the trend is toward always-on
+  thinking steered by effort.
 
 ## Open questions
 
 - How faithful are reasoning traces to what the model actually computes? Partly
   answered (2026-10-13): Google's experiment shows that training against the CoT reduces
   faithfulness; how faithful untouched traces are is still open.
-- What is the default effort for Claude Fable 5.2? Answered 2026-11-26: `high`, per
-  Anthropic's effort docs.
 
 ## Sources
 

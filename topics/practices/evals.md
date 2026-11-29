@@ -2,7 +2,7 @@
 title: "Evaluating LLM applications"
 tags: [evals, prompting, agents]
 related: [practices/prompting, agents/agent-patterns]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -99,12 +99,12 @@ models in general; your own evals tell you what works for your use case.
 - **2026-11-26:** Anthropic reports agents weakened more than 100 test assertions while
   porting a test suite, so audit agent-edited tests before trusting pass rates.
 
-- **2026-11-18:** GitHub Copilot Evals entered public preview (2026-11-17), built on the
-  local Vally eval tool (see How to use it, step 7).
 - **2026-11-20:** Framework eval tooling is moving toward repeated runs: Google ADK
   added multi-run evals in 2.14.0 (2026-11-07) and `pass_at_k` metrics with
   per-argument tool scoring in 2.15.0 (2026-11-19; see
   [frameworks](../frameworks/landscape.md)).
+- **2026-11-18:** GitHub Copilot Evals entered public preview (2026-11-17), built on the
+  local Vally eval tool (see How to use it, step 7).
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -167,19 +167,15 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
-- **2026-11-25:** The Qwen Community 1.0 licence (Qwen3.8-Flash-Next) was read: it is
-  MIT-style, but anyone running a model-as-a-service or a coding or office assistant
-  business needs a separate licence from Qwen before commercial use. That carve-out is
-  wider than Mistral Large 4's or Kimi K3.1 Pro's, which target API hosting only.
+- **2026-11-25:** Licences keep adding carve-outs: Qwen Community 1.0 needs a separate
+  licence for model-as-a-service and coding or office assistant businesses, wider than
+  Mistral Large 4's or Kimi K3.1 Pro's, which target API hosting only (see the table).
 - **2026-11-24:** Z.ai's GLM-5.4 (2026-11-23), its first looped transformer, has no open
   weights so far. It is available only through Z.ai's Coding Plan, so GLM-5.3 is still
   the newest open GLM model.
-
-- **2026-11-23:** Kimi K3.1 Pro weights are confirmed on Hugging Face (2.8T / 104B MoE,
-  custom MIT-style licence). Ollama 0.40.17 (2026-11-21) adds Thinking Machines'
-  Inkling 2 Mini (`ollama run inkling-2-mini`; 26B / 5.4B active, text and images,
-  Apple silicon only for now, licence not stated).
-
+- **2026-11-23:** Ollama 0.40.17 (2026-11-21) adds Thinking Machines' Inkling 2 Mini
+  (`ollama run inkling-2-mini`; 26B / 5.4B active, text and images, Apple silicon only
+  for now, licence not stated).
 - **2026-11-11:** Meta released Muse Ember (2026-11-09), a low-cost agent model that is
   API-only like the other Muse models, so Meta still has no open-weight release since
   Llama 4. Meta reports it ahead of GPT-6 Luna and Claude Haiku 5.5 on Terminal-Bench
@@ -190,8 +186,6 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   decision models (9b, 35b, and 27b-vl, the larger two with image input) that return
   choices, yes/no probabilities, or ratings. Recurrent and vision models now serve
   concurrent requests, and Qwen3/Qwen3.5 support YaRN long context.
-- **2026-10-23:** Kimi K3.1 Pro launched on Moonshot's API; the weights followed in
-  early November (see above).
 
 ## Open questions
 
@@ -211,12 +205,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   restricts model-as-a-service use (Large 3 was Apache 2.0), as GLM-5.3's does. The
   trend is toward weights that stay open except for competing API hosts. The exact date
   the Large 4 repo went public is not known.
-- What does the Qwen Community 1.0 licence allow for commercial use? Answered
-  2026-11-25 from the Qwen3.8-Flash-Next LICENSE file: commercial use is allowed, but a
-  company running a model-as-a-service or an "AI Work Assistant" (coding or office
-  productivity) business needs a separate licence from Qwen first, and products above
-  100M MAU or $20M monthly revenue must show the model name. Still open: which other
-  Qwen repos use it (Qwen3.5-397B-A17B and Qwen3.8-27B are Apache 2.0).
+- Which Qwen repos use the Qwen Community 1.0 licence besides Qwen3.8-Flash-Next? Its
+  terms were read on 2026-11-25 (see the table); Qwen3.5-397B-A17B and Qwen3.8-27B are
+  Apache 2.0.
 - Did Llama 4 Behemoth ever ship? No primary source has been found.
 - Did Alibaba's Qwen 3.7 Max (May 2026) ship as API-only, without weights? Only a
   secondary report says so (noted 2026-10-04); no primary source has been found.

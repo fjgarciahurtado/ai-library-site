@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -43,7 +43,12 @@ the de facto standard, with official SDKs in many languages.
   to the server's own origin. No reference implementation or SDK support yet; the
   maintainers aim to stabilise it by the end of 2026.
 - **MCP Apps:** servers can render interactive HTML UIs in a sandboxed iframe. Since VS
-  Code 1.145 (2026-11-04), MCP apps can also register tools the model can call.
+  Code 1.145 (2026-11-04), MCP apps can also register tools the model can call, and
+  since 1.148 (2026-11-25) they can go fullscreen (editor area or Secondary Side Bar).
+- **Skills over MCP (SEP-2640):** servers can serve [skills](skills.md) as well as
+  tools. Claude Code 2.1.332 (2026-11-25, beta) loads them as `server:skill`, and VS
+  Code 1.148's Agent Host Protocol 1.1.0 can represent them, so two clients handle them
+  so far.
 - **Declaring servers as dependencies:** Microsoft's APM lists MCP servers by registry
   ID (for example `io.github.github/github-mcp-server`) in `apm.yml` next to skills,
   installs them into each supported agent, and checks them against an `apm-policy.yml`;
@@ -96,10 +101,13 @@ the de facto standard, with official SDKs in many languages.
   that need a secret; tool-list changes apply within a turn, and coordinated OAuth
   refresh is on by default. [Codex CLI 0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0)
   (2026-11-18) adds experimental support for identically named MCP servers across
-  environments.
+  environments. Since 0.172.0 (2026-11-24) optional stdio MCP servers start only on
+  their first tool call, and app tools can be approved one by one.
 - **Deferred loading:** the Gemini API's tool retrieval (preview, 2026-11-19) accepts
   `defer_loading` on remote MCP servers, so their schemas load only when needed (see
-  [tool use](../agents/tool-use.md)).
+  [tool use](../agents/tool-use.md)). Ollama 0.40.17 (2026-11-21) brings deferred tool
+  loading to `ollama launch claude`, so MCP tools do not fill a small local model's
+  context (see [coding agents](coding-agents.md)).
 - **Notable new servers (October 2026):** MCPtoCodeMode (MIT) puts all your MCP servers
   behind three tools (`search`, `describe`, `execute`); the model writes JavaScript that
   runs in a QuickJS sandbox with no network or filesystem, and the project claims about
@@ -161,7 +169,10 @@ the de facto standard, with official SDKs in many languages.
   background API calls), use Scrapling's MCP server: `pip install "scrapling[ai]"`,
   `scrapling install`, then `claude mcp add ScraplingServer "$(which scrapling-mcp)"`.
   Keep `main_content_only` on: it strips hidden text and zero-width characters that are
-  common prompt-injection carriers.
+  common prompt-injection carriers. For ready-made scrapers (search, maps, e-commerce,
+  social sites) as a hosted service, use the official Apify MCP server (MIT, v0.23.0,
+  2026-11-24): `claude mcp add apify "https://mcp.apify.com" -t http`, and limit its
+  tools with `?tools=...`. Apify runs are paid.
 - To give an agent current library docs, use Context7: `npx ctx7 setup --claude`
   installs a skill and CLI (no MCP needed), or add the remote MCP server
   `https://mcp.context7.com/mcp` with a bearer API key. Queries go to Upstash's hosted
@@ -188,23 +199,10 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
-- **2026-11-27:** VS Code 1.148 (2026-11-25) adds a fullscreen button for MCP Apps (editor
-  area or Secondary Side Bar), and its Agent Host Protocol 1.1.0 can represent skills
-  served over MCP (SEP-2640), so skills-over-MCP now has a second client after Claude
-  Code.
-- **2026-11-25:** MCP servers can now serve skills to Claude Code (2.1.332, beta; they
-  appear as `server:skill`). The official Apify MCP server (v0.23.0, 2026-11-24, MIT,
-  about 17.8k stars) gives agents the Apify Store's scrapers for search, maps,
-  e-commerce, and social sites: `claude mcp add apify "https://mcp.apify.com" -t http`,
-  and limit tools with `?tools=...`. The MCP blog marked two years of MCP on 2026-11-24
-  (anniversary post, no new features).
-- **2026-11-23:** Google published a reference setup for private Cloud Run MCP servers
-  behind Gemini Enterprise (2026-11-20), and Ollama 0.40.17 brings deferred MCP tool
-  loading to Claude Code sessions on local models (see
-  [coding agents](coding-agents.md)).
-
-- **2026-11-20:** Deferred tool loading for MCP servers is spreading across vendors
-  (Gemini API preview; see [tool use](../agents/tool-use.md)).
+- **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
+  and VS Code 1.148 is the second client (see Key concepts).
+- **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:
+  Gemini API (preview), Ollama 0.40.17, and Codex CLI 0.172.0 (see Deferred loading).
 - **2026-11-19:** GitHub Copilot connectors, including the eight added on 2026-11-18,
   are still in public preview. GitHub Copilot Evals (preview) can test MCP tools (see
   [evals](../practices/evals.md)).

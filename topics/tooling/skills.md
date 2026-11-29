@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -35,6 +35,11 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   updated, or loaded. `claude plugin validate` type-checks TypeScript hook modules
   (`--strict` fails on findings), and a plugin's `agent` setting is deprecated. Authors
   who rely on recent hook or mod features should add an `engines` range.
+- **Skills served by MCP servers:** since Claude Code 2.1.332 (2026-11-25, beta) an MCP
+  server can serve skills, shown as `server:skill`, so a team ships skills with its
+  tools from one server (SEP-2640). VS Code 1.148 (2026-11-25) lets extensions show them
+  too, making it the second client. The `PreSkillShellCommand` hook (2.1.332) fires
+  before a skill runs a shell command, a control point for third-party skills.
 - **Skills in unattended runs:** since Claude Code 2.1.325 (2026-11-13) scheduled tasks
   and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add
   `Skill(name)` to `permissions.allow` for unattended use.
@@ -151,7 +156,17 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 - **Code review as skills:** Alibaba's Open Code Review installs as skills
   (`npx skills add alibaba/open-code-review`). Its `open-code-review-delegate` skill
   lets the host agent run the review with OCR's file selection and rules, without a
-  separate API key (see [coding agents](coding-agents.md)).
+  separate API key (see [coding agents](coding-agents.md)). For security review,
+  Anthropic's Claude Security plugin (v0.13.0, 2026-11-24) adds an
+  `attack-surface-analysis` skill to its multi-agent scans
+  (`/plugin install claude-security@claude-plugins-official`; see
+  [security](../practices/security.md)).
+- **CI and framework packs:** joggernaut (MIT, 2026-11) has seven skills that diagnose
+  slow or flaky GitHub Actions CI, apply a fix, and measure it
+  (`/plugin marketplace add usejog/joggernaut`, then `/plugin install jog@joggernaut`).
+  The NestJS team ships six official skills for NestJS 12
+  (`npx @nestjs/skills add --agent claude`, or the `nestjs@nestjs` plugin), an example
+  of framework vendors publishing their own skills.
 
 ## How to use it
 
@@ -184,26 +199,13 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
-- **2026-11-27:** Two practical new skill packs. joggernaut (MIT, about 66 stars) has
-  seven skills that diagnose slow or flaky GitHub Actions CI, apply a fix, and measure
-  it; install with `/plugin marketplace add usejog/joggernaut` then
-  `/plugin install jog@joggernaut`. The NestJS team ships six official skills for NestJS
-  12 (`npx @nestjs/skills add --agent claude`, or the `nestjs@nestjs` plugin). VS Code
-  1.148 (2026-11-25) lets extensions represent skills served over MCP (SEP-2640), the
-  second client after Claude Code to handle them.
-- **2026-11-25:** Claude Code 2.1.332 (2026-11-25) can load skills served by MCP
-  servers (beta, shown as `server:skill`), so a team can ship skills alongside its tools
-  from one server. A new `PreSkillShellCommand` hook fires before a skill runs a shell
-  command, a control point for third-party skills. Anthropic's Claude Security plugin
-  v0.13.0 (2026-11-24) adds an `attack-surface-analysis` skill; install with
-  `/plugin install claude-security@claude-plugins-official`.
-- **2026-11-24:** open-artifact (formerly `baoyu-design`, Apache-2.0) had about 460
-  stars in its first week. It is one plugin and skill bundle for Claude Code, Codex,
-  Cursor, Copilot, and Antigravity that keeps artifacts as local files.
-- **2026-11-23:** diagram-design has about 70,400 stars (+3,000 in a week) and ships for
-  Claude Code, Codex, Copilot, Droid, and Pi from one repo. fast-anything gained about
-  2,200 stars in its first two days.
-
+- **2026-11-27:** Skills served over MCP (SEP-2640) now work in two clients, Claude
+  Code 2.1.332 (beta) and VS Code 1.148; expect more (see Skills served by MCP servers).
+- **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server
+  for several agents is becoming the norm: diagram-design (about 70,400 stars on
+  2026-11-23) ships for Claude Code, Codex, Copilot, Droid, and Pi, and open-artifact
+  (about 460 stars in its first week) for Claude Code, Codex, Cursor, Copilot, and
+  Antigravity.
 - **2026-11-18:** Copilot Evals for skills is a public preview (see How to use it).
 - **2026-11-17:** Copilot's plugin-only customization policy is new (see Discovery in
   Copilot); expect other vendors to add similar controls.

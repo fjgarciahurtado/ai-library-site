@@ -1,6 +1,6 @@
 ---
 title: "Claude API linked billing (beta): customers pay for usage in your app"
-url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections
+url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing
 archived:
 type: docs
 author: Anthropic

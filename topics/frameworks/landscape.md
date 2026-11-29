@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -30,8 +30,13 @@ now start from vendor SDKs and add a framework only when it clearly helps.
     nothing, or returns an invalid value blocks the action; connecting to an older CLI
     with the option set raises `CLIConnectionError`. TypeScript 0.3.317 also removed the
     `file_unchanged` Read result (breaking: a repeated Read now returns the content).
+    TypeScript 0.3.332 (2026-11-25) adds the `PreSkillShellCommand` hook and changes
+    `setPermissionMode()` to resolve with `{ mode }`.
   - OpenAI SDKs and the OpenAI Agents SDK (stable line still 0.x; 0.23 hardened
-    sandboxes, sessions, MCP, and realtime agents; 0.26 (2026-11-24) makes an input
+    sandboxes, sessions, MCP, and realtime agents; the 0.24 previews (`RunBudget`
+    limits, self-managed session storage, compaction hooks, A2A adapters, per-call tool
+    approvals, non-OpenAI model clients, realtime voice in sessions) shipped in the 0.2x
+    releases, with `Turn.get_result()` replacing `wait()`; 0.26 (2026-11-24) makes an input
     guardrail tripwire stop queued tools and changes Docker sandbox mounts). A 1.0 line
     is in GitHub-only alpha: 1.0.0-alpha.2 (2026-11-23) adds `ResumableSession`, which
     saves history and pending approvals together (Redis store supported), and
@@ -113,6 +118,16 @@ now start from vendor SDKs and add a framework only when it clearly helps.
     (`dynamic_agents`, `task_control`) durable under Temporal and DBOS, has `RepoContext`
     load nested per-directory instruction files (capped by `nested_max_chars`), and adds
     Claude Fable 5.2, Gemini 4 Carbon, and OpenAI `fast`/`ultrafast` service tiers.
+    2.71 (2026-11-18) packages coding-agent-style safeguards as capabilities (permission
+    rules for tools and shell, `Goal` for unattended runs, budget and limit reporting,
+    verification, `ToolBridge` for deferred tools). 2.74 (2026-11-24) wraps OpenAI's,
+    Anthropic's, and Google's computer-use tools behind one `ComputerTool` contract,
+    with `desktop=True` sandboxes and a Chrome DevTools Protocol browser, and fixes four
+    advisories in `PlaywrightBrowser` (upgrade if you use it). 2.76 (2026-11-26) lets
+    realtime voice sessions add or remove tools without reconnecting (`UpdateTools`),
+    lets Code Mode scripts return the final output, and adds desktop computer-use
+    sandboxes to Pax; breaking for exhaustive `RealtimeInput` matches, and
+    `FileSystem.read_file` offsets are now 1-indexed.
   - Vercel AI SDK: TypeScript toolkit for AI apps, UIs, and agents. Version 7
     (2026-06-25) adds per-tool approval policies, durable resumable runs
     (`WorkflowAgent`), layered timeouts, a portable sandbox abstraction, OpenTelemetry
@@ -165,33 +180,14 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
-- **2026-11-24:** OpenAI Agents SDK 0.26.0 is out (breaking for Docker sandbox mounts
-  and custom trace providers), and a 1.0 line has started as GitHub-only alphas
-  (1.0.0-alpha.2, 2026-11-23) with resumable sessions that survive pending approvals.
-  The 0.24 previews described below have shipped in the 0.2x releases.
-- **2026-11-27:** Pydantic AI 2.76.0 (2026-11-26) lets realtime voice sessions add or
-  remove tools without reconnecting (`UpdateTools`), lets Code Mode scripts return the
-  final output, and adds desktop computer-use sandboxes to Pax. Breaking for exhaustive
-  `RealtimeInput` matches; `FileSystem.read_file` offsets are now 1-indexed. The
-  `microsoft/agent-framework` releases feed returned 404 on 2026-11-27; the repo may
-  have moved (see Open questions).
-- **2026-11-25:** Pydantic AI 2.74.0 (2026-11-24) wraps OpenAI's, Anthropic's, and
-  Google's computer-use tools behind one `ComputerTool` contract, with `desktop=True`
-  sandboxes and a Chrome DevTools Protocol browser; upgrade if you use
-  `PlaywrightBrowser` (four security fixes). The Claude Agent SDK for TypeScript 0.3.332
-  (2026-11-25) adds the `PreSkillShellCommand` hook and changes `setPermissionMode()` to
-  resolve with `{ mode }`.
-- **2026-11-20:** Pydantic AI 2.71.0 (2026-11-18) packages coding-agent-style
-  safeguards as capabilities (permission rules for tools and shell, `Goal` for
-  unattended runs, budget and limit reporting, verification, `ToolBridge`); with
-  near-daily releases, expect the table row to go stale fast.
-- **2026-11-17:** OpenAI Agents SDK is still on previews of the next release (latest
-  0.24.0-alpha.8, 2026-11-16). Since alpha.6 they add `RunBudget` limits, self-managed
-  session storage, context and compaction hooks, A2A adapters, a strict default write
-  policy for new Environments, per-call tool approvals, non-OpenAI model clients
-  (LiteLLM, AnyLLM, custom), and realtime voice in sessions. Breaking changes include
-  `Turn.get_result()` replacing `wait()`; alpha.8 asks you to back up saved state and
-  replace bare `"*"` network rules. Expect these in the next stable release.
+- **2026-11-29:** The `microsoft/agent-framework` GitHub release pages still return 404
+  (feed on 2026-11-27, release page in the 2026-11-29 link check), and no move was
+  found, so the Microsoft row may be stale (see Open questions).
+- **2026-11-27:** Pydantic AI ships near-daily (2.71 to 2.76 in eight days, see Key
+  concepts); expect its table row to go stale fast.
+- **2026-11-24:** OpenAI Agents SDK has a 1.0 line in GitHub-only alpha (1.0.0-alpha.2,
+  2026-11-23) with resumable sessions that survive pending approvals; 0.26.0 is the
+  stable release.
 - **2026-11-13:** Claude Agent SDK (Python) 0.2.178–0.2.181 and LangGraph 1.2.19–1.2.21
   (to 2026-11-12) added no new features, so the table keeps the last feature releases.
   Self-hosted Claude Managed Agents launched on 2026-11-12 (see
@@ -205,8 +201,11 @@ Release features are described under Key concepts.
   framework features, so treat LlamaIndex as maintained but slowing. Still no 0.15 or
   1.0 on GitHub or PyPI.
 - Has Microsoft Agent Framework moved? Its GitHub releases feed
-  (`microsoft/agent-framework/releases.atom`) returned 404 on 2026-11-27. Check the repo
-  and update `meta/watchlist.yml` if it was renamed.
+  (`microsoft/agent-framework/releases.atom`) returned 404 on 2026-11-27, and the
+  Python 1.23.0 release page did in the 2026-11-29 link check (that source note now
+  relies on its Wayback snapshot). A web search on 2026-11-29 found no announcement of
+  a move or rename; Microsoft Learn still points to the same repo. It may be private,
+  renamed, or deleted. Check again and update `meta/watchlist.yml` if it was renamed.
 - When will DSPy 3.5 remove the legacy LM interfaces? No date given (checked
   2026-10-12).
 

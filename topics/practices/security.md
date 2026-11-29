@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -66,6 +66,17 @@ to limit what the agent can do if it is fooled.
   for open-source projects that sends proof-of-concept exploits and suggested fixes.
   Anthropic expects over 90% of its findings to be true positives. It also funds the
   PSF, OpenSSF, Alpha-Omega, and the Apache Software Foundation.
+- **Agents as defensive tools:** Anthropic's Claude Security plugin (0.13.0,
+  2026-11-24) runs a multi-agent scan inside Claude Code: agents map the codebase, hunt
+  for vulnerabilities, and verify each finding before reporting it (Markdown, JSONL, or
+  SARIF, plus optional patch files). 0.13.0 adds an attack surface analysis skill, a live
+  scan view, and a `claude-security` CLI
+  (`/plugin install claude-security@claude-plugins-official`). OpenAI and Cisco's
+  Shirudo (open source, BSD 2-Clause, 2026-11-23) is a Linux runtime for temporary eBPF
+  "shields" that block an exploit path in a running process until a patch ships.
+  Shields are signed, can run in monitor mode first, and need an operator's approval;
+  OpenAI showed Codex writing one. Both keep a human approving each finding or
+  mitigation.
 - **Frontier cyber capability:** Gemini 4 Argon solved all 12 of Google's simulated
   end-to-end cyberattack scenarios (the previous generation solved five), which triggered
   Google's strongest cyber and bio safeguards. External bio red teaming unlocked under 1%
@@ -203,20 +214,12 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
-- **2026-11-25:** Anthropic's Claude Security plugin 0.13.0 (2026-11-24) runs a
-  multi-agent scan inside Claude Code: agents map the codebase, hunt for
-  vulnerabilities, and verify each finding; output is Markdown, JSONL, or SARIF, plus
-  optional patch files. New: an attack surface analysis skill, a live scan view, and a
-  `claude-security` CLI. Install with
-  `/plugin install claude-security@claude-plugins-official`. Pydantic AI 2.74.0 fixed
-  four advisories in its Playwright browser tool. Claude Code 2.1.332 adds a
-  `PreSkillShellCommand` hook to vet shell commands that skills run.
-- **2026-11-24:** OpenAI and Cisco open-sourced Shirudo (2026-11-23, BSD 2-Clause), a
-  Linux runtime for temporary eBPF "shields" that block an exploit path in a running
-  process until a patch ships. Shields are signed, can run in monitor mode first, and
-  need an operator's approval. OpenAI demonstrated Codex writing one. This is an
-  example of agents used for defence, with a human approving each mitigation.
-
+- **2026-11-25:** Upgrade Pydantic AI to 2.74.0 or later if you use its
+  `PlaywrightBrowser` tool (four advisories fixed; see
+  [frameworks](../frameworks/landscape.md)). Claude Code 2.1.332's new
+  `PreSkillShellCommand` hook (beta skills over MCP) lets you vet shell commands that
+  third-party skills run (see [skills](../tooling/skills.md)). Agent-built defences
+  (Claude Security plugin, Shirudo) are new this week (see Key concepts).
 - **2026-11-19:** Claude Code is fixing permission and sandbox gaps in nearly every
   release (2.1.319 to 2.1.328 in two weeks; see Sandbox escapes). Expect more; update
   often.

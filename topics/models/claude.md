@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-29
 ---
 
 ## Overview
@@ -130,7 +130,8 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   2026, per the models overview checked 2026-11-11). Haiku 4.5 (200K context, 64K output, $1 / $5) is superseded but still listed
   as Active, with retirement "not sooner than 2026-10-15". That date has passed, but
   there was still no deprecation notice on 2026-10-22. Anthropic gives at least 60 days'
-  notice, so it cannot retire before late December 2026 (still no notice on 2026-11-24).
+  notice, and there was still none on 2026-11-24, so it cannot retire before late
+  January 2027.
   Sonnet 4.5 (deprecated 2026-09-30) retires on 2026-11-30. Opus 4.5
   (`claude-opus-4-5-20251101` and alias `claude-opus-4-5`) was deprecated on 2026-11-23
   and retires on 2027-01-22; move it to `claude-opus-5-5` using the Opus 5.5 migration
@@ -191,14 +192,12 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
-- **2026-11-26:** The effort docs confirm Fable 5.2 defaults to `high` effort (Opus 5.5
-  and Haiku 5.5 stay at `medium`). Anthropic also reports that its Messages API now runs
-  on a Rust rewrite largely written by Claude agents (about 70% less CPU, about 20% lower
-  median time to first token; see [coding agents](../tooling/coding-agents.md)).
+- **2026-11-26:** Anthropic's Messages API now runs on a Rust rewrite largely written
+  by Claude agents (about 70% less CPU, about 20% lower median time to first token; see
+  [coding agents](../tooling/coding-agents.md)).
 - **2026-11-24:** Opus 4.5 is deprecated (2026-11-23) and retires on 2027-01-22; Sonnet
-  4.5 retires on 2026-11-30. Enterprise Frontier Safeguards (zero data retention with
-  customer-owned safety storage) entered beta the same day. Haiku 4.5 still has no
-  deprecation notice.
+  4.5 retires on 2026-11-30. Enterprise Frontier Safeguards is in beta. Haiku 4.5 is
+  still the only 4.5 model without a deprecation notice (see Open questions).
 - **2026-11-18:** Linked billing is in beta on the Claude API (2026-11-17; see How to
   use it).
 - **2026-11-13:** Self-hosted Claude Managed Agents (2026-11-12) is available only
@@ -206,10 +205,9 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   docs' "differences" page).
 - **2026-11-10:** Fable 5.2 is the newest model (2026-11-09; see How to use it), but the
   models overview (2026-11-11) still recommends Opus 5.5 as the default starting model.
-  Haiku 4.5 is still Active with no deprecation notice (checked 2026-11-11).
 - **2026-10-30:** Fast mode on Opus 4.8 is deprecated and will be removed on 2026-11-30;
   move `speed: "fast"` traffic to Opus 5.5. Opus 4.8 itself stays Active (retirement not
-  before 2027-05-28). Sonnet 4.5 retires the same day.
+  before 2027-05-28).
 
 ## Open questions
 
