@@ -2,7 +2,7 @@
 title: "Transformers"
 tags: [transformers, llm]
 related: [fundamentals/llms, fundamentals/tokens-and-context, fundamentals/embeddings]
-last_reviewed: 2026-11-24
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -57,11 +57,15 @@ You rarely work with the architecture directly when using an API, but it explain
 
 ## Current state
 
+- **2026-11-30:** Z.ai's GLM-5.4 model page confirms the loop details: 28 layers of the
+  GLM-5 base run for **two** iterations. The second pass needs only one sliding window
+  of extra KV cache rather than a full context cache, and Z.ai says the largest gains are
+  in maths, scientific reasoning, and long context, with 10–14% shorter outputs on
+  GPQA-Diamond and MMLU-Pro. Z.ai also warns of overly long "marathon thinking" loops.
 - **2026-11-24:** Looped (recurrent-depth) transformers have reached products. A group of
-  weight-shared layers runs several times per token, giving depth without more
+  weight-shared layers runs more than once per token, giving depth without more
   parameters. Z.ai's GLM-5.4 (2026-11-23, Coding Plan only, no open weights so far) and
-  Thinking Machines' Inkling 2 Mini (2026-11-20) both use this design. Z.ai has not
-  published benchmark figures (see Open questions).
+  Thinking Machines' Inkling 2 Mini (2026-11-20) both use this design.
 
 - **2026-11-15:** Decoder-only MoE transformers remain the dominant design, and hybrid
   or sparse attention is in production in leading open models (Qwen3.5, February 2026;
@@ -73,9 +77,11 @@ You rarely work with the architecture directly when using an API, but it explain
 
 ## Open questions
 
-- GLM-5.4: how many loop iterations, at what extra compute, and with what benchmark
-  gains over GLM-5.3? Z.ai's post (<https://z.ai/blog/glm-5.4>) could not be read
-  automatically on 2026-11-24. The library's note uses Simon Willison's write-up.
+- GLM-5.4: partly answered (2026-11-30) from Z.ai's model page: two loop iterations
+  over 28 layers, extra cost of one sliding KV-cache window (no figure given). Still
+  open: numeric benchmark gains over GLM-5.3. The page shows them only as charts that
+  could not be read automatically, and the blog post (<https://z.ai/blog/glm-5.4>) still
+  returns an empty page.
 
 - Will non-attention or hybrid architectures overtake transformers for long context?
 
@@ -90,3 +96,4 @@ You rarely work with the architecture directly when using an API, but it explain
 - [gpt-oss model card](../../sources/2026/10/2026-10-19-gpt-oss-model-card.md)
 - [GLM-5.3 model card](../../sources/2026/10/2026-10-28-glm-5-3-model-card.md)
 - [GLM-5.4: Z.ai's first loop transformer (Simon Willison)](../../sources/2026/11/2026-11-24-glm-5-4-loop-transformer.md)
+- [GLM-5.4 model page (Z.ai docs)](../../sources/2026/11/2026-11-30-glm-5-4-model-docs.md)

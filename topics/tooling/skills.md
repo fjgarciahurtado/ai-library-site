@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -167,6 +167,16 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   The NestJS team ships six official skills for NestJS 12
   (`npx @nestjs/skills add --agent claude`, or the `nestjs@nestjs` plugin), an example
   of framework vendors publishing their own skills.
+- **Research and media packs:** last30days (MIT, v4.8.1 on 2026-11-28) researches a
+  topic over the past 30 days on Reddit, X, YouTube, Hacker News, Polymarket, GitHub,
+  and the web, and writes a cited brief (`/plugin marketplace add
+  mvanhorn/last30days-skill`, then `/plugin install last30days`; needs Python 3.12+ and
+  Node). It can use browser cookies and any provider keys in your environment, so run
+  `--preflight` and enable only the sources you need. HyperFrames (HeyGen, Apache-2.0,
+  v0.10.0 on 2026-11-30) lets an agent write video as HTML and render MP4 locally with
+  headless Chrome and FFmpeg (`npx skills add heygen-com/hyperframes`, or
+  `claude plugin marketplace add heygen-com/hyperframes` then
+  `claude plugin install hyperframes@hyperframes`; needs Node 22.19+).
 
 ## How to use it
 
@@ -199,6 +209,10 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-11-30:** Two large, actively released packs added: last30days (recent
+  community research, about 78k stars) and HyperFrames (video as HTML, about 93k stars,
+  near-daily releases). Both ship as a Claude Code plugin and as `npx skills` installs
+  (see Key concepts).
 - **2026-11-27:** Skills served over MCP (SEP-2640) now work in two clients, Claude
   Code 2.1.332 (beta) and VS Code 1.148; expect more (see Skills served by MCP servers).
 - **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server
@@ -266,3 +280,5 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 - [joggernaut: skills for faster GitHub Actions CI](../../sources/2026/11/2026-11-27-joggernaut-ci-speed-skills.md)
 - [NestJS official agent skills](../../sources/2026/11/2026-11-27-nestjs-official-agent-skills.md)
 - [VS Code 1.148](../../sources/2026/11/2026-11-27-vs-code-1-148-agent-sessions.md)
+- [last30days: recent-topic research skill](../../sources/2026/11/2026-11-30-last30days-research-skill.md)
+- [HyperFrames: video as HTML with agent skills](../../sources/2026/11/2026-11-30-hyperframes-html-video-agent-skills.md)

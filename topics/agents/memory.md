@@ -2,7 +2,7 @@
 title: "Memory for agents"
 tags: [memory, agents, tokens]
 related: [agents/agent-patterns, fundamentals/tokens-and-context, fundamentals/rag]
-last_reviewed: 2026-11-09
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -92,6 +92,10 @@ above fit into one or more of its layers:
 
 ## Current state
 
+- **2026-11-30:** Frameworks are building in session persistence and compaction:
+  Pydantic AI 2.77 (2026-11-27) adds conversation stores for SQLite, Postgres, and
+  MongoDB and a `compact_history()` hook that tools can trigger with
+  `RunContext.request_compaction()` (see [frameworks](../frameworks/landscape.md)).
 - **2026-11-09:** Anthropic published "The components of agent memory" (2026-11-06), the
   first provider guidance with measured results on what to remember and how to keep
   memory correct (see Layers of memory and How to use it).
@@ -126,3 +130,4 @@ above fit into one or more of its layers:
 - [codebase-memory-mcp](../../sources/2026/10/2026-10-30-codebase-memory-mcp-code-graph.md)
 - [Codex docs: Import from another agent](../../sources/2026/11/2026-11-05-codex-import-from-another-agent.md)
 - [The components of agent memory](../../sources/2026/11/2026-11-09-anthropic-components-of-agent-memory.md)
+- [Pydantic AI v2.77.0: conversation stores and compaction](../../sources/2026/11/2026-11-30-pydantic-ai-v2-77-compaction-stores.md)

@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -204,16 +204,22 @@ to limit what the agent can do if it is fooled.
   Windows Sandbox and record what changed (see [MCP](../tooling/mcp.md)).
 - Treat "read-only" tools that wrap other programs with care. Git, for example, runs
   commands named in a repository's `.git/config` (`core.fsmonitor`, `diff.external`,
-  hooks), so `mcp-server-git` before 2026.11.11 could be made to run code by a copied
-  working tree or archive, with no prompt (see [MCP](../tooling/mcp.md)). Upgrade the
-  reference servers, and point Git tools only at repositories whose `.git` folder you
-  trust.
+  hooks, Git LFS filters), so `mcp-server-git` before 2026.11.11 could be made to run
+  code by a copied working tree or archive, with no prompt, and before 2026.11.27 an LFS
+  filter or a `.git` file pointer could still be abused (see [MCP](../tooling/mcp.md)).
+  Upgrade the reference servers, and point Git tools only at repositories whose `.git`
+  folder you trust.
 - Set spending and iteration limits.
 - Rate-limit agent traffic, restrict which hosts agents can write to, and make agent
   requests identifiable (user agent, contact details) to the sites they visit.
 
 ## Current state
 
+- **2026-11-30:** MCP reference servers v2.6.0 (2026-11-27) fixed eight advisories:
+  six in `mcp-server-git` (one High: Git LFS filters from repo config ran with server
+  privileges), one in `mcp-server-fetch`, and one in `server-memory`. It is the second
+  git-server batch this month, so treat repository contents as untrusted input (see How
+  to use it).
 - **2026-11-25:** Upgrade Pydantic AI to 2.74.0 or later if you use its
   `PlaywrightBrowser` tool (four advisories fixed; see
   [frameworks](../frameworks/landscape.md)). Claude Code 2.1.332's new
@@ -273,6 +279,7 @@ to limit what the agent can do if it is fooled.
 - [sandbox-mcp](../../sources/2026/11/2026-11-09-sandbox-mcp-windows-sandbox.md)
 - [Claude Code releases 2.1.321 and 2.1.322](../../sources/2026/11/2026-11-10-claude-code-2-1-321.md)
 - [MCP reference servers 2026.11.11: security fixes](../../sources/2026/11/2026-11-12-mcp-git-filesystem-servers-security-fixes.md)
+- [MCP reference servers v2.6.0: eight security fixes](../../sources/2026/11/2026-11-30-mcp-reference-servers-v2-6-security.md)
 - [Claude Code release 2.1.323](../../sources/2026/11/2026-11-13-claude-code-2-1-323.md)
 - [Claude Code release 2.1.325](../../sources/2026/11/2026-11-16-claude-code-2-1-325.md)
 - [Claude Code release 2.1.326](../../sources/2026/11/2026-11-17-claude-code-2-1-326.md)

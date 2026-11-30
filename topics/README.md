@@ -12,34 +12,34 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-11-25)
 - [Tokens and context windows](fundamentals/tokens-and-context.md) (reviewed 2026-11-15)
 - [Training and fine-tuning](fundamentals/training-and-fine-tuning.md) (reviewed 2026-11-15)
-- [Transformers](fundamentals/transformers.md) (reviewed 2026-11-24)
+- [Transformers](fundamentals/transformers.md) (reviewed 2026-11-30)
 
 ## Models
 
 - [Claude (Anthropic)](models/claude.md) (reviewed 2026-11-29)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-11-25)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-11-22)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-11-29)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-11-30)
 
 ## Agents
 
 - [Agent patterns](agents/agent-patterns.md) (reviewed 2026-11-27)
-- [Memory for agents](agents/memory.md) (reviewed 2026-11-09)
+- [Memory for agents](agents/memory.md) (reviewed 2026-11-30)
 - [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-11-22)
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-11-29)
+- [Agent skills](tooling/skills.md) (reviewed 2026-11-30)
 - [Coding agents](tooling/coding-agents.md) (reviewed 2026-11-29)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-11-29)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-11-30)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-11-29)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-11-30)
 
 ## Practices
 
 - [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-11-22)
 - [Evaluating LLM applications](practices/evals.md) (reviewed 2026-11-29)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-11-09)
-- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-11-29)
+- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-11-30)

@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -179,8 +179,13 @@ the de facto standard, with official SDKs in many languages.
   service.
 - Keep reference servers up to date. `mcp-server-git` before 2026.11.11 runs commands
   from a repository's own `.git/config` even on read-only calls such as `git_status`
-  (High, fixed 2026-11-11). If you launch servers with `uvx`, pin
-  `mcp-server-git>=2026.11.11` so a cached old version is not reused.
+  (High, fixed 2026-11-11), and versions before 2026.11.27 could still run a Git LFS
+  filter named in the repo config (High), read outside `--repository`, or reveal
+  credentials (fixed in release v2.6.0, 2026-11-27). If you launch servers with `uvx`,
+  pin `mcp-server-git>=2026.11.27` and `mcp-server-fetch>=2026.11.27` so a cached old
+  version is not reused. For npm, pin `@modelcontextprotocol/server-memory@2.2.2` and
+  `@modelcontextprotocol/server-filesystem@2.4.1` (or later) explicitly: npm ranks the
+  new 2.x versions below the old date-based ones.
 - For local search over a big repo plus its logs and docs, try XERJ: install the binary
   (`curl -fsSL https://xerj.org/get | sh`; read the script first), start a node with
   `xerj --insecure --data-dir ~/xerj-data &` (localhost, single user only), run
@@ -199,6 +204,8 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-11-30:** Reference servers v2.6.0 (2026-11-27) fixed eight more advisories in
+  the git, fetch, and memory servers, one of them High; upgrade (see How to use it).
 - **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
   and VS Code 1.148 is the second client (see Key concepts).
 - **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:
@@ -255,6 +262,7 @@ the de facto standard, with official SDKs in many languages.
 - [Context7: up-to-date library docs for coding agents](../../sources/2026/11/2026-11-11-context7-docs-for-coding-agents.md)
 - [MCP reference servers 2026.11.11: security fixes](../../sources/2026/11/2026-11-12-mcp-git-filesystem-servers-security-fixes.md)
 - [A More Predictable Release Cycle for MCP](../../sources/2026/11/2026-11-12-mcp-six-month-release-cycle.md)
+- [MCP reference servers v2.6.0: eight security fixes](../../sources/2026/11/2026-11-30-mcp-reference-servers-v2-6-security.md)
 - [Exploring File Uploads and Downloads in MCP](../../sources/2026/11/2026-11-13-mcp-file-uploads-extension.md)
 - [XERJ: local search engine and MCP server for agents](../../sources/2026/11/2026-11-16-xerj-local-search-mcp-server.md)
 - [Claude Code release 2.1.327](../../sources/2026/11/2026-11-18-claude-code-2-1-327.md)

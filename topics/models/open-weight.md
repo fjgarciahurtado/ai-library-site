@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -167,6 +167,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-11-30:** GLM-5.4 still has no open weights: Z.ai's model page lists it for
+  Coding Plan users only (1M context, 128K output), with the API to follow after a
+  security assessment, and Hugging Face shows GLM-5.3 as the newest GLM model.
 - **2026-11-25:** Licences keep adding carve-outs: Qwen Community 1.0 needs a separate
   licence for model-as-a-service and coding or office assistant businesses, wider than
   Mistral Large 4's or Kimi K3.1 Pro's, which target API hosting only (see the table).
@@ -262,4 +265,5 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - [Kimi K3.1 Pro model card and licence](../../sources/2026/11/2026-11-23-kimi-k3-1-pro-model-card.md)
 - [Ollama v0.40.17](../../sources/2026/11/2026-11-23-ollama-v0-40-17.md)
 - [GLM-5.4: Z.ai's first loop transformer (Simon Willison)](../../sources/2026/11/2026-11-24-glm-5-4-loop-transformer.md)
+- [GLM-5.4 model page (Z.ai docs)](../../sources/2026/11/2026-11-30-glm-5-4-model-docs.md)
 - [Qwen Community License 1.0 (Qwen3.8-Flash-Next)](../../sources/2026/11/2026-11-25-qwen-community-licence-1-0.md)

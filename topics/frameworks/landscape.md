@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 ## Overview
@@ -127,7 +127,11 @@ now start from vendor SDKs and add a framework only when it clearly helps.
     realtime voice sessions add or remove tools without reconnecting (`UpdateTools`),
     lets Code Mode scripts return the final output, and adds desktop computer-use
     sandboxes to Pax; breaking for exhaustive `RealtimeInput` matches, and
-    `FileSystem.read_file` offsets are now 1-indexed.
+    `FileSystem.read_file` offsets are now 1-indexed. 2.77 (2026-11-27) adds
+    conversation stores for SQLite, Postgres, and MongoDB, a `compact_history()`
+    capability hook with `RunContext.request_compaction()` and compaction stream events,
+    and a cross-provider `thinking_summary` setting; skill folders that are missing are
+    now skipped unless `missing_directories='error'`.
   - Vercel AI SDK: TypeScript toolkit for AI apps, UIs, and agents. Version 7
     (2026-06-25) adds per-tool approval policies, durable resumable runs
     (`WorkflowAgent`), layered timeouts, a portable sandbox abstraction, OpenTelemetry
@@ -169,7 +173,7 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 | Microsoft Agent Framework | Python 1.25.0 / .NET 1.28.0 | 2026-11-07 / 2026-11-09 | 1.0 GA on 2026-04-03; Python 1.23 moved to MCP 2.x and 1.25 adds callable MCP discovery approval policies; .NET 1.28 adds a GA computer tool (`FoundryAITool.CreateComputerTool()`); .NET 1.26 had breaking AG-UI auth-scope and Docker parameter changes (checked 2026-11-12 on GitHub) |
 | OpenAI Agents SDK (Python) | 0.26.0 | 2026-11-24 | Breaking: Docker sandboxes need `DockerVolumeMountStrategy`; tripwires stop queued tools; 1.0.0-alpha.2 in preview (checked 2026-11-24) |
 | Google ADK (Python) | 2.15.0 | 2026-11-19 | Non-blocking tools in live agents, `pass_at_k` evals and per-argument tool scoring, fsspec artifacts; breaking: Visual Agent Builder removed, dynamic instruction routing on by default (checked 2026-11-20) |
-| Pydantic AI | 2.76.0 | 2026-11-26 | Near-daily minor releases; 2.69 added `ToolBudgets` and Kubernetes/Windows sandboxes; 2.71 added harness capabilities (`WrapUpAtLimits`, `RequireVerification`, …), `PermissionRule`, `Goal`, `ToolBridge`; 2.74 adds a cross-provider `ComputerTool`/`ComputerUse()` and a `CDPBrowser` capability, and fixes six advisories (four in `PlaywrightBrowser`); 2.76 adds mid-session `UpdateTools` for realtime models and `CodeMode(allow_final_output=True)` (checked 2026-11-27 on GitHub) |
+| Pydantic AI | 2.77.0 | 2026-11-27 | Near-daily minor releases; 2.69 added `ToolBudgets` and Kubernetes/Windows sandboxes; 2.71 added harness capabilities (`WrapUpAtLimits`, `RequireVerification`, …), `PermissionRule`, `Goal`, `ToolBridge`; 2.74 adds a cross-provider `ComputerTool`/`ComputerUse()` and a `CDPBrowser` capability, and fixes six advisories (four in `PlaywrightBrowser`); 2.76 adds mid-session `UpdateTools` for realtime models and `CodeMode(allow_final_output=True)`; 2.77 adds SQLite/Postgres/MongoDB conversation stores and a `compact_history()` hook (checked 2026-11-30 on GitHub) |
 | Claude Agent SDK (Python) | 0.2.177 | 2026-11-03 | Bundles Claude Code 2.1.317; `HookMatcher(on_failure="block")` makes hooks fail closed (checked 2026-11-03) |
 | Claude Agent SDK (TypeScript) | 0.3.319 | 2026-11-06 | Parity with Claude Code 2.1.319; adds MCP tasks in the background (`CLAUDE_AUTO_BACKGROUND_TASKS=1`); 0.3.317 added `onFailure: "block"` on hook matchers (checked 2026-11-09) |
 | CrewAI | 1.15.30 | 2026-10-24 | 1.15.0 on 2026-06-25; 1.15.29 (2026-10-23) promoted AgentExecutor out of experimental (checked 2026-10-27 on GitHub) |
@@ -180,6 +184,10 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
+- **2026-11-30:** Quiet weekend: no feature releases after 2026-11-27 from the Claude
+  Agent SDKs, OpenAI Agents SDK, ADK, LangGraph, CrewAI, Ollama (0.40.20-rc0 is a
+  llama-server bump), or vLLM. Pydantic AI 2.77 (2026-11-27) adds persistent
+  conversation stores and a compaction hook (see Key concepts).
 - **2026-11-29:** The `microsoft/agent-framework` GitHub release pages still return 404
   (feed on 2026-11-27, release page in the 2026-11-29 link check), and no move was
   found, so the Microsoft row may be stale (see Open questions).
@@ -251,3 +259,4 @@ Release features are described under Key concepts.
 - [Pydantic AI v2.74.0: computer use and CDP browser](../../sources/2026/11/2026-11-25-pydantic-ai-v2-74-computer-use.md)
 - [Claude Code release 2.1.332](../../sources/2026/11/2026-11-25-claude-code-2-1-332.md)
 - [Pydantic AI v2.76.0: mid-session tool updates](../../sources/2026/11/2026-11-27-pydantic-ai-v2-76-realtime-tools.md)
+- [Pydantic AI v2.77.0: conversation stores and compaction](../../sources/2026/11/2026-11-30-pydantic-ai-v2-77-compaction-stores.md)
