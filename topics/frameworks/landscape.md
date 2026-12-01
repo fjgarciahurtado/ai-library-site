@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 ## Overview
@@ -175,8 +175,8 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 | Google ADK (Python) | 2.15.0 | 2026-11-19 | Non-blocking tools in live agents, `pass_at_k` evals and per-argument tool scoring, fsspec artifacts; breaking: Visual Agent Builder removed, dynamic instruction routing on by default (checked 2026-11-20) |
 | Pydantic AI | 2.77.0 | 2026-11-27 | Near-daily minor releases; 2.69 added `ToolBudgets` and Kubernetes/Windows sandboxes; 2.71 added harness capabilities (`WrapUpAtLimits`, `RequireVerification`, …), `PermissionRule`, `Goal`, `ToolBridge`; 2.74 adds a cross-provider `ComputerTool`/`ComputerUse()` and a `CDPBrowser` capability, and fixes six advisories (four in `PlaywrightBrowser`); 2.76 adds mid-session `UpdateTools` for realtime models and `CodeMode(allow_final_output=True)`; 2.77 adds SQLite/Postgres/MongoDB conversation stores and a `compact_history()` hook (checked 2026-11-30 on GitHub) |
 | Claude Agent SDK (Python) | 0.2.177 | 2026-11-03 | Bundles Claude Code 2.1.317; `HookMatcher(on_failure="block")` makes hooks fail closed (checked 2026-11-03) |
-| Claude Agent SDK (TypeScript) | 0.3.319 | 2026-11-06 | Parity with Claude Code 2.1.319; adds MCP tasks in the background (`CLAUDE_AUTO_BACKGROUND_TASKS=1`); 0.3.317 added `onFailure: "block"` on hook matchers (checked 2026-11-09) |
-| CrewAI | 1.15.30 | 2026-10-24 | 1.15.0 on 2026-06-25; 1.15.29 (2026-10-23) promoted AgentExecutor out of experimental (checked 2026-10-27 on GitHub) |
+| Claude Agent SDK (TypeScript) | 0.3.333 | 2026-11-30 | Parity with Claude Code 2.1.333; breaking: `mcpServersDelivery` defaults to `'initialize'` (needs Claude Code 2.1.326+, or set `'argv'`); `tool_progress` heartbeats carry a `description`. 0.3.319 added MCP tasks in the background (`CLAUDE_AUTO_BACKGROUND_TASKS=1`); 0.3.317 added `onFailure: "block"` on hook matchers (checked 2026-12-01) |
+| CrewAI | 1.15.47 | 2026-11-30 | 1.15.46 adds `Flow.install_persistence`, typed state for conversational agents, and in-chat human feedback; 1.15.47 is docs only. 1.15.29 (2026-10-23) promoted AgentExecutor out of experimental (checked 2026-12-01 on GitHub) |
 | LlamaIndex | 0.14.26 | 2026-11-13 | Maintenance release: integrations raise their minimum Python version (breaking) and add Claude 5.5 and GPT-6 models; still no 0.15 or 1.0 (checked 2026-11-17 on GitHub and PyPI) |
 | LangGraph | 1.2.18 | 2026-10-26 | 1.2.0 on 2026-05-12; 1.2.18 snapshots `DeltaChannel` every 100 updates instead of 1000 (faster reads on long threads, more storage; `snapshot_frequency=1000` restores the old value) (checked 2026-10-27 on GitHub) |
 | DSPy | 3.4.1 | 2026-10-12 | 3.4.0 on 2026-09-25; 3.0.0 on 2025-08-12 (checked 2026-10-22) |
@@ -184,6 +184,12 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
+- **2026-12-01:** Claude Agent SDK (TypeScript) 0.3.333 changes the MCP server delivery
+  default; check your Claude Code version before upgrading. CrewAI 1.15.46 adds typed
+  conversational state and late-bound Flow persistence. OpenAI Agents SDK 0.26.1
+  (2026-11-30) is a patch release. The `microsoft/agent-framework` release feed was
+  readable again on 2026-12-01, and its newest entry was python-1.26.0 (2026-11-13). That
+  release's notes were not read, so the Microsoft row is not updated.
 - **2026-11-30:** Quiet weekend: no feature releases after 2026-11-27 from the Claude
   Agent SDKs, OpenAI Agents SDK, ADK, LangGraph, CrewAI, Ollama (0.40.20-rc0 is a
   llama-server bump), or vLLM. Pydantic AI 2.77 (2026-11-27) adds persistent
@@ -260,3 +266,5 @@ Release features are described under Key concepts.
 - [Claude Code release 2.1.332](../../sources/2026/11/2026-11-25-claude-code-2-1-332.md)
 - [Pydantic AI v2.76.0: mid-session tool updates](../../sources/2026/11/2026-11-27-pydantic-ai-v2-76-realtime-tools.md)
 - [Pydantic AI v2.77.0: conversation stores and compaction](../../sources/2026/11/2026-11-30-pydantic-ai-v2-77-compaction-stores.md)
+- [Claude Agent SDK (TypeScript) v0.3.333](../../sources/2026/12/2026-12-01-claude-agent-sdk-ts-0-3-333.md)
+- [CrewAI 1.15.46](../../sources/2026/12/2026-12-01-crewai-1-15-46.md)

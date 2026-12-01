@@ -2,7 +2,7 @@
 title: "Embeddings"
 tags: [embeddings, rag]
 related: [fundamentals/rag, fundamentals/transformers]
-last_reviewed: 2026-11-09
+last_reviewed: 2026-12-01
 ---
 
 ## Overview
@@ -30,7 +30,9 @@ search, retrieval for [RAG](rag.md), clustering, deduplication, and recommendati
 - **Reranking:** a second model re-scores the top results for better precision.
 - **Multimodal embeddings:** one model maps text, images, audio, and video into the same
   space, so a text query can find a picture or a clip. Small open models such as
-  EmbeddingGemma 2 (740M parameters) now do this on a phone.
+  EmbeddingGemma 2 (740M parameters) now do this on a phone. Some models embed each
+  input separately and cannot encode a mixed image-plus-text input as one vector
+  (Mistral Multimodal Embed, for example), so check this if your queries combine both.
 
 ## How to use it
 
@@ -43,6 +45,12 @@ search, retrieval for [RAG](rag.md), clustering, deduplication, and recommendati
 
 ## Current state
 
+- **2026-12-01:** Mistral released Mistral Multimodal Embed ("Clipstral", 2026-11-30)
+  under Apache 2.0: 1.24B parameters; images, video (16 frames per clip), and
+  multilingual text; 1,024-dim normalised vectors; no audio. Mistral reports 80.2 mean
+  R@1 on image retrieval against 77.5 for Qwen3-VL-Embedding-2B and 75.8 for
+  EmbeddingGemma 2. It is weaker on image classification (79.2 against 81.6 for
+  PE-Core-G). Weights are on Hugging Face; no hosted API price was published.
 - **2026-11-09:** Google deprecated `gemini-embedding-2-preview` on 2026-11-06 and routes
   it to the stable `gemini-embedding-2`, which has the same schema, price, and embedding
   space (see [Gemini](../models/gemini.md)).
@@ -62,3 +70,4 @@ search, retrieval for [RAG](rag.md), clustering, deduplication, and recommendati
 - [RAG paper (Lewis et al., 2020)](../../sources/2026/10/2026-10-04-rag-paper-lewis-2020.md)
 - [EmbeddingGemma 2](../../sources/2026/10/2026-10-08-embeddinggemma-2.md)
 - [Gemini Embedding 2 Preview deprecated](../../sources/2026/11/2026-11-09-gemini-embedding-2-preview-deprecation.md)
+- [Mistral Multimodal Embed](../../sources/2026/12/2026-12-01-mistral-multimodal-embed.md)

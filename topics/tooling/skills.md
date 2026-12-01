@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 ## Overview
@@ -209,6 +209,14 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-01:** gstack (about 143k stars, MIT, releases daily) bundles a whole
+  design-review-QA-ship workflow as Claude Code skills and hooks. Install it with
+  `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git
+  ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup`, then start with
+  `/review` or `/qa`. claude-ready (new, MIT) is a one-command skill that scaffolds a
+  repo's `CLAUDE.md`, rules, and permissions. Both are described in
+  [coding agents](coding-agents.md) under How to use it. Skipped: unprompted, a UI
+  design-lint skill that is three days old with 470 stars but only 3 forks.
 - **2026-11-30:** Two large, actively released packs added: last30days (recent
   community research, about 78k stars) and HyperFrames (video as HTML, about 93k stars,
   near-daily releases). Both ship as a Claude Code plugin and as `npx skills` installs
@@ -282,3 +290,5 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 - [VS Code 1.148](../../sources/2026/11/2026-11-27-vs-code-1-148-agent-sessions.md)
 - [last30days: recent-topic research skill](../../sources/2026/11/2026-11-30-last30days-research-skill.md)
 - [HyperFrames: video as HTML with agent skills](../../sources/2026/11/2026-11-30-hyperframes-html-video-agent-skills.md)
+- [gstack: review, QA, and ship skills](../../sources/2026/12/2026-12-01-gstack-review-qa-ship-skills.md)
+- [claude-ready: repo setup skill](../../sources/2026/12/2026-12-01-claude-ready-repo-setup-skill.md)

@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 ## Overview
@@ -204,6 +204,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-01:** Copilot for JetBrains can now use the IDE's built-in MCP server, GA
+  for JetBrains IDEs 2026.1+ (2026-11-30), with nothing extra to install. The TypeScript
+  Claude Agent SDK 0.3.333 now delivers `mcpServers` config at `'initialize'` by
+  default. Apps on Claude Code older than 2.1.326 must upgrade it or set
+  `mcpServersDelivery: 'argv'`.
 - **2026-11-30:** Reference servers v2.6.0 (2026-11-27) fixed eight more advisories in
   the git, fetch, and memory servers, one of them High; upgrade (see How to use it).
 - **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
@@ -263,6 +268,8 @@ the de facto standard, with official SDKs in many languages.
 - [MCP reference servers 2026.11.11: security fixes](../../sources/2026/11/2026-11-12-mcp-git-filesystem-servers-security-fixes.md)
 - [A More Predictable Release Cycle for MCP](../../sources/2026/11/2026-11-12-mcp-six-month-release-cycle.md)
 - [MCP reference servers v2.6.0: eight security fixes](../../sources/2026/11/2026-11-30-mcp-reference-servers-v2-6-security.md)
+- [Automation and more in GitHub Copilot for JetBrains](../../sources/2026/12/2026-12-01-copilot-jetbrains-automation.md)
+- [Claude Agent SDK (TypeScript) v0.3.333](../../sources/2026/12/2026-12-01-claude-agent-sdk-ts-0-3-333.md)
 - [Exploring File Uploads and Downloads in MCP](../../sources/2026/11/2026-11-13-mcp-file-uploads-extension.md)
 - [XERJ: local search engine and MCP server for agents](../../sources/2026/11/2026-11-16-xerj-local-search-mcp-server.md)
 - [Claude Code release 2.1.327](../../sources/2026/11/2026-11-18-claude-code-2-1-327.md)

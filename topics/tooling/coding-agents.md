@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-01
 ---
 
 ## Overview
@@ -308,7 +308,18 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 - Start with small, well-scoped tasks; review diffs before merging.
 - Never give an agent production credentials it does not need.
 - Add a `REVIEW.md` saying what failure looks like in each area, and fix recurring
-  review comments at the source (a lint rule, a skill, or `CLAUDE.md`).
+  review comments at the source (a lint rule, a skill, or `CLAUDE.md`). Since Claude Code
+  2.1.333 (2026-11-30), a local `/code-review` also reads the root `REVIEW.md` from the
+  default branch, so you can run the team's review rules before pushing.
+- To set up a repo's Claude Code configuration in one guided pass, try claude-ready
+  (`bash scripts/install.sh --global` from a clone, then `/claude-ready`). It audits the
+  repo read-only, then writes a short `CLAUDE.md`, scoped rules, and narrow permissions
+  after you approve. Read the generated `settings.json` before committing it.
+- For a packaged review, QA, and ship loop, gstack provides `/office-hours`, `/review`,
+  `/qa` (in a real browser), and `/gstack-ship`, plus a destructive-command guard. It
+  installs by cloning into `~/.claude/skills/gstack` and running `./setup` (needs Bun).
+  It registers hooks, and its outside reviews send code to Codex or Claude, so adopt
+  only the skills you need (see [skills](skills.md)).
 - When the agent writes code against libraries that changed after its knowledge cutoff,
   give it current docs: Context7 (`npx ctx7 setup --claude`) installs a skill that
   fetches version-specific docs on demand (see [MCP](mcp.md)).
@@ -349,6 +360,14 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-01:** Claude Code 2.1.333 (2026-11-30) makes headless and SDK sessions stop
+  background work once the host is gone (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts
+  out), and stops looping `asyncRewake` hooks after 8 wakes
+  (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`). Copilot for JetBrains (2026-11-30) adds
+  scheduled Automation (preview), Foundry and Azure OpenAI models with thinking effort,
+  and GA use of the IDE's built-in MCP server (IDEs 2026.1+); JetBrains 2025.2 is no
+  longer supported. Codex had only 0.174.0 alphas without notes, and Gemini CLI only
+  fix-only nightlies.
 - **2026-11-27:** VS Code 1.148's Dev Container and sandbox-profile isolation for agent
   sessions is experimental, as is its session inbox (`sessions.list.inboxEnabled`; see
   Comparing models).
@@ -368,8 +387,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   public preview.
 - **2026-11-17:** VS Code's Local harness is deprecated and will be removed in February
   2027; move sessions to the Copilot harness (see Comparing models).
-- **2026-10-31:** Fast mode on Opus 4.8 is deprecated and will be removed on 2026-11-30;
-  move fast-mode sessions to Opus 5.5 (see [Claude](../models/claude.md)).
+- **2026-10-31:** Fast mode on Opus 4.8 was deprecated; it was removed on 2026-11-30 and
+  now returns an error, so use Opus 5.5 for fast-mode sessions (see
+  [Claude](../models/claude.md)).
 
 ## Open questions
 
@@ -471,3 +491,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 - [Migrating our Messages API to Rust](../../sources/2026/11/2026-11-26-anthropic-messages-api-rust-migration.md)
 - [Copilot code review billing will default to the organization](../../sources/2026/11/2026-11-26-copilot-code-review-billing-org-default.md)
 - [VS Code 1.148](../../sources/2026/11/2026-11-27-vs-code-1-148-agent-sessions.md)
+- [Claude Code release 2.1.333](../../sources/2026/12/2026-12-01-claude-code-2-1-333.md)
+- [gstack: review, QA, and ship skills](../../sources/2026/12/2026-12-01-gstack-review-qa-ship-skills.md)
+- [claude-ready: repo setup skill](../../sources/2026/12/2026-12-01-claude-ready-repo-setup-skill.md)
+- [Automation and more in GitHub Copilot for JetBrains](../../sources/2026/12/2026-12-01-copilot-jetbrains-automation.md)

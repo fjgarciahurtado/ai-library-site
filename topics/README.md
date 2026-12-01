@@ -6,7 +6,7 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Fundamentals
 
-- [Embeddings](fundamentals/embeddings.md) (reviewed 2026-11-09)
+- [Embeddings](fundamentals/embeddings.md) (reviewed 2026-12-01)
 - [Large language models](fundamentals/llms.md) (reviewed 2026-11-15)
 - [Reasoning models and extended thinking](fundamentals/reasoning-models.md) (reviewed 2026-11-29)
 - [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-11-25)
@@ -16,10 +16,10 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-11-29)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-01)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-11-25)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-11-22)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-11-30)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-12-01)
 
 ## Agents
 
@@ -29,13 +29,13 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-11-30)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-11-29)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-11-30)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-01)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-01)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-01)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-11-30)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-01)
 
 ## Practices
 
