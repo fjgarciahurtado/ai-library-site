@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -209,6 +209,13 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-02:** Google DeepMind expanded the Scientific Literature plugin in Antigravity
+  (2026-12-01) with a Dataset Curator, a Citation Checker, and a Paper Finder skill. It
+  published accuracy and per-paper cost for each: citation existence was 90.2% precise
+  with 70.1% recall on Gemini 4 Argon. It is a rare case of a vendor skill shipped with
+  measurements. Skipped from today's GitHub trends: inkworks-skill (3D explainer pages;
+  760 stars on two commits), generate-icons (one commit), and SeniorMode (four days
+  old). All are too young or too thin to recommend yet.
 - **2026-12-01:** gstack (about 143k stars, MIT, releases daily) bundles a whole
   design-review-QA-ship workflow as Claude Code skills and hooks. Install it with
   `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git
@@ -251,6 +258,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Agent Skills overview](../../sources/2026/10/2026-10-04-claude-agent-skills-overview.md)
 - [Claude Code release 2.1.304](../../sources/2026/10/2026-10-20-claude-code-2-1-304.md)
 - [Dashboard Design: a Claude Code skill for analytics dashboards](../../sources/2026/10/2026-10-21-dashboard-design-skill.md)

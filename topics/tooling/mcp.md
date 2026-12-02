@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -204,6 +204,9 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-02:** Codex CLI 0.173.0 (2026-12-02) shares MCP server connections by
+  default and still supports older local servers that need `initialize` first. MCP-tool
+  hooks can now block a call when they fail (`onFailure: "block"`), as in Claude Code.
 - **2026-12-01:** Copilot for JetBrains can now use the IDE's built-in MCP server, GA
   for JetBrains IDEs 2026.1+ (2026-11-30), with nothing extra to install. The TypeScript
   Claude Agent SDK 0.3.333 now delivers `mcpServers` config at `'initialize'` by
@@ -237,6 +240,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
 - [The 2026-07-28 MCP specification](../../sources/2026/10/2026-10-04-mcp-spec-2026-07-28.md)
 - [Google ADK (Python) v2.11.0](../../sources/2026/10/2026-10-04-google-adk-python-v2-11.md)
 - [Claude Code 2.1.292 to 2.1.296](../../sources/2026/10/2026-10-12-claude-code-2-1-292-296.md)

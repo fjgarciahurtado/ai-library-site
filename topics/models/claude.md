@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -193,6 +193,11 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-02:** Claude Managed Agents is in beta on Amazon Bedrock (2026-12-01). AWS
+  bills it and IAM controls access. Use `AnthropicBedrock()` with `client.beta.agents`,
+  `sessions`, and `memory_stores`; agents need an `execution_identity`. In Claude Code
+  2.1.334 and the Agent SDK, auto-compact now starts at about 400K tokens by default on
+  most 1M-context models (see [coding agents](../tooling/coding-agents.md)).
 - **2026-12-01:** As scheduled, Sonnet 4.5 is retired and fast mode on Opus 4.8 is
   removed (2026-11-30); both now return errors. The same release notes add a beta
   Enterprise Analytics endpoint (`GET /v1/organizations/analytics/projects`), and the
@@ -240,6 +245,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude Managed Agents on Amazon Bedrock (beta)](../../sources/2026/12/2026-12-02-claude-managed-agents-bedrock.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)
 - [Prompt caching docs](../../sources/2026/10/2026-10-04-claude-prompt-caching-docs.md)
 - [Agent Skills overview](../../sources/2026/10/2026-10-04-claude-agent-skills-overview.md)

@@ -16,10 +16,10 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-01)
-- [GPT (OpenAI)](models/gpt.md) (reviewed 2026-11-25)
-- [Gemini (Google)](models/gemini.md) (reviewed 2026-11-22)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-12-01)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-02)
+- [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-02)
+- [Gemini (Google)](models/gemini.md) (reviewed 2026-12-02)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-12-02)
 
 ## Agents
 
@@ -29,13 +29,13 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-01)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-01)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-01)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-02)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-02)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-02)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-01)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-02)
 
 ## Practices
 

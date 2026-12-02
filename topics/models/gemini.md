@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -187,6 +187,11 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-02:** DeepMind's Antigravity science tools (2026-12-01) give a rare published
+  cost comparison between tiers. On data curation, Gemini 4 Neon reached 0.63 F1 at
+  about $0.38 per paper, against 0.65 F1 at about $1.05 for Carbon (prices as of
+  2026-12-01, excluding harness costs). For bulk extraction, the cheaper tier loses
+  little accuracy.
 - **2026-11-20:** Tool retrieval (preview) defers tool and MCP schemas until needed on
   Gemini 3.6 and later (see [tool use](../agents/tool-use.md)).
 - **2026-11-19:** Gemini 4 Neon (GA 2026-11-18) is not yet on Gemini Enterprise Agent
@@ -226,6 +231,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Gemini 4 Argon](../../sources/2026/10/2026-10-04-gemini-4-argon.md)
 - [Three new Gemini models, July 2026](../../sources/2026/10/2026-10-04-gemini-july-2026-models.md)
 - [Gemini API changelog, September 2026](../../sources/2026/10/2026-10-06-gemini-api-changelog-september-2026.md)

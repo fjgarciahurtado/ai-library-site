@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -79,7 +79,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   and [MCP](mcp.md) servers. Hooks used as guardrails should fail closed: since 2.1.295
   (2026-10-08), Claude Code hooks can set `onFailure: "block"` so that a hook that
   crashes or times out blocks the action, and since 2.1.317 (2026-11-03) Agent SDK hook
-  callbacks accept the same option (`on_failure="block"` in Python); 2.1.294 fixed a bug that let instruction-style
+  callbacks accept the same option (`on_failure="block"` in Python). Codex CLI hooks
+  gained `onFailure: "block"` in 0.173.0 (2026-12-02). Claude Code 2.1.294 fixed a bug
+  that let instruction-style
   `prompt` hooks allow what they should block. At most 12 hooks run per event at once
   (2.1.302), and since 2.1.312 (2026-10-27) prompt and agent hooks are also capped at 24
   running at a time per session, subagents included. Since 2.1.314 Bash hooks also
@@ -310,7 +312,18 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 - Add a `REVIEW.md` saying what failure looks like in each area, and fix recurring
   review comments at the source (a lint rule, a skill, or `CLAUDE.md`). Since Claude Code
   2.1.333 (2026-11-30), a local `/code-review` also reads the root `REVIEW.md` from the
-  default branch, so you can run the team's review rules before pushing.
+  default branch, so you can run the team's review rules before pushing. Since 2.1.334
+  (2026-12-01) it also reads `REVIEW.md` files in subfolders, so each part of a monorepo
+  can have its own rules.
+- Long sessions: from Claude Code 2.1.334 (and Agent SDK TS 0.3.334), auto-compact
+  starts at about 400K tokens by default on most 1M-context models (rolling out). To
+  use more of the window, raise it in `/config` (Auto-compact window) or with
+  `/autocompact`; in the SDK, set `autoCompactWindow` under `modelSettings`.
+- To understand a legacy codebase before a rewrite, Anthropic's `code-modernization`
+  plugin (`/plugin install code-modernization@claude-plugins-official`) extracts its
+  business rules with citations, using sub-agents. Since 1.2.0 (2026-12-02) you choose
+  `--depth standard|thorough`; it shows a cost estimate and never starts more agents than
+  you approve.
 - To set up a repo's Claude Code configuration in one guided pass, try claude-ready
   (`bash scripts/install.sh --global` from a clone, then `/claude-ready`). It audits the
   repo read-only, then writes a short `CLAUDE.md`, scoped rules, and narrow permissions
@@ -360,6 +373,13 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-02:** Claude Code 2.1.334 (2026-12-01) lowers the default auto-compact point
+  to about 400K tokens on 1M models and adds per-folder `REVIEW.md` and
+  `claude gateway --check config` (see How to use it). Codex CLI 0.173.0 (2026-12-02)
+  lets hooks block a tool call when they fail (`onFailure: "block"`), shares MCP
+  connections by default, and lets admins block daemon updates. Both agents now support
+  fail-closed hooks. The `code-modernization` plugin 1.2.0 adds extraction depth and an
+  agent cap you approve.
 - **2026-12-01:** Claude Code 2.1.333 (2026-11-30) makes headless and SDK sessions stop
   background work once the host is gone (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts
   out), and stops looping `asyncRewake` hooks after 8 wakes
@@ -408,6 +428,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.334](../../sources/2026/12/2026-12-02-claude-code-2-1-334.md)
+- [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
+- [code-modernization plugin 1.2.0](../../sources/2026/12/2026-12-02-code-modernization-plugin-1-2.md)
+- [Claude Agent SDK (TypeScript) v0.3.334](../../sources/2026/12/2026-12-02-claude-agent-sdk-ts-0-3-334.md)
 - [Agent Skills overview](../../sources/2026/10/2026-10-04-claude-agent-skills-overview.md)
 - [Introducing GPT-6 Sol and Luna](../../sources/2026/10/2026-10-04-gpt-6-sol-and-luna.md)
 - [How we contain Claude across products](../../sources/2026/10/2026-10-09-how-anthropic-contains-claude.md)

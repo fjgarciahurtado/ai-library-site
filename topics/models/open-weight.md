@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -43,6 +43,7 @@ As of 2026-10-22, checked against official model cards and announcements:
 | Qwen3.8-Flash-Next | 2026-08 | 125B / 6B (MoE), plus 51B n-gram embeddings | 262K native, 1M with RoPE scaling | Qwen Community 1.0 (MIT-style; separate licence for MaaS or coding/office-assistant businesses, UI attribution above 100M MAU or $20M/month) |
 | GLM-5.3 (Z.ai) | 2026-08-14 (weights ~2026-08-29) | 753B; active not stated (MoE) | not stated (benchmarks up to 1M) | GLM-5.3 License (MIT-style; security review for MaaS providers over $10B revenue) |
 | Qwen3.5-397B-A17B | 2026-02-16 | 397B / 17B (MoE) | 262K native, ~1M with YaRN | Apache 2.0 |
+| Inkling 2 Mini (Thinking Machines) | 2026-11-20 | 26.4B / 3.4B (looped MoE; ~5.4B effective with three passes); text and image in | 1M (model card) | Apache 2.0 plus a Model Acceptable Use Policy |
 | Flint (Recursive, coding agents) | 2026-10-21 (on Ollama) | 39.8B / ~2.5B (MoE), per model card | 262K | Apache 2.0 |
 | Gemma 4 (E2B to 31B) | 2026-04-03 | 2.3B effective to 31B dense; 26B A4B MoE | 128K–256K | Apache 2.0 |
 | Kimi K3.1 Pro (Moonshot) | 2026-10-23 (API); weights ~2026-11-02 | 2.8T / 104B (MoE, MXFP4) | 1M | Kimi K3.1-Pro License (MIT-style; agreement for MaaS over $20M/yr, attribution above 100M MAU) |
@@ -167,6 +168,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-02:** Primary sources for Inkling 2 Mini (Thinking Machines, 2026-11-20)
+  confirm Apache 2.0 weights, with an acceptable use policy attached, on Hugging Face.
+  The model has 26.4B total and 3.4B active parameters, a looped design, and 1M context
+  (see the table). Looped models with open weights are now a real option on one machine.
 - **2026-12-01:** Mistral released Mistral Multimodal Embed (2026-11-30), a 1.24B
   image, video, and text embedding model, with Apache 2.0 weights on Hugging Face (see
   [embeddings](../fundamentals/embeddings.md)). This is unlike Voxtral 3, whose
@@ -182,7 +187,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   the newest open GLM model.
 - **2026-11-23:** Ollama 0.40.17 (2026-11-21) adds Thinking Machines' Inkling 2 Mini
   (`ollama run inkling-2-mini`; 26B / 5.4B active, text and images, Apple silicon only
-  for now, licence not stated).
+  for now). The licence, Apache 2.0, was confirmed on 2026-12-02.
 - **2026-11-11:** Meta released Muse Ember (2026-11-09), a low-cost agent model that is
   API-only like the other Muse models, so Meta still has no open-weight release since
   Llama 4. Meta reports it ahead of GPT-6 Luna and Claude Haiku 5.5 on Terminal-Bench
@@ -222,8 +227,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   from the model card. Still open: the exact weight release date (Hugging Face shows
   only relative dates), whether the $2 / $10 price (from Simon Willison) matches
   Moonshot's pricing page, and what the newer `Kimi-K3` repo contains.
-- Inkling 2 Mini (Thinking Machines): under which licence are the weights published, and
-  is there a primary announcement? Ollama's notes (2026-11-21) give neither.
+- Inkling 2 Mini (Thinking Machines): answered 2026-12-02 from the announcement and the
+  Hugging Face card. The weights are Apache 2.0, released 2026-11-20, with an acceptable
+  use policy. Still open: how that policy binds users under an Apache 2.0 grant, which
+  the card does not explain.
 - GLM: a primary source was added on 2026-10-28 (GLM-5.3 model card and licence). Still
   open: GLM-5.3's active parameter count and context limit, which the card does not
   state, and its exact weight release date (only a secondary report gives 2026-08-29).
@@ -271,4 +278,5 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - [GLM-5.4: Z.ai's first loop transformer (Simon Willison)](../../sources/2026/11/2026-11-24-glm-5-4-loop-transformer.md)
 - [GLM-5.4 model page (Z.ai docs)](../../sources/2026/11/2026-11-30-glm-5-4-model-docs.md)
 - [Mistral Multimodal Embed](../../sources/2026/12/2026-12-01-mistral-multimodal-embed.md)
+- [Introducing Inkling 2 Mini](../../sources/2026/12/2026-12-02-thinking-machines-inkling-2-mini.md)
 - [Qwen Community License 1.0 (Qwen3.8-Flash-Next)](../../sources/2026/11/2026-11-25-qwen-community-licence-1-0.md)

@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-02
 ---
 
 ## Overview
@@ -122,6 +122,11 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-01:** At re:Invent, OpenAI brought GPT-6 Cyber (Daybreak Red) and GPT-6 Sol
+  and Luna (Daybreak Blue) to Amazon Bedrock for eligible AWS customers. GPT-6.2 Cyber
+  is "coming soon". Amazon Bedrock Managed Agents for OpenAI is in public preview.
+  Customers can get up to $50,000 in AWS credits each (from a $25M pool, expiring
+  2027-03-31). No regions or prices were given.
 - **2026-11-25:** OpenAI released healthcare model configurations for the Responses
   API (2026-11-24): `gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`,
   `gpt-6-astra-healthcare`, and `gpt-6.1-sol-healthcare` pair each model with a
@@ -171,6 +176,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [OpenAI and AWS expand partnership at re:Invent](../../sources/2026/12/2026-12-02-openai-aws-reinvent-partnership.md)
 - [Introducing GPT-6 Sol and Luna](../../sources/2026/10/2026-10-04-gpt-6-sol-and-luna.md)
 - [OpenAI API changelog: GPT-6.1 Sol](../../sources/2026/10/2026-10-06-openai-api-changelog-gpt-6-1-sol.md)
 - [OpenAI API models and pricing: GPT-6 family](../../sources/2026/10/2026-10-06-openai-gpt-6-models-and-pricing.md)
