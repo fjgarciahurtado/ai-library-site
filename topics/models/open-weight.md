@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 ## Overview
@@ -168,6 +168,12 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-03:** GLM-5.4 now has API access outside Z.ai's Coding Plan: Mistral serves
+  it on Mistral Cloud as `zai-glm-5-4` (2026-12-02), on EU endpoints with zero data
+  retention, 1M context and 128K output, at GLM-5.3 prices ($1.40 input, $0.14 cached,
+  $4.40 output per 1M tokens). Weights are still not public, and Mistral's post names no
+  licence. It lists "750B active parameters", which may be a total count; Z.ai has not
+  confirmed a size (see Open questions).
 - **2026-12-02:** Primary sources for Inkling 2 Mini (Thinking Machines, 2026-11-20)
   confirm Apache 2.0 weights, with an acceptable use policy attached, on Hugging Face.
   The model has 26.4B total and 3.4B active parameters, a looped design, and 1M context
@@ -200,6 +206,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   concurrent requests, and Qwen3/Qwen3.5 support YaRN long context.
 
 ## Open questions
+
+- GLM-5.4 size: Mistral's launch post (2026-12-02) says "750B Active Parameters", but
+  Z.ai's model page gives no parameter count. Is 750B the active or the total count?
 
 - Flint benchmarks: the parameter counts and licence are confirmed by Recursive's model
   card (2026-10-23). Still open: why its SWE-bench Pro v2 score (89.7%) is above its
@@ -277,6 +286,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - [Ollama v0.40.17](../../sources/2026/11/2026-11-23-ollama-v0-40-17.md)
 - [GLM-5.4: Z.ai's first loop transformer (Simon Willison)](../../sources/2026/11/2026-11-24-glm-5-4-loop-transformer.md)
 - [GLM-5.4 model page (Z.ai docs)](../../sources/2026/11/2026-11-30-glm-5-4-model-docs.md)
+- [GLM-5.4 on Mistral Cloud](../../sources/2026/12/2026-12-03-glm-5-4-mistral-cloud.md)
 - [Mistral Multimodal Embed](../../sources/2026/12/2026-12-01-mistral-multimodal-embed.md)
 - [Introducing Inkling 2 Mini](../../sources/2026/12/2026-12-02-thinking-machines-inkling-2-mini.md)
 - [Qwen Community License 1.0 (Qwen3.8-Flash-Next)](../../sources/2026/11/2026-11-25-qwen-community-licence-1-0.md)

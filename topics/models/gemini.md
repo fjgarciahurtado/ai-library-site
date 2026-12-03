@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 ## Overview
@@ -50,6 +50,15 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     Enterprise Agent Platform (Vertex AI) since 2026-11-10, with "Carbon for cyber"
     there too, and supported by the Deferred tier on the global endpoint (2026-11-16).
   - *Gemini 4 Argon* (`gemini-4-argon`) is the everyday frontier model (see below).
+  - *Gemini 4 Live* (`gemini-4-live`, 2026-12-02) is the Live API model for real-time
+    voice agents. Leaving out `thinking_level` (or using `MINIMAL`) gives over 3x faster
+    time to first audio than Gemini 3.8 Live; `LOW` to `HIGH` add multi-step reasoning
+    and asynchronous tool calls. It offers 2,000+ preset voices, voice replication on
+    Tier 3, Proactive Video, and mid-session instruction and tool changes via
+    `send_context_update`. *Gemini 4 Live Translate* (`gemini-4-live-translate`)
+    translates speech in 70+ languages, starting in under two seconds. Both keep the
+    token prices of the models they replace (3.8 Live and 3.5 Live Translate), with
+    higher rate limits (Google's figures; no context window given).
   - *Gemini 4 Hydrogen* (`gemini-4-hydrogen`, GA 2026-11-12) is the lowest-cost Gemini 4
     model, built for fast execution: 1M input and up to 1M output tokens, thinking
     levels low/medium/high (default) plus a new `xhigh`, free tier included. Google
@@ -187,6 +196,11 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-03:** Gemini 4 reaches the Live API: `gemini-4-live` and
+  `gemini-4-live-translate` (2026-12-02) replace 3.8 Live and 3.5 Live Translate at the
+  same token prices, with adjustable thinking and mid-call tool updates (see Key
+  concepts). The Gemini API changelog has moved from `ai.google.dev` to
+  `aistudio.google.com/docs/changelog` (the old URL redirects).
 - **2026-12-02:** DeepMind's Antigravity science tools (2026-12-01) give a rare published
   cost comparison between tiers. On data curation, Gemini 4 Neon reached 0.63 F1 at
   about $0.38 per paper, against 0.65 F1 at about $1.05 for Carbon (prices as of
@@ -231,6 +245,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Gemini 4 Live and Gemini 4 Live Translate](../../sources/2026/12/2026-12-03-gemini-4-live.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Gemini 4 Argon](../../sources/2026/10/2026-10-04-gemini-4-argon.md)
 - [Three new Gemini models, July 2026](../../sources/2026/10/2026-10-04-gemini-july-2026-models.md)

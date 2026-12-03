@@ -18,6 +18,7 @@
 
 What was added each day, newest first.
 
+- [2026-12-03](2026/12/2026-12-03.md): 10 new sources
 - [2026-12-02](2026/12/2026-12-02.md): 8 new sources
 - [2026-12-01](2026/12/2026-12-01.md): 8 new sources
 - [2026-11-30](2026/11/2026-11-30.md): 5 new sources

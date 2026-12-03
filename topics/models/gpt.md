@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 ## Overview
@@ -122,6 +122,11 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-03:** The OpenAI API now has health alerts (changelog 2026-12-03): rules on
+  error rate, prompt cache hit rate, rate-limit use, and service-tier spillover send
+  email or webhook notifications, set per organization or project in the dashboard or
+  Admin APIs. On 2026-12-02 the 1.0 alpha of the OpenAI Agents SDK switched to the
+  Codex harness (see [frameworks](../frameworks/landscape.md)).
 - **2026-12-01:** At re:Invent, OpenAI brought GPT-6 Cyber (Daybreak Red) and GPT-6 Sol
   and Luna (Daybreak Blue) to Amazon Bedrock for eligible AWS customers. GPT-6.2 Cyber
   is "coming soon". Amazon Bedrock Managed Agents for OpenAI is in public preview.
@@ -176,6 +181,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [OpenAI API health alerts](../../sources/2026/12/2026-12-03-openai-api-health-alerts.md)
 - [OpenAI and AWS expand partnership at re:Invent](../../sources/2026/12/2026-12-02-openai-aws-reinvent-partnership.md)
 - [Introducing GPT-6 Sol and Luna](../../sources/2026/10/2026-10-04-gpt-6-sol-and-luna.md)
 - [OpenAI API changelog: GPT-6.1 Sol](../../sources/2026/10/2026-10-06-openai-api-changelog-gpt-6-1-sol.md)

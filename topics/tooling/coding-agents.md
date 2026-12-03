@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 ## Overview
@@ -101,7 +101,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   [skills](skills.md)). Since 2.1.332 (2026-11-25) MCP servers can serve skills (beta,
   shown as `server:skill`) and a `PreSkillShellCommand` hook can vet the shell commands
   a skill runs (see [skills](skills.md)). The TypeScript Agent SDK 0.3.332 changes
-  `setPermissionMode()` to resolve with `{ mode }`.
+  `setPermissionMode()` to resolve with `{ mode }`. Since 2.1.335 (2026-12-03) an
+  `Interrupt` hook event says whether a person, another session, or the system stopped a
+  turn.
 - **Code Mode:** Claude Code 2.1.323 adds an experimental opt-in mode in which Claude
   writes JavaScript that calls its tools, instead of one tool call per model turn, so
   intermediate results need not pass through the context. Turn it on with
@@ -141,7 +143,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   does not expire. Since 2.1.319 (2026-11-06), finished subagents stay in `/tasks`, and a
   self-paced `/loop` ends when a turn does not reschedule (`CLAUDE_CODE_LOOP_KEEPALIVE=1`
   restores the old behaviour); `/claude-api latency-optimize` reviews API code for
-  latency. Since 2.1.329 (2026-11-19) `/tasks` lists and stops scheduled tasks, `/loop`
+  latency, and since 2.1.335 `/claude-api harness-audit` finds agent harness code
+  written for older models and proposes a fix as a diff. Since 2.1.329 (2026-11-19) `/tasks` lists and stops scheduled tasks, `/loop`
   wakeups, the goal, and forks (`x` to stop); tasks saved by older versions must be
   re-created. 2.1.328 fixed scheduled tasks being erased.
 - **Observability:** Claude Code emits OpenTelemetry with GenAI attributes (2.1.300),
@@ -224,7 +227,15 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   existing session into one) or sandbox profiles (`chat.agent.sandbox.profiles.enabled`),
   keeps the machine awake during runs (`sessions.keepAwakeWhileWorking`, preview),
   asks for passwords that agent shell commands need, adds **Chat: Open Worktree
-  Cleanup**, and starts responses about 30% sooner.
+  Cleanup**, and starts responses about 30% sooner. VS Code 1.149 (2026-12-02) forwards
+  Git config, credentials, and SSH/GPG agents into those Dev Containers
+  (`chat.agentHost.devContainer.credentialForwarding.enabled`), lets you create model
+  routers in **Chat: Manage Language Models** and use them as `model-router:<name>` in
+  `chat.defaultModel`, adds AI secret detection to `/security-review`
+  (`chat.copilot.securityReview.secretDetection.enabled`, preview, uses AI credits), and
+  shows reply speed or token counts (`chat.responseStats`). In Claude Code 2.1.335,
+  clicking a file path in fullscreen mode (outside VS Code, 110+ columns, in a git repo)
+  opens the file beside the chat at that line.
 - **Letting the tool pick models:** GitHub Copilot Fusion (GA 2026-10-28) routes each
   prompt across several models, using a single model, a cascade (cheap draft, escalate if
   needed), or a critique loop, at Standard, High, or Max effort. GitHub reports Fusion Max
@@ -373,6 +384,12 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-03:** Claude Code 2.1.335 (2026-12-03) adds `claude mcp add --web` to turn a
+  remote MCP server into a claude.ai connector (see [MCP](mcp.md)), click-to-open file
+  paths, an `Interrupt` hook, and `/claude-api harness-audit`. VS Code 1.149
+  (2026-12-02) forwards credentials into Dev Container agent sessions, adds model
+  routers in the UI, and adds secret detection to `/security-review`. Codex had only
+  0.175.0 alphas without notes, and Gemini CLI only fix nightlies (ACP `session/close`).
 - **2026-12-02:** Claude Code 2.1.334 (2026-12-01) lowers the default auto-compact point
   to about 400K tokens on 1M models and adds per-folder `REVIEW.md` and
   `claude gateway --check config` (see How to use it). Codex CLI 0.173.0 (2026-12-02)
@@ -428,6 +445,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
+- [Visual Studio Code 1.149](../../sources/2026/12/2026-12-03-vscode-1-149-agent-features.md)
 - [Claude Code release 2.1.334](../../sources/2026/12/2026-12-02-claude-code-2-1-334.md)
 - [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
 - [code-modernization plugin 1.2.0](../../sources/2026/12/2026-12-02-code-modernization-plugin-1-2.md)

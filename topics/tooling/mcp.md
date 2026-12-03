@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 ## Overview
@@ -204,6 +204,12 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-03:** Claude Code 2.1.335 adds `claude mcp add --web`, which registers a
+  remote MCP server as a claude.ai connector from the terminal (paid plans), so one
+  command makes it available on every Claude surface. In organizations managed in the
+  Enterprise Admin Console, local MCP servers now stop when "Allow local MCP servers" is
+  off unless an admin allowlist names them. CrewAI 1.15.48 can sign each MCP HTTP request
+  with an `httpx.Auth`.
 - **2026-12-02:** Codex CLI 0.173.0 (2026-12-02) shares MCP server connections by
   default and still supports older local servers that need `initialize` first. MCP-tool
   hooks can now block a call when they fail (`onFailure: "block"`), as in Claude Code.
@@ -240,6 +246,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
 - [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
 - [The 2026-07-28 MCP specification](../../sources/2026/10/2026-10-04-mcp-spec-2026-07-28.md)
 - [Google ADK (Python) v2.11.0](../../sources/2026/10/2026-10-04-google-adk-python-v2-11.md)
