@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -384,6 +384,17 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-04:** Codex CLI 0.174.0 (2026-12-04) links the terminal to Codex Cloud:
+  `codex --cloud` and `codex resume --cloud` start and reopen cloud chats, and the
+  Agent Command Center lists local and cloud tasks together. Claude Code 2.1.336
+  (2026-12-03) makes WebFetch give up after 30 s of silence
+  (`CLAUDE_CODE_WEBFETCH_SILENCE_MS`), adds `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, makes
+  `claude plugin validate` warn about `bin/` files that claude.ai rejects, and lets org
+  settings supply hooks and a status line. GitHub added 17 verified MCP connectors to
+  Copilot (see [MCP](mcp.md)) and opt-in dependency vulnerability and licence scans to
+  Copilot code review (public preview, extra AI credits; see
+  [security](../practices/security.md)). Google shipped an Antigravity extension for
+  Eclipse (Eclipse Marketplace, Ctrl+Alt+K / Cmd+Option+E opens the panel).
 - **2026-12-03:** Claude Code 2.1.335 (2026-12-03) adds `claude mcp add --web` to turn a
   remote MCP server into a claude.ai connector (see [MCP](mcp.md)), click-to-open file
   paths, an `Interrupt` hook, and `/claude-api harness-audit`. VS Code 1.149
@@ -445,6 +456,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.336](../../sources/2026/12/2026-12-04-claude-code-2-1-336.md)
+- [Codex CLI 0.174.0](../../sources/2026/12/2026-12-04-codex-cli-0-174.md)
+- [Connect Azure DevOps, Trello, Cypress, and more to Copilot](../../sources/2026/12/2026-12-04-copilot-17-new-mcp-connectors.md)
+- [Copilot code review: dependency scans](../../sources/2026/12/2026-12-04-copilot-code-review-dependency-scans.md)
+- [Google Antigravity for Eclipse](../../sources/2026/12/2026-12-04-antigravity-eclipse-extension.md)
 - [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
 - [Visual Studio Code 1.149](../../sources/2026/12/2026-12-03-vscode-1-149-agent-features.md)
 - [Claude Code release 2.1.334](../../sources/2026/12/2026-12-02-claude-code-2-1-334.md)

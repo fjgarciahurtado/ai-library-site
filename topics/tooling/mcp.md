@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -204,6 +204,13 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-04:** GitHub added 17 GitHub-verified MCP connectors to Copilot (public
+  preview, all plans, 2026-12-03), including Azure DevOps, Semgrep, Cypress,
+  PlanetScale, ClickHouse, Sanity, Trello, and Todoist. Connect them in Copilot CLI with
+  `/mcp` > Connectors, or in VS Code under Agents > Customizations; Business and
+  Enterprise need the "Editor preview features" policy. OpenAI Agents SDK
+  1.0.0-alpha.4 brings MCP servers (including stdio servers in sandboxes) to its new
+  Codex-based loop (see [frameworks](../frameworks/landscape.md)).
 - **2026-12-03:** Claude Code 2.1.335 adds `claude mcp add --web`, which registers a
   remote MCP server as a claude.ai connector from the terminal (paid plans), so one
   command makes it available on every Claude surface. In organizations managed in the
@@ -246,6 +253,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Connect Azure DevOps, Trello, Cypress, and more to Copilot](../../sources/2026/12/2026-12-04-copilot-17-new-mcp-connectors.md)
 - [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
 - [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
 - [The 2026-07-28 MCP specification](../../sources/2026/10/2026-10-04-mcp-spec-2026-07-28.md)

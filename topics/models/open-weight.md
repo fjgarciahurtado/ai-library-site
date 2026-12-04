@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -168,12 +168,21 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-04:** Ollama 0.40.20 and 0.40.21 (2026-12-04) add MedGemma 2
+  (`ollama run medgemma2`), Molmo 3 4B/8B (`ollama run molmo3`, Apple silicon only for
+  now), and Alibaba's Qwen4-35B-A3B; model cards for MedGemma 2 and Qwen4-35B-A3B are
+  not yet in the library. GLM-5.4 size, rechecked: Z.ai's guide says the Loop
+  Transformer reuses 28 layers of the GLM-5 base "without increasing parameter count"
+  and calls this "750B scale"; GLM-5 to 5.3 are listed on Hugging Face at about
+  753–754B total. So 750B is most likely GLM-5.4's total, not active, count, and
+  Mistral's "750B Active Parameters" looks like a wording error. No GLM-5.4 weights are
+  on Hugging Face.
 - **2026-12-03:** GLM-5.4 now has API access outside Z.ai's Coding Plan: Mistral serves
   it on Mistral Cloud as `zai-glm-5-4` (2026-12-02), on EU endpoints with zero data
   retention, 1M context and 128K output, at GLM-5.3 prices ($1.40 input, $0.14 cached,
   $4.40 output per 1M tokens). Weights are still not public, and Mistral's post names no
-  licence. It lists "750B active parameters", which may be a total count; Z.ai has not
-  confirmed a size (see Open questions).
+  licence. It lists "750B active parameters", which is most likely the total count (see
+  2026-12-04).
 - **2026-12-02:** Primary sources for Inkling 2 Mini (Thinking Machines, 2026-11-20)
   confirm Apache 2.0 weights, with an acceptable use policy attached, on Hugging Face.
   The model has 26.4B total and 3.4B active parameters, a looped design, and 1M context
@@ -207,8 +216,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Open questions
 
-- GLM-5.4 size: Mistral's launch post (2026-12-02) says "750B Active Parameters", but
-  Z.ai's model page gives no parameter count. Is 750B the active or the total count?
+- GLM-5.4 size: partly answered (2026-12-04). Z.ai's guide says looping adds no
+  parameters to the GLM-5 base, described as "750B scale", and earlier GLM-5.x models
+  are about 753–754B total, so 750B is most likely the total. Still open: the active
+  parameter count, which no Z.ai page states, and whether weights will be published.
 
 - Flint benchmarks: the parameter counts and licence are confirmed by Recursive's model
   card (2026-10-23). Still open: why its SWE-bench Pro v2 score (89.7%) is above its
@@ -253,6 +264,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [Ollama v0.40.20 and v0.40.21](../../sources/2026/12/2026-12-04-ollama-0-40-20-molmo-3.md)
 - [DeepSeek-V4-Pro model card](../../sources/2026/10/2026-10-04-deepseek-v4-pro-model-card.md)
 - [Qwen3.5-397B-A17B model card](../../sources/2026/10/2026-10-04-qwen3-5-397b-model-card.md)
 - [Gemma 4 model card](../../sources/2026/10/2026-10-04-gemma-4-model-card.md)

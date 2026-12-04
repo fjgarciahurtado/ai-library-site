@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -209,6 +209,12 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-04:** drawio-design (MIT, new on 2026-11-28) ports the diagram-design skill
+  to native, editable `.drawio` files: 52 diagram types, brand profiles, a checker, and
+  PNG/SVG/PDF export via draw.io desktop. Install with
+  `npx skills add MitchStares/drawio-design` or as a Claude Code, Codex, or Gemini CLI
+  plugin. Very new and single-author, so treat it as early-stage. Google ADK 2.16.0 can
+  now build an ADK skill from SKILL.md text (`load_skill_from_markdown`).
 - **2026-12-02:** Google DeepMind expanded the Scientific Literature plugin in Antigravity
   (2026-12-01) with a Dataset Curator, a Citation Checker, and a Paper Finder skill. It
   published accuracy and per-paper cost for each: citation existence was 90.2% precise
@@ -258,6 +264,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [drawio-design: agent skill for editable draw.io diagrams](../../sources/2026/12/2026-12-04-drawio-design-agent-skill.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Agent Skills overview](../../sources/2026/10/2026-10-04-claude-agent-skills-overview.md)
 - [Claude Code release 2.1.304](../../sources/2026/10/2026-10-20-claude-code-2-1-304.md)

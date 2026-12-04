@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -215,6 +215,11 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-04:** Copilot code review can now flag vulnerable and unusually licensed
+  dependencies in the pull request that adds them (public preview, 2026-12-03). Turn on
+  "Dependency vulnerabilities" and "License compliance" under Settings > Copilot > Code
+  review. It skips low-severity advisories and uses a built-in licence list, not your
+  enterprise policy. Useful as a check on packages that coding agents add.
 - **2026-11-30:** MCP reference servers v2.6.0 (2026-11-27) fixed eight advisories:
   six in `mcp-server-git` (one High: Git LFS filters from repo config ran with server
   privileges), one in `mcp-server-fetch`, and one in `server-memory`. It is the second
@@ -250,6 +255,7 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Copilot code review: dependency scans](../../sources/2026/12/2026-12-04-copilot-code-review-dependency-scans.md)
 - [OWASP Top 10 for LLM Applications](../../sources/2026/10/2026-10-04-owasp-top-10-llm.md)
 - [Gemini 4 Argon](../../sources/2026/10/2026-10-04-gemini-4-argon.md)
 - [Expanding the Cyber Verification Program](../../sources/2026/10/2026-10-07-anthropic-cyber-verification-program.md)

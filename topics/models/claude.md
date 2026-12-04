@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-04
 ---
 
 ## Overview
@@ -193,6 +193,10 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-04:** Anthropic released a Terraform provider in beta (2026-12-03), source
+  `anthropics/anthropic` on the Terraform Registry. It manages workspaces, service
+  accounts, Workload Identity Federation issuers and rules, and Managed Agents agents,
+  environments, vaults, and skills (on Bedrock: agents, memory stores, and memories).
 - **2026-12-02:** Claude Managed Agents is in beta on Amazon Bedrock (2026-12-01). AWS
   bills it and IAM controls access. Use `AnthropicBedrock()` with `client.beta.agents`,
   `sessions`, and `memory_stores`; agents need an `execution_identity`. In Claude Code
@@ -245,6 +249,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude Platform release notes: Terraform provider (beta)](../../sources/2026/12/2026-12-04-claude-terraform-provider-beta.md)
 - [Claude Managed Agents on Amazon Bedrock (beta)](../../sources/2026/12/2026-12-02-claude-managed-agents-bedrock.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)
 - [Prompt caching docs](../../sources/2026/10/2026-10-04-claude-prompt-caching-docs.md)
