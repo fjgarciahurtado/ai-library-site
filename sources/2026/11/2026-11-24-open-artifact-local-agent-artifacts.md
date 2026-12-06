@@ -1,6 +1,6 @@
 ---
 title: "open-artifact: local, agent-agnostic artifacts"
-url: https://github.com/JimLiu/open-artifact
+url: https://github.com/openartifactsai/open-artifacts
 archived:
 type: repo
 author: Jim Liu
@@ -17,7 +17,8 @@ files: slides, UI designs, design systems, whiteboards, sheets, dashboards, docs
 motion. You can edit, comment on, and export them, with no account and no upload. It
 ships as a plugin for several agents and as a standalone skill. It was formerly called
 `baoyu-design`. `date_published` is the date the repo was read; it had about 460 stars
-in its first week.
+in its first week. By 2026-12-06 the repo had moved from `JimLiu/open-artifact` to
+`openartifactsai/open-artifacts`; check its README for current install names.
 
 ## Key points
 

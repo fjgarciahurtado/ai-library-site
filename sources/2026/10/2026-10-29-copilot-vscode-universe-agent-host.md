@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot in VS Code: Universe 2026 releases"
-url: https://github.blog/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases
+url: https://blog.github.com/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases/
 archived:
 type: release
 author: GitHub

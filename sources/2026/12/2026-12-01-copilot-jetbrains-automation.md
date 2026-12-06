@@ -1,6 +1,6 @@
 ---
 title: "Automation and more in GitHub Copilot for JetBrains"
-url: https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains
+url: https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/
 archived:
 type: release
 author: GitHub

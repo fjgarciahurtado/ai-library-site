@@ -1,6 +1,6 @@
 ---
 title: "Connect Supabase, Box, Calendly, and more to Copilot"
-url: https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot
+url: https://blog.github.com/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/
 archived:
 type: release
 author: GitHub

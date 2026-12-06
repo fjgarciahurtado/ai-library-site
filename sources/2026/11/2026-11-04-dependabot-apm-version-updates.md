@@ -1,6 +1,6 @@
 ---
 title: "Dependabot version updates support Agent Package Manager"
-url: https://github.blog/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager
+url: https://blog.github.com/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager/
 archived:
 type: release
 author: GitHub

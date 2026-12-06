@@ -1,6 +1,6 @@
 ---
 title: "Customize GitHub Copilot for your team"
-url: https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team
+url: https://blog.github.com/changelog/2026-11-18-customize-github-copilot-for-your-team/
 archived:
 type: release
 author: GitHub

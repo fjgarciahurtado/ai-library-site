@@ -1,6 +1,6 @@
 ---
 title: "Shared Copilot Automations for teams"
-url: https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations
+url: https://blog.github.com/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations/
 archived:
 type: release
 author: GitHub

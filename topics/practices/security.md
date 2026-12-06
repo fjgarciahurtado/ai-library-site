@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-06
 ---
 
 ## Overview
@@ -220,11 +220,13 @@ to limit what the agent can do if it is fooled.
   "Dependency vulnerabilities" and "License compliance" under Settings > Copilot > Code
   review. It skips low-severity advisories and uses a built-in licence list, not your
   enterprise policy. Useful as a check on packages that coding agents add.
-- **2026-11-30:** MCP reference servers v2.6.0 (2026-11-27) fixed eight advisories:
-  six in `mcp-server-git` (one High: Git LFS filters from repo config ran with server
-  privileges), one in `mcp-server-fetch`, and one in `server-memory`. It is the second
-  git-server batch this month, so treat repository contents as untrusted input (see How
-  to use it).
+- **2026-11-30:** MCP reference servers fixed two batches of advisories in November:
+  six in 2026.11.11 (High: command execution through repository Git config in
+  `mcp-server-git`) and eight in v2.6.0 on 2026-11-27 (six in `mcp-server-git`, one High:
+  Git LFS filters from repo config ran with server privileges; one in
+  `mcp-server-fetch`; one in `server-memory`). Treat repository contents as untrusted
+  input and pin `mcp-server-git>=2026.11.27` (see How to use it and
+  [MCP](../tooling/mcp.md)).
 - **2026-11-25:** Upgrade Pydantic AI to 2.74.0 or later if you use its
   `PlaywrightBrowser` tool (four advisories fixed; see
   [frameworks](../frameworks/landscape.md)). Claude Code 2.1.332's new
@@ -236,9 +238,6 @@ to limit what the agent can do if it is fooled.
   often.
 - **2026-11-18:** Prime Radiant's external sandboxes are experimental, and Copilot's
   on-demand secret scanning is new (see How to use it).
-- **2026-11-12:** The MCP reference servers fixed six advisories in 2026.11.11, including
-  command execution through repository Git config in `mcp-server-git` (High); upgrade
-  (see How to use it and [MCP](../tooling/mcp.md)).
 - **2026-11-04:** Dependabot support for APM-pinned skills and MCP servers covers
   version updates only; no advisory database for skills exists yet.
 

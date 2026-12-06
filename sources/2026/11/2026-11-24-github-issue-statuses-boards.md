@@ -1,6 +1,6 @@
 ---
 title: "GitHub issue statuses and repository boards (public preview)"
-url: https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview
+url: https://blog.github.com/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/
 archived:
 type: article
 author: GitHub

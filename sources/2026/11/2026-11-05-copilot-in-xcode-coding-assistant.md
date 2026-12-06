@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot is now available in Xcode's coding assistant"
-url: https://github.blog/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant
+url: https://blog.github.com/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant/
 archived:
 type: release
 author: GitHub

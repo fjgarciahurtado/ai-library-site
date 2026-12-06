@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-06
 ---
 
 ## Overview
@@ -49,12 +49,19 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 - **Prompt caching:** reuse of stable prompt prefixes at a large discount.
 - **Batch API:** asynchronous processing at about half price.
 - **Structured outputs:** JSON responses guaranteed to match a schema.
+- **Serving stack:** since November 2026 the Messages API runs on a Rust rewrite largely
+  written by Claude agents, with about 70% less CPU and about 20% lower median time to
+  first token (Anthropic's figures; see [coding agents](../tooling/coding-agents.md)).
 - **Agent features:** [Skills](../tooling/skills.md), an [MCP](../tooling/mcp.md)
   connector, memory tool, compaction, and Managed Agents (an agent loop and sandbox that
   Anthropic hosts; sandboxes can be self-hosted, and since 2026-11-12 the whole service
   can be too, on request: `cma-server` with PostgreSQL 16+, workers in your sandboxes,
   and model calls to the Claude API, Bedrock, Claude on Google Cloud, Foundry, or your
-  own gateway). Anthropic donated the Agent Skills standard to the Agentic AI Foundation
+  own gateway; self-hosting is arranged through the Anthropic account team, and some
+  hosted-only features are missing). Since 2026-12-01 Managed Agents is also in beta on
+  Amazon Bedrock: AWS bills it and IAM controls access; use `AnthropicBedrock()` with
+  `client.beta.agents`, `sessions`, and `memory_stores`, and give each agent an
+  `execution_identity`. Anthropic donated the Agent Skills standard to the Agentic AI Foundation
   on 2026-10-22.
 - **Platform governance:** inference hooks (GA for Claude Enterprise since 2026-10-20)
   allow or deny every governed prompt server-side (see
@@ -174,7 +181,13 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 - For spend reports per model, workspace, key, or user, use the Usage and Cost Analytics
   API (beta since 2026-10-29); the older Usage and Cost API and the Enterprise usage and
   cost reports are legacy but supported (see
-  [cost and caching](../practices/cost-and-caching.md)).
+  [cost and caching](../practices/cost-and-caching.md)). Per-project figures come from
+  the Enterprise Analytics endpoint `GET /v1/organizations/analytics/projects` (beta,
+  2026-11-30), and the Compliance API covers the new projects experience.
+- To manage the platform as code, use the Terraform provider (beta, 2026-12-03, source
+  `anthropics/anthropic` on the Terraform Registry). It manages workspaces, service
+  accounts, Workload Identity Federation issuers and rules, and Managed Agents agents,
+  environments, vaults, and skills (on Bedrock: agents, memory stores, and memories).
 - For long agent loops, try message threads (beta `message-threads-2026-08-12`, since
   2026-11-02): after the first request, send only the new messages with
   `"thread": {"type": "continue", "previous_message_id": ...}`, or use the SDK helper
@@ -193,36 +206,21 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
-- **2026-12-04:** Anthropic released a Terraform provider in beta (2026-12-03), source
-  `anthropics/anthropic` on the Terraform Registry. It manages workspaces, service
-  accounts, Workload Identity Federation issuers and rules, and Managed Agents agents,
-  environments, vaults, and skills (on Bedrock: agents, memory stores, and memories).
-- **2026-12-02:** Claude Managed Agents is in beta on Amazon Bedrock (2026-12-01). AWS
-  bills it and IAM controls access. Use `AnthropicBedrock()` with `client.beta.agents`,
-  `sessions`, and `memory_stores`; agents need an `execution_identity`. In Claude Code
-  2.1.334 and the Agent SDK, auto-compact now starts at about 400K tokens by default on
-  most 1M-context models (see [coding agents](../tooling/coding-agents.md)).
+- **2026-12-04:** New platform betas this week: Managed Agents on Amazon Bedrock
+  (2026-12-01), the Terraform provider (2026-12-03), and the projects analytics endpoint
+  (2026-11-30). Claude Code and the Agent SDK now auto-compact at about 400K tokens by
+  default on most 1M-context models (see [coding agents](../tooling/coding-agents.md)).
 - **2026-12-01:** As scheduled, Sonnet 4.5 is retired and fast mode on Opus 4.8 is
-  removed (2026-11-30); both now return errors. The same release notes add a beta
-  Enterprise Analytics endpoint (`GET /v1/organizations/analytics/projects`), and the
-  Compliance API now covers the new projects experience. Haiku 4.5 still has no
-  deprecation notice (rechecked 2026-12-01).
-- **2026-11-26:** Anthropic's Messages API now runs on a Rust rewrite largely written
-  by Claude agents (about 70% less CPU, about 20% lower median time to first token; see
-  [coding agents](../tooling/coding-agents.md)).
-- **2026-11-24:** Opus 4.5 is deprecated (2026-11-23) and retires on 2027-01-22; Sonnet
-  4.5 retires on 2026-11-30. Enterprise Frontier Safeguards is in beta. Haiku 4.5 is
-  still the only 4.5 model without a deprecation notice (see Open questions).
-- **2026-11-18:** Linked billing is in beta on the Claude API (2026-11-17; see How to
-  use it).
-- **2026-11-13:** Self-hosted Claude Managed Agents (2026-11-12) is available only
-  through the Anthropic account team, and some hosted-only features are missing (see the
-  docs' "differences" page).
-- **2026-11-10:** Fable 5.2 is the newest model (2026-11-09; see How to use it), but the
-  models overview (2026-11-11) still recommends Opus 5.5 as the default starting model.
-- **2026-10-30:** Fast mode on Opus 4.8 was deprecated (removed 2026-11-30); move
+  removed (2026-11-30); both now return errors. Move to Sonnet 5.5, and move
   `speed: "fast"` traffic to Opus 5.5. Opus 4.8 itself stays Active (retirement not
   before 2027-05-28).
+- **2026-11-24:** Opus 4.5 is deprecated (2026-11-23) and retires on 2027-01-22.
+  Enterprise Frontier Safeguards is in beta. Haiku 4.5 is still the only 4.5 model
+  without a deprecation notice (rechecked 2026-12-01; see Open questions).
+- **2026-11-18:** Linked billing is in beta on the Claude API (2026-11-17; see How to
+  use it).
+- **2026-11-10:** Fable 5.2 is the newest model (2026-11-09; see How to use it), but the
+  models overview (2026-11-11) still recommends Opus 5.5 as the default starting model.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot weekly releases: November 2"
-url: https://github.blog/changelog/2026-11-06-github-copilot-weekly-releases-november-2
+url: https://blog.github.com/changelog/2026-11-06-github-copilot-weekly-releases-november-2/
 archived:
 type: release
 author: GitHub

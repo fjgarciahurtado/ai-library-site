@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-06
 ---
 
 ## Overview
@@ -95,6 +95,22 @@ operators with over US$10 billion in revenue, who need a Z.ai security review. I
 vLLM, SGLang, KTransformers, and Unsloth, with `reasoning_effort` set to `low`, `high`,
 or `max`.
 
+GLM-5.4 (2026-11-23) is Z.ai's first looped transformer: it runs 28 layers of the GLM-5
+base twice "without increasing parameter count" (see
+[transformers](../fundamentals/transformers.md)). Z.ai calls it "750B scale", and
+GLM-5 to 5.3 are listed on Hugging Face at about 753–754B total, so 750B is most likely
+the total count; Mistral's "750B Active Parameters" looks like a wording error. It has
+1M context and 128K output. It has no open weights so far: Z.ai offers it through its
+Coding Plan, and since 2026-12-02 Mistral serves it on Mistral Cloud as `zai-glm-5-4` (EU
+endpoints, zero data retention) at GLM-5.3 prices ($1.40 input, $0.14 cached, $4.40
+output per 1M tokens). GLM-5.3 remains the newest open GLM model.
+
+Thinking Machines' Inkling 2 Mini (2026-11-20) shows that looped open models now fit on
+one machine: 26.4B total and 3.4B active parameters (about 5.4B effective over three
+passes), text and image input, 1M context, and Apache 2.0 weights on Hugging Face with
+an acceptable use policy attached. `ollama run inkling-2-mini` runs it locally (Ollama
+0.40.17, Apple silicon only at first).
+
 Mistral Large 4 entered API preview on 2026-10-06 (`mistral-large-4-0`, $1.36 / $4.18
 per 1M tokens; Mistral reports 93% on Cybench). Its weights were still private on
 2026-10-29 but public on Hugging Face by 2026-11-01, keeping the "end of October"
@@ -135,7 +151,9 @@ Open weights are also spreading to non-language foundation models. Mistral's Tim
 model leads pre-trained zero-shot models on GIFT-Eval, TIME, and fev-bench, ahead of
 Chronos-2 and TimesFM-3 (vendor claims). Google's EmbeddingGemma 2 (2026-10-06, 740M
 parameters, Apache 2.0) is an open multimodal embedding model small enough for phones;
-see [embeddings](../fundamentals/embeddings.md). Mistral's Voxtral 3 speech family
+see [embeddings](../fundamentals/embeddings.md). Mistral Multimodal Embed (2026-11-30)
+is a 1.24B image, video, and text embedding model with Apache 2.0 weights on Hugging
+Face. Mistral's Voxtral 3 speech family
 (2026-10-20) covers voice agents: Small and Mini (4B) batch transcription, a realtime
 model under 500 ms, a TTS model, and a Voice Agent SDK on LiveKit, from $0.0035 per
 minute for transcription and $13 per 1M characters for TTS. Mistral reports about 4.1%
@@ -156,7 +174,17 @@ Model API and Muse Code; Wonder Full is for Muse Code subscribers only. Meta pub
 licence or prices and deferred benchmark scores to a separate report. Muse Ember
 (`muse-ember-1.0`, 2026-11-09) is the smallest and cheapest Muse model, for agent
 sub-work: 1M context, $0.10 / $0.50 per 1M tokens up to 200K, also API-only (Meta Model
-API, Muse Code, Google Cloud, Oracle Cloud), with no weights or licence mentioned.
+API, Muse Code, Google Cloud, Oracle Cloud), with no weights or licence mentioned. Meta
+reports it ahead of GPT-6 Luna and Claude Haiku 5.5 on Terminal-Bench 4.0 and OSWorld 2.1
+(vendor figures).
+
+Ollama keeps adding small open models to run locally. 0.40.15 (2026-11-06) added
+Xiaomi's MiMo V2.6, a 9B code and agent model (`ollama run mimo-v2.6`; licence not
+stated in the notes), and AutoTrust decision models (9b, 35b, and 27b-vl) that return
+choices, yes/no probabilities, or ratings; recurrent and vision models now serve
+concurrent requests. 0.40.20 and 0.40.21 (2026-12-04) added MedGemma 2
+(`ollama run medgemma2`), Molmo 3 4B and 8B (`ollama run molmo3`, Apple silicon only for
+now), and Alibaba's Qwen4-35B-A3B.
 
 Sources disagree on Gemma 4: it was announced on 2026-04-03, but the model card cites a
 July 2026 technical report and lists a 12B size that launch coverage did not mention.
@@ -168,51 +196,18 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
-- **2026-12-04:** Ollama 0.40.20 and 0.40.21 (2026-12-04) add MedGemma 2
-  (`ollama run medgemma2`), Molmo 3 4B/8B (`ollama run molmo3`, Apple silicon only for
-  now), and Alibaba's Qwen4-35B-A3B; model cards for MedGemma 2 and Qwen4-35B-A3B are
-  not yet in the library. GLM-5.4 size, rechecked: Z.ai's guide says the Loop
-  Transformer reuses 28 layers of the GLM-5 base "without increasing parameter count"
-  and calls this "750B scale"; GLM-5 to 5.3 are listed on Hugging Face at about
-  753–754B total. So 750B is most likely GLM-5.4's total, not active, count, and
-  Mistral's "750B Active Parameters" looks like a wording error. No GLM-5.4 weights are
-  on Hugging Face.
-- **2026-12-03:** GLM-5.4 now has API access outside Z.ai's Coding Plan: Mistral serves
-  it on Mistral Cloud as `zai-glm-5-4` (2026-12-02), on EU endpoints with zero data
-  retention, 1M context and 128K output, at GLM-5.3 prices ($1.40 input, $0.14 cached,
-  $4.40 output per 1M tokens). Weights are still not public, and Mistral's post names no
-  licence. It lists "750B active parameters", which is most likely the total count (see
-  2026-12-04).
-- **2026-12-02:** Primary sources for Inkling 2 Mini (Thinking Machines, 2026-11-20)
-  confirm Apache 2.0 weights, with an acceptable use policy attached, on Hugging Face.
-  The model has 26.4B total and 3.4B active parameters, a looped design, and 1M context
-  (see the table). Looped models with open weights are now a real option on one machine.
-- **2026-12-01:** Mistral released Mistral Multimodal Embed (2026-11-30), a 1.24B
-  image, video, and text embedding model, with Apache 2.0 weights on Hugging Face (see
-  [embeddings](../fundamentals/embeddings.md)). This is unlike Voxtral 3, whose
-  weights are still not public (see Open questions).
-- **2026-11-30:** GLM-5.4 still has no open weights: Z.ai's model page lists it for
-  Coding Plan users only (1M context, 128K output), with the API to follow after a
-  security assessment, and Hugging Face shows GLM-5.3 as the newest GLM model.
+- **2026-12-04:** GLM-5.4 still has no open weights (none on Hugging Face), but it now
+  has API access outside Z.ai through Mistral Cloud (2026-12-02); Mistral's post names
+  no licence (see GLM above).
+- **2026-12-04:** New local models in Ollama 0.40.20 and 0.40.21: MedGemma 2, Molmo 3,
+  and Qwen4-35B-A3B. Model cards for MedGemma 2 and Qwen4-35B-A3B are not yet in the
+  library, so their licences and sizes are unchecked here.
+- **2026-12-01:** Mistral's open releases are mixed: Mistral Multimodal Embed has Apache
+  2.0 weights, while Voxtral 3 weights are still not public and Large 4 uses a
+  restrictive licence (see Open questions).
 - **2026-11-25:** Licences keep adding carve-outs: Qwen Community 1.0 needs a separate
   licence for model-as-a-service and coding or office assistant businesses, wider than
   Mistral Large 4's or Kimi K3.1 Pro's, which target API hosting only (see the table).
-- **2026-11-24:** Z.ai's GLM-5.4 (2026-11-23), its first looped transformer, has no open
-  weights so far. It is available only through Z.ai's Coding Plan, so GLM-5.3 is still
-  the newest open GLM model.
-- **2026-11-23:** Ollama 0.40.17 (2026-11-21) adds Thinking Machines' Inkling 2 Mini
-  (`ollama run inkling-2-mini`; 26B / 5.4B active, text and images, Apple silicon only
-  for now). The licence, Apache 2.0, was confirmed on 2026-12-02.
-- **2026-11-11:** Meta released Muse Ember (2026-11-09), a low-cost agent model that is
-  API-only like the other Muse models, so Meta still has no open-weight release since
-  Llama 4. Meta reports it ahead of GPT-6 Luna and Claude Haiku 5.5 on Terminal-Bench
-  4.0 and OSWorld 2.1 (vendor figures).
-
-- **2026-11-09:** Ollama 0.40.15 (2026-11-06) adds Xiaomi's MiMo V2.6, a 9B model for code
-  and agent work (`ollama run mimo-v2.6`; licence not stated in the notes), and AutoTrust
-  decision models (9b, 35b, and 27b-vl, the larger two with image input) that return
-  choices, yes/no probabilities, or ratings. Recurrent and vision models now serve
-  concurrent requests, and Qwen3/Qwen3.5 support YaRN long context.
 
 ## Open questions
 

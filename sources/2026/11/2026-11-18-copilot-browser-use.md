@@ -1,6 +1,6 @@
 ---
 title: "Let GitHub Copilot interact with your browser"
-url: https://github.blog/changelog/2026-11-17-let-github-copilot-interact-with-your-browser
+url: https://blog.github.com/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/
 archived:
 type: release
 author: GitHub

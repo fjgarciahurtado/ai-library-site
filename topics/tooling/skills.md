@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-06
 ---
 
 ## Overview
@@ -177,6 +177,26 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   headless Chrome and FFmpeg (`npx skills add heygen-com/hyperframes`, or
   `claude plugin marketplace add heygen-com/hyperframes` then
   `claude plugin install hyperframes@hyperframes`; needs Node 22.19+).
+- **Workflow packs:** gstack (about 143k stars on 2026-12-01, MIT, releases daily)
+  bundles a design-review-QA-ship workflow as Claude Code skills and hooks
+  (`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git
+  ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup`, then `/review` or
+  `/qa`). claude-ready (MIT, 2026-11) scaffolds a repo's `CLAUDE.md`, rules, and
+  permissions in one guided pass. Both are described in
+  [coding agents](coding-agents.md) under How to use it.
+- **Editable diagrams:** drawio-design (MIT, 2026-11-28) ports the diagram-design skill
+  to native `.drawio` files: 52 diagram types, brand profiles, a checker, and PNG, SVG,
+  or PDF export through draw.io desktop (`npx skills add MitchStares/drawio-design`, or
+  as a Claude Code, Codex, or Gemini CLI plugin). It is new and single-author, so treat
+  it as early-stage.
+- **Measured vendor skills:** Google DeepMind's Scientific Literature plugin for
+  Antigravity (expanded 2026-12-01) adds a Dataset Curator, a Citation Checker, and a
+  Paper Finder skill, and publishes accuracy and per-paper cost for each (citation
+  existence: 90.2% precision, 70.1% recall on Gemini 4 Argon). Shipping a skill with
+  measurements is still rare.
+- **Skills in frameworks:** Google ADK 2.16.0 (2026-12-03) builds an ADK skill from
+  SKILL.md text (`load_skill_from_markdown`), and crewAI's `load_skill` reads a skill's
+  reference files since 1.15.48 (see [frameworks](../frameworks/landscape.md)).
 
 ## How to use it
 
@@ -209,31 +229,10 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
-- **2026-12-04:** drawio-design (MIT, new on 2026-11-28) ports the diagram-design skill
-  to native, editable `.drawio` files: 52 diagram types, brand profiles, a checker, and
-  PNG/SVG/PDF export via draw.io desktop. Install with
-  `npx skills add MitchStares/drawio-design` or as a Claude Code, Codex, or Gemini CLI
-  plugin. Very new and single-author, so treat it as early-stage. Google ADK 2.16.0 can
-  now build an ADK skill from SKILL.md text (`load_skill_from_markdown`).
-- **2026-12-02:** Google DeepMind expanded the Scientific Literature plugin in Antigravity
-  (2026-12-01) with a Dataset Curator, a Citation Checker, and a Paper Finder skill. It
-  published accuracy and per-paper cost for each: citation existence was 90.2% precise
-  with 70.1% recall on Gemini 4 Argon. It is a rare case of a vendor skill shipped with
-  measurements. Skipped from today's GitHub trends: inkworks-skill (3D explainer pages;
-  760 stars on two commits), generate-icons (one commit), and SeniorMode (four days
-  old). All are too young or too thin to recommend yet.
-- **2026-12-01:** gstack (about 143k stars, MIT, releases daily) bundles a whole
-  design-review-QA-ship workflow as Claude Code skills and hooks. Install it with
-  `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git
-  ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup`, then start with
-  `/review` or `/qa`. claude-ready (new, MIT) is a one-command skill that scaffolds a
-  repo's `CLAUDE.md`, rules, and permissions. Both are described in
-  [coding agents](coding-agents.md) under How to use it. Skipped: unprompted, a UI
-  design-lint skill that is three days old with 470 stars but only 3 forks.
-- **2026-11-30:** Two large, actively released packs added: last30days (recent
-  community research, about 78k stars) and HyperFrames (video as HTML, about 93k stars,
-  near-daily releases). Both ship as a Claude Code plugin and as `npx skills` installs
-  (see Key concepts).
+- **2026-12-04:** Large, fast-moving packs dominate new skill releases: gstack (about
+  143k stars, daily releases), HyperFrames (about 93k, near-daily), and last30days
+  (about 78k) were all added this week (see Key concepts). Young repos skipped as too
+  thin to recommend yet: inkworks-skill, generate-icons, SeniorMode, and unprompted.
 - **2026-11-27:** Skills served over MCP (SEP-2640) now work in two clients, Claude
   Code 2.1.332 (beta) and VS Code 1.148; expect more (see Skills served by MCP servers).
 - **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server

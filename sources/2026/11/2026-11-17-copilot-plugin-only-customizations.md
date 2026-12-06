@@ -1,6 +1,6 @@
 ---
 title: "Control where GitHub Copilot customizations come from"
-url: https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from
+url: https://blog.github.com/changelog/2026-11-16-control-where-github-copilot-customizations-come-from/
 archived:
 type: article
 author: GitHub

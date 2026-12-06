@@ -1,6 +1,6 @@
 ---
 title: "code-modernization plugin 1.2.0: extraction depth and agent approval"
-url: https://github.com/anthropics/claude-plugins-official/commit/6f41066a18fefb6768fe37f5f6ffc599204eb10
+url: https://github.com/anthropics/claude-plugins-official/commit/6f410661a18fefb6768fe37f5f6ffc599204eb10
 archived:
 type: release
 author: Anthropic

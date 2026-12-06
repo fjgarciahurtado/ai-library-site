@@ -1,6 +1,6 @@
 ---
 title: "GitHub Agentic Workflows generally available"
-url: https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available
+url: https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/
 archived:
 type: release
 author: GitHub

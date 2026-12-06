@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-06
 ---
 
 ## Overview
@@ -64,7 +64,14 @@ the de facto standard, with official SDKs in many languages.
   GitHub Mobile (all plans; Business and Enterprise need the `Editor preview features`
   policy). Eight more were added on 2026-11-18 (Box, Buildkite, Calendly, ClickUp,
   Mixpanel, Supabase, Webflow, Wix); enterprises that allowlist MCP servers one by one
-  must add them. VS Code's customizations browser lists MCP servers next to skills and plugins.
+  must add them. Seventeen more followed on 2026-12-03, including Azure DevOps, Semgrep,
+  Cypress, PlanetScale, ClickHouse, Sanity, Trello, and Todoist (VS Code: Agents >
+  Customizations). VS Code's customizations browser lists MCP servers next to skills and
+  plugins. Copilot for JetBrains can use the IDE's built-in MCP server, GA for JetBrains
+  IDEs 2026.1+ (2026-11-30), with nothing extra to install. In Claude Code 2.1.335
+  (2026-12-03), `claude mcp add --web <name> <url>` registers a remote MCP server as a
+  claude.ai connector from the terminal (paid plans), so one command makes it available
+  on every Claude surface.
 - **Adoption of the stateless spec:** Claude Code negotiates the 2026-07-28 protocol by
   default for local stdio servers since 2.1.292 (2026-10-06; opt out with
   `MCP_PROTOCOL_NEGOTIATION=legacy`, and servers that do not answer fall back to the old
@@ -95,14 +102,25 @@ the de facto standard, with official SDKs in many languages.
   other top-level keys such as `$schema` from `.mcp.json`; 2.1.328 lets `mcp_tool` hooks
   fail closed with `"onFailure": "block"`; and since 2.1.329 (2026-11-19) `/mcp` shows a
   remote HTTP server's JSON-RPC refusal error as a "Server message" row, which helps
-  debug auth and connection failures.
+  debug auth and connection failures. Since 2.1.335, in organizations managed in the
+  Enterprise Admin Console, local MCP servers stop when "Allow local MCP servers" is off
+  unless an admin allowlist names them. The TypeScript Agent SDK 0.3.333 (2026-11-30)
+  delivers `mcpServers` config at `'initialize'` by default; apps on Claude Code older
+  than 2.1.326 must upgrade it or set `mcpServersDelivery: 'argv'`.
 - **Client behaviour in Codex:** since Codex CLI 0.164.0 (2026-10-23) MCP connections
   can sign in with Codex account grants or a dedicated sign-in, including OAuth clients
   that need a secret; tool-list changes apply within a turn, and coordinated OAuth
   refresh is on by default. [Codex CLI 0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0)
   (2026-11-18) adds experimental support for identically named MCP servers across
   environments. Since 0.172.0 (2026-11-24) optional stdio MCP servers start only on
-  their first tool call, and app tools can be approved one by one.
+  their first tool call, and app tools can be approved one by one. Since 0.173.0
+  (2026-12-02) MCP server connections are shared by default (older local servers that
+  need `initialize` still work), and MCP-tool hooks can block a call when they fail
+  (`onFailure: "block"`), as in Claude Code.
+- **In agent frameworks:** OpenAI Agents SDK 1.0.0-alpha.4 (2026-12-04) brings MCP
+  servers, including stdio servers in sandboxes, to its Codex-based loop, and crewAI
+  1.15.48 can sign each MCP HTTP request with an `httpx.Auth` (see
+  [frameworks](../frameworks/landscape.md)).
 - **Deferred loading:** the Gemini API's tool retrieval (preview, 2026-11-19) accepts
   `defer_loading` on remote MCP servers, so their schemas load only when needed (see
   [tool use](../agents/tool-use.md)). Ollama 0.40.17 (2026-11-21) brings deferred tool
@@ -204,41 +222,20 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
-- **2026-12-04:** GitHub added 17 GitHub-verified MCP connectors to Copilot (public
-  preview, all plans, 2026-12-03), including Azure DevOps, Semgrep, Cypress,
-  PlanetScale, ClickHouse, Sanity, Trello, and Todoist. Connect them in Copilot CLI with
-  `/mcp` > Connectors, or in VS Code under Agents > Customizations; Business and
-  Enterprise need the "Editor preview features" policy. OpenAI Agents SDK
-  1.0.0-alpha.4 brings MCP servers (including stdio servers in sandboxes) to its new
-  Codex-based loop (see [frameworks](../frameworks/landscape.md)).
-- **2026-12-03:** Claude Code 2.1.335 adds `claude mcp add --web`, which registers a
-  remote MCP server as a claude.ai connector from the terminal (paid plans), so one
-  command makes it available on every Claude surface. In organizations managed in the
-  Enterprise Admin Console, local MCP servers now stop when "Allow local MCP servers" is
-  off unless an admin allowlist names them. CrewAI 1.15.48 can sign each MCP HTTP request
-  with an `httpx.Auth`.
-- **2026-12-02:** Codex CLI 0.173.0 (2026-12-02) shares MCP server connections by
-  default and still supports older local servers that need `initialize` first. MCP-tool
-  hooks can now block a call when they fail (`onFailure: "block"`), as in Claude Code.
-- **2026-12-01:** Copilot for JetBrains can now use the IDE's built-in MCP server, GA
-  for JetBrains IDEs 2026.1+ (2026-11-30), with nothing extra to install. The TypeScript
-  Claude Agent SDK 0.3.333 now delivers `mcpServers` config at `'initialize'` by
-  default. Apps on Claude Code older than 2.1.326 must upgrade it or set
-  `mcpServersDelivery: 'argv'`.
-- **2026-11-30:** Reference servers v2.6.0 (2026-11-27) fixed eight more advisories in
-  the git, fetch, and memory servers, one of them High; upgrade (see How to use it).
+- **2026-12-04:** Hosted connectors are growing fast: GitHub Copilot has announced 51
+  GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
+  2026-12-03; current list not counted), all still in public preview. Claude Code's `claude mcp add --web` (2026-12-03) moves
+  servers you add locally into claude.ai connectors.
+- **2026-11-30:** Reference servers had two security batches in three weeks (six
+  advisories in 2026.11.11, eight in v2.6.0 on 2026-11-27, one High); keep them pinned to
+  current versions (see How to use it).
 - **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
   and VS Code 1.148 is the second client (see Key concepts).
 - **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:
   Gemini API (preview), Ollama 0.40.17, and Codex CLI 0.172.0 (see Deferred loading).
-- **2026-11-19:** GitHub Copilot connectors, including the eight added on 2026-11-18,
-  are still in public preview. GitHub Copilot Evals (preview) can test MCP tools (see
-  [evals](../practices/evals.md)).
 - **2026-11-13:** The file upload and download extension is a draft (2026-11-10; see Key
-  concepts); the maintainers aim to stabilise it by the end of 2026.
-- **2026-11-12:** Reference servers fixed six advisories in 2026.11.11 (see How to use
-  it), and the spec moved to a six-month release cycle (SEP-3398); the next version is
-  `2027-03-30`.
+  concepts); the maintainers aim to stabilise it by the end of 2026. The next spec
+  version is `2027-03-30` under the six-month cycle (SEP-3398).
 
 ## Open questions
 

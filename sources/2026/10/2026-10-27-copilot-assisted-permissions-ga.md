@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot assisted permissions generally available"
-url: https://github.blog/changelog/2026-10-26-github-copilot-assisted-permissions-generally-available
+url: https://blog.github.com/changelog/2026-10-26-github-copilot-assisted-permissions-generally-available/
 archived:
 type: release
 author: GitHub

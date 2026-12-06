@@ -1,6 +1,6 @@
 ---
 title: "Agent Merge watches and fixes pull requests in the cloud"
-url: https://github.blog/changelog/2026-10-28-agent-merge-watches-and-fixes-pull-requests-in-the-cloud
+url: https://blog.github.com/changelog/2026-10-28-agent-merge-watches-and-fixes-pull-requests-in-the-cloud/
 archived:
 type: release
 author: GitHub

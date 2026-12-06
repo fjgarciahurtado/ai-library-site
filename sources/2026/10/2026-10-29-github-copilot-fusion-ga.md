@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot Fusion generally available"
-url: https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion
+url: https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/
 archived:
 type: release
 author: GitHub

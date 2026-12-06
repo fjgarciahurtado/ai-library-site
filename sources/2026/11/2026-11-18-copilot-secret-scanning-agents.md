@@ -1,6 +1,6 @@
 ---
 title: "Secret scanning on demand for developers and agents"
-url: https://github.blog/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents
+url: https://blog.github.com/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents/
 archived:
 type: release
 author: GitHub

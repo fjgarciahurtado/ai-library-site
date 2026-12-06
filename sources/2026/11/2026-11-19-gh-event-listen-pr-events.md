@@ -1,6 +1,6 @@
 ---
 title: "Wait for pull request events with GitHub CLI"
-url: https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli
+url: https://blog.github.com/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli/
 archived:
 type: release
 author: GitHub

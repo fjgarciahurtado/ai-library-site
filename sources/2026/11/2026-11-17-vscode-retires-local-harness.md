@@ -1,6 +1,6 @@
 ---
 title: "VS Code retires the Local harness in February 2027"
-url: https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027
+url: https://blog.github.com/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/
 archived:
 type: article
 author: GitHub

@@ -1,6 +1,6 @@
 ---
 title: "Copilot code review billing will default to the organization"
-url: https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization
+url: https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/
 archived:
 type: release
 author: GitHub

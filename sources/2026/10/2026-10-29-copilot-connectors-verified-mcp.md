@@ -1,6 +1,6 @@
 ---
 title: "Copilot connectors: GitHub-verified MCP servers (public preview)"
-url: https://github.blog/changelog/2026-10-28-connect-your-tools-to-copilot-without-all-the-setup
+url: https://blog.github.com/changelog/2026-10-28-connect-your-tools-to-copilot-without-all-the-setup/
 archived:
 type: release
 author: GitHub

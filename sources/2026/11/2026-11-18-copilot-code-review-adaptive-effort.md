@@ -1,6 +1,6 @@
 ---
 title: "Copilot code review: adaptive effort, secret detection, and more"
-url: https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more
+url: https://blog.github.com/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/
 archived:
 type: release
 author: GitHub

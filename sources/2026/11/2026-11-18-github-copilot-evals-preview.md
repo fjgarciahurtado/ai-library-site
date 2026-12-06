@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot Evals is now in public preview"
-url: https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview
+url: https://blog.github.com/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/
 archived:
 type: release
 author: GitHub
