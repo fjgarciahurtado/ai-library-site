@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -65,7 +65,8 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   on 2026-10-22.
 - **Platform governance:** inference hooks (GA for Claude Enterprise since 2026-10-20)
   allow or deny every governed prompt server-side (see
-  [security](../practices/security.md)). `/v1/user_profiles` lets platforms tag requests
+  [security](../practices/security.md)); since 2026-12-04 (beta) they can also allow or
+  deny files attached on claude.ai. `/v1/user_profiles` lets platforms tag requests
   by end customer, so an enforcement action hits only that customer; profiles show
   `enforcement_status`. Organization webhooks in the Admin API (beta, header
   `webhooks-2026-10-07`) report profile restrictions.
@@ -206,6 +207,10 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-07:** File checks for inference hooks are in beta for Claude Enterprise
+  (2026-12-04; see [security](../practices/security.md)). No platform release notes or
+  deprecations after 2026-12-04; Haiku 4.5 still has no retirement date (see Open
+  questions).
 - **2026-12-04:** New platform betas this week: Managed Agents on Amazon Bedrock
   (2026-12-01), the Terraform provider (2026-12-03), and the projects analytics endpoint
   (2026-11-30). Claude Code and the Agent SDK now auto-compact at about 400K tokens by
@@ -234,9 +239,13 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   Haiku 5.5 is not yet named as its replacement. Still unchanged on 2026-11-24, when the
   page was rechecked after Opus 4.5 was deprecated: Haiku 4.5 is the only 4.5 model
   without a deprecation date. Rechecked 2026-12-01, after Sonnet 4.5 retired: still
-  Active, still "not sooner than October 15, 2026", and still no replacement named. With
-  at least 60 days' notice, it cannot retire before 2027-01-30. The page gives no
-  reason for the delay.
+  Active, still "not sooner than October 15, 2026", and still no replacement named.
+  Rechecked 2026-12-07: unchanged (`claude-haiku-4-5-20251001 | Active | N/A | Not
+  sooner than October 15, 2026`), and no deprecations have been added since Opus 4.5 on
+  2026-11-23. With at least 60 days' notice, it cannot retire before 2027-02-05. The page
+  gives no reason for the delay. Anyone moving off it should follow the Haiku 5.5
+  migration guide: `budget_tokens`, sampling parameters, and assistant prefill can
+  return 400 errors on Haiku 5.5.
 - Text watermark: answered 2026-11-10 (model list in Key concepts; no public text
   detector, detection API in private preview). Still open: when detection opens up, and
   why Opus 4.6 and the 4.5 models are unmarked on cloud partners.
@@ -247,6 +256,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)
 - [Claude Platform release notes: Terraform provider (beta)](../../sources/2026/12/2026-12-04-claude-terraform-provider-beta.md)
 - [Claude Managed Agents on Amazon Bedrock (beta)](../../sources/2026/12/2026-12-02-claude-managed-agents-bedrock.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)

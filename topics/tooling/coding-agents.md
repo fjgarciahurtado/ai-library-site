@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -145,7 +145,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   prompts, slash commands, or permission settings in ten slots (0.164, 2026-10-23).
 - **Unattended runs:** since 2.1.311 Claude Code no longer retries requests the API marks
   as not retryable (a retry loop could hang scripts); since 2.1.314 `claude -p` exits 1
-  when startup fails; and since 2.1.318 (2026-11-04) it reports when a stored claude.ai
+  when startup fails, and since 2.1.337 (2026-12-04) it also exits 1 with
+  `is_error: true` when auto mode cannot check an action (opt out with
+  `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`); and since 2.1.318 (2026-11-04) it reports when a stored claude.ai
   sign-in ends (`loginExpiresAt` in `claude auth status`, `credential_expires_at` in
   `claude -p` JSON, and a stderr warning from 10 days before). Since 2.1.318 background
   subagents move shell commands to the background after 3 minutes so the prompt cache
@@ -201,7 +203,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   helps you learn a repo by asking you to work out its design
   (`npx skills add EricJujianZou/rederive`; see [skills](skills.md)). claude-mem (about
   105K stars, Apache-2.0) is the most popular automatic-memory plugin for Claude Code and
-  other agents (see [memory](../agents/memory.md)). For design before implementation,
+  other agents (see [memory](../agents/memory.md)); to search raw past sessions
+  instead, cluede (early) indexes all transcripts behind MCP tools
+  (`/plugin marketplace add dwisiswant0/cluede`, then `/plugin install cluede@cluede`).
+  Since Claude Code 2.1.337 you can also skip the marketplace step for any plugin with
+  `/plugin install <git address>` (`owner/repo`, `https://…`, or `git@…`). For design before implementation,
   Google's Elephant-Goldfish Model plugin (Apache-2.0, 2026-11) drafts a design document
   with full context and has fresh, context-free subagents review it
   (`claude plugin marketplace add google/elephant-goldfish-model`, then
@@ -404,6 +410,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-07:** Claude Code 2.1.337 (2026-12-04, about 165 changes, mostly fixes) adds
+  `/plugin install <git address>` and background skills in Desktop, cloud, and Remote
+  Control sessions (`background: false` in frontmatter opts out). Over the weekend
+  Codex and Gemini CLI shipped only alphas and nightlies.
 - **2026-12-04:** Release pace stays high: Claude Code 2.1.333 to 2.1.336, Codex CLI
   0.173.0 and 0.174.0, and VS Code 1.149 shipped in the week to 2026-12-04, all folded
   into the sections above. Gemini CLI had only fix nightlies. Both Claude Code and Codex
@@ -439,6 +449,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.337](../../sources/2026/12/2026-12-07-claude-code-2-1-337.md)
+- [cluede: lossless, searchable memory for Claude Code](../../sources/2026/12/2026-12-07-cluede-claude-code-session-search.md)
 - [Claude Code release 2.1.336](../../sources/2026/12/2026-12-04-claude-code-2-1-336.md)
 - [Codex CLI 0.174.0](../../sources/2026/12/2026-12-04-codex-cli-0-174.md)
 - [Connect Azure DevOps, Trello, Cypress, and more to Copilot](../../sources/2026/12/2026-12-04-copilot-17-new-mcp-connectors.md)

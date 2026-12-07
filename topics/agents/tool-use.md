@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -76,9 +76,16 @@ how LLMs act in the world and the core of every agent.
   Python tool call's arguments and approve or reject it, optionally for the rest of the
   session, and Pydantic AI 2.71.0 (2026-11-18) adds `PermissionRule` to allow, ask, or
   deny tool and shell calls by rule.
+- For data tools, make reading the default and writing an explicit, approved step.
+  Datasette Agent (0.7a1, alpha) is a compact example: read-only `sql_query` with named
+  parameters, `execute_write_sql` and `save_query` only after approval in the chat, and a
+  plugin hook (`register_agent_tools`) for adding tools
+  (`datasette install datasette-agent`).
 
 ## Current state
 
+- **2026-12-07:** Simon Willison introduced Datasette Agent (2026-12-05), a chat agent
+  over SQLite with any tool-calling model via `llm`; still alpha (see How to use it).
 - **2026-11-20:** Deferred tool loading is in preview or alpha at two of the three
   vendors (Gemini tool retrieval, OpenAI Agents SDK `ToolSearch`); expect GA and API
   changes. Claude Code's Code Mode is still experimental.
@@ -108,5 +115,6 @@ how LLMs act in the world and the core of every agent.
 - [Gemini API Computer Use generally available](../../sources/2026/11/2026-11-02-gemini-computer-use-ga.md)
 - [Run tool calls from code with Code Mode](../../sources/2026/11/2026-11-16-claude-code-code-mode-docs.md)
 - [OpenAI Agents SDK v0.24.0-alpha.8](../../sources/2026/11/2026-11-17-openai-agents-sdk-alpha-8.md)
+- [Datasette Agent](../../sources/2026/12/2026-12-07-datasette-agent.md)
 - [Gemini API: tool retrieval (preview) and Genie 4 GA](../../sources/2026/11/2026-11-20-gemini-api-tool-retrieval-preview.md)
 - [Pydantic AI v2.71.0](../../sources/2026/11/2026-11-20-pydantic-ai-v2-71.md)

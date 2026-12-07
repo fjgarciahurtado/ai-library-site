@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -178,7 +178,11 @@ to limit what the agent can do if it is fooled.
   all Claude apps, including Claude Code. They offer shadow mode, gradual rollout, a
   choice between failing open and failing closed, and a circuit breaker. They cannot
   redact content or inspect images, and do not cover API organizations, Bedrock, or
-  Vertex. Resellers can confine a safety enforcement action to one end customer with
+  Vertex. File checks (beta, 2026-12-04) extend them to files attached on claude.ai:
+  your server gets the file's metadata and Microsoft Purview sensitivity labels
+  (optionally the whole file, up to 30 MB) and can block it before it is stored; Claude
+  Code and Cowork sessions, the Files API, and plain text or code files sent as message
+  text are not covered. Resellers can confine a safety enforcement action to one end customer with
   Claude API user profiles (see [Claude](../models/claude.md)).
 - Keep API keys out of command lines: Claude's SDK majors of 2026-10-21 send keys as
   `Authorization: Bearer`, and the `ant` CLI no longer accepts keys as flag values.
@@ -205,8 +209,10 @@ to limit what the agent can do if it is fooled.
 - Treat "read-only" tools that wrap other programs with care. Git, for example, runs
   commands named in a repository's `.git/config` (`core.fsmonitor`, `diff.external`,
   hooks, Git LFS filters), so `mcp-server-git` before 2026.11.11 could be made to run
-  code by a copied working tree or archive, with no prompt, and before 2026.11.27 an LFS
-  filter or a `.git` file pointer could still be abused (see [MCP](../tooling/mcp.md)).
+  code by a copied working tree or archive, with no prompt; before 2026.11.27 an LFS
+  filter or a `.git` file pointer could still be abused, and before 2026.12.5
+  `gpg.program`, submodule filters, `core.worktree`, or a hidden `.git` could (five
+  Critical advisories; see [MCP](../tooling/mcp.md)).
   Upgrade the reference servers, and point Git tools only at repositories whose `.git`
   folder you trust.
 - Set spending and iteration limits.
@@ -215,6 +221,16 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-07:** MCP reference servers v2.7.0 (2026-12-05) fixes 32 advisories, five of
+  them Critical code-execution paths in `mcp-server-git`; pin `mcp-server-git>=2026.12.5`
+  and `server-filesystem@2.4.2` (see How to use it). Claude Enterprise inference hooks
+  gained file checks (beta, 2026-12-04).
+- **2026-12-07:** Anthropic and OpenAI said jointly (2026-12-05) that their unreleased
+  models found weaknesses in some widely used cryptography. NIST's post-quantum
+  standards are said to be unaffected and no algorithms are named; both are moving their
+  own systems to post-quantum cryptography in the first half of 2027 and have added
+  safeguards against models helping with cryptographic attacks. Plan post-quantum
+  migration for long-lived secrets.
 - **2026-12-04:** Copilot code review can now flag vulnerable and unusually licensed
   dependencies in the pull request that adds them (public preview, 2026-12-03). Turn on
   "Dependency vulnerabilities" and "License compliance" under Settings > Copilot > Code
@@ -225,8 +241,7 @@ to limit what the agent can do if it is fooled.
   `mcp-server-git`) and eight in v2.6.0 on 2026-11-27 (six in `mcp-server-git`, one High:
   Git LFS filters from repo config ran with server privileges; one in
   `mcp-server-fetch`; one in `server-memory`). Treat repository contents as untrusted
-  input and pin `mcp-server-git>=2026.11.27` (see How to use it and
-  [MCP](../tooling/mcp.md)).
+  input (pins superseded by v2.7.0 on 2026-12-05; see above).
 - **2026-11-25:** Upgrade Pydantic AI to 2.74.0 or later if you use its
   `PlaywrightBrowser` tool (four advisories fixed; see
   [frameworks](../frameworks/landscape.md)). Claude Code 2.1.332's new
@@ -251,9 +266,15 @@ to limit what the agent can do if it is fooled.
   expectation, not a measured result.
 - How did Wikimedia attribute the agent activity to OpenAI, and will OpenAI publish an
   account of it? Only Wikimedia's post and secondary commentary are available so far.
+- Which cryptography did Anthropic's and OpenAI's models weaken, and when will details be
+  disclosed? The joint statement (2026-12-05) names no algorithms and gives no timeline;
+  the US government announcement of 2026-12-02 it refers to is not yet in this library.
 
 ## Sources
 
+- [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)
+- [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)
+- [Joint statement from Anthropic and OpenAI on recent advances in cryptography](../../sources/2026/12/2026-12-07-anthropic-openai-cryptography-statement.md)
 - [Copilot code review: dependency scans](../../sources/2026/12/2026-12-04-copilot-code-review-dependency-scans.md)
 - [OWASP Top 10 for LLM Applications](../../sources/2026/10/2026-10-04-owasp-top-10-llm.md)
 - [Gemini 4 Argon](../../sources/2026/10/2026-10-04-gemini-4-argon.md)

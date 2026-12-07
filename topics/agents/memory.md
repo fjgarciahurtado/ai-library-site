@@ -2,7 +2,7 @@
 title: "Memory for agents"
 tags: [memory, agents, tokens]
 related: [agents/agent-patterns, fundamentals/tokens-and-context, fundamentals/rag]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -52,6 +52,12 @@ knowledge outside it.
   thedotmack/claude-mem`) is the best-known example. It saves effort compared with
   hand-written notes, but it costs model calls and stores whatever the agent saw, so
   check its redaction settings.
+- **Searchable transcript archives:** instead of summarising, keep every raw transcript
+  and search it on demand. cluede (Apache-2.0, early, about 30 stars as of 2026-12-07)
+  archives `~/.claude/projects`, builds a redacted SQLite FTS5 index, and exposes it to
+  Claude Code as MCP tools (`/plugin marketplace add dwisiswant0/cluede`). Note that
+  Claude Code deletes transcripts after 30 days unless `cleanupPeriodDays` is raised in
+  `settings.json`, so any transcript-based layer needs that setting.
 
 ### Layers of memory (Anthropic, 2026-11-06)
 
@@ -92,6 +98,9 @@ above fit into one or more of its layers:
 
 ## Current state
 
+- **2026-12-07:** cluede (new this week in GitHub trends) adds full-text search over all
+  past Claude Code sessions through MCP tools; it stores transcripts verbatim, secrets
+  included (see Key concepts).
 - **2026-11-30:** Frameworks are building in session persistence and compaction:
   Pydantic AI 2.77 (2026-11-27) adds conversation stores for SQLite, Postgres, and
   MongoDB and a `compact_history()` hook that tools can trigger with
@@ -128,6 +137,7 @@ above fit into one or more of its layers:
 - [Codex CLI 0.165.0](../../sources/2026/10/2026-10-28-codex-cli-0-165-vertex.md)
 - [claude-mem](../../sources/2026/10/2026-10-30-claude-mem-persistent-agent-memory.md)
 - [codebase-memory-mcp](../../sources/2026/10/2026-10-30-codebase-memory-mcp-code-graph.md)
+- [cluede: lossless, searchable memory for Claude Code](../../sources/2026/12/2026-12-07-cluede-claude-code-session-search.md)
 - [Codex docs: Import from another agent](../../sources/2026/11/2026-11-05-codex-import-from-another-agent.md)
 - [The components of agent memory](../../sources/2026/11/2026-11-09-anthropic-components-of-agent-memory.md)
 - [Pydantic AI v2.77.0: conversation stores and compaction](../../sources/2026/11/2026-11-30-pydantic-ai-v2-77-compaction-stores.md)

@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 ---
 
 ## Overview
@@ -195,15 +195,18 @@ the de facto standard, with official SDKs in many languages.
   installs a skill and CLI (no MCP needed), or add the remote MCP server
   `https://mcp.context7.com/mcp` with a bearer API key. Queries go to Upstash's hosted
   service.
-- Keep reference servers up to date. `mcp-server-git` before 2026.11.11 runs commands
-  from a repository's own `.git/config` even on read-only calls such as `git_status`
-  (High, fixed 2026-11-11), and versions before 2026.11.27 could still run a Git LFS
-  filter named in the repo config (High), read outside `--repository`, or reveal
-  credentials (fixed in release v2.6.0, 2026-11-27). If you launch servers with `uvx`,
-  pin `mcp-server-git>=2026.11.27` and `mcp-server-fetch>=2026.11.27` so a cached old
-  version is not reused. For npm, pin `@modelcontextprotocol/server-memory@2.2.2` and
-  `@modelcontextprotocol/server-filesystem@2.4.1` (or later) explicitly: npm ranks the
-  new 2.x versions below the old date-based ones.
+- Keep reference servers up to date. Older `mcp-server-git` versions run code named by
+  the repository they open: from `.git/config` on calls as harmless as `git_status`
+  (fixed 2026.11.11), through a Git LFS filter (fixed 2026.11.27), and, until
+  2026.12.5, through `gpg.program`, submodule filters, `core.worktree`, or a hidden
+  `.git` (five Critical advisories, release v2.7.0, 2026-12-05), plus symlink and
+  hard-link escapes from `--repository`. v2.7.0 also fixes `--read-only-dir` bypasses in
+  server-filesystem and memory-exhaustion bugs in fetch. If you launch servers with
+  `uvx`, pin `mcp-server-git>=2026.12.5` and `mcp-server-fetch>=2026.12.5` so a cached
+  old version is not reused. For npm, pin `@modelcontextprotocol/server-filesystem@2.4.2`
+  and `@modelcontextprotocol/server-memory@2.2.3` (or later) explicitly: npm ranks the
+  new 2.x versions below the old date-based ones. Note that server-memory 2.2.3 errors
+  if the directory of `MEMORY_FILE_PATH` does not exist.
 - For local search over a big repo plus its logs and docs, try XERJ: install the binary
   (`curl -fsSL https://xerj.org/get | sh`; read the script first), start a node with
   `xerj --insecure --data-dir ~/xerj-data &` (localhost, single user only), run
@@ -226,9 +229,10 @@ the de facto standard, with official SDKs in many languages.
   GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
   2026-12-03; current list not counted), all still in public preview. Claude Code's `claude mcp add --web` (2026-12-03) moves
   servers you add locally into claude.ai connectors.
-- **2026-11-30:** Reference servers had two security batches in three weeks (six
-  advisories in 2026.11.11, eight in v2.6.0 on 2026-11-27, one High); keep them pinned to
-  current versions (see How to use it).
+- **2026-12-07:** Third reference-server security batch in under four weeks: v2.7.0
+  (2026-12-05) fixes 32 advisories, 5 Critical, all Critical ones in `mcp-server-git`
+  (after six in 2026.11.11 and eight in v2.6.0 on 2026-11-27). Upgrade and pin (see How
+  to use it).
 - **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
   and VS Code 1.148 is the second client (see Key concepts).
 - **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:
@@ -250,6 +254,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)
 - [Connect Azure DevOps, Trello, Cypress, and more to Copilot](../../sources/2026/12/2026-12-04-copilot-17-new-mcp-connectors.md)
 - [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
 - [Codex CLI 0.173.0](../../sources/2026/12/2026-12-02-codex-cli-0-173.md)
