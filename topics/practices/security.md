@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 ---
 
 ## Overview
@@ -221,6 +221,14 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-08:** A community skill,
+  [quantum-safe](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
+  (first commit 2026-12-05), inventories classical crypto and migrates it to hybrid
+  ML-KEM/ML-DSA/SLH-DSA. Its stand-alone `pqc_scan.py` is read-only and a cheap first
+  step toward the post-quantum migration urged on 2026-12-05; the repo is days old, so
+  review its edits. Claude Code 2.1.339 warns that auto mode's built-in safety check is
+  ending for sessions without the server-side check (see
+  [coding agents](../tooling/coding-agents.md)).
 - **2026-12-07:** MCP reference servers v2.7.0 (2026-12-05) fixes 32 advisories, five of
   them Critical code-execution paths in `mcp-server-git`; pin `mcp-server-git>=2026.12.5`
   and `server-filesystem@2.4.2` (see How to use it). Claude Enterprise inference hooks
@@ -272,6 +280,7 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [quantum-safe: post-quantum cryptography migration skill](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
 - [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)
 - [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)
 - [Joint statement from Anthropic and OpenAI on recent advances in cryptography](../../sources/2026/12/2026-12-07-anthropic-openai-cryptography-statement.md)

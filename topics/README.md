@@ -29,17 +29,17 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-06)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-07)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-08)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-08)
 - [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-07)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-06)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-08)
 
 ## Practices
 
 - [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-11-22)
-- [Evaluating LLM applications](practices/evals.md) (reviewed 2026-11-29)
+- [Evaluating LLM applications](practices/evals.md) (reviewed 2026-12-08)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-11-09)
-- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-07)
+- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-08)

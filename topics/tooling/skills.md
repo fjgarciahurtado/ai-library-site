@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-08
 ---
 
 ## Overview
@@ -229,6 +229,11 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-08:** New this week: quantum-safe, a post-quantum crypto migration skill
+  shipped as a plugin (`/plugin marketplace add DrCintas/quantum-safe`). Skipped: walle
+  (agent cleanup utility that deletes files; whole history is one day of commits) and
+  Claude-BugHunter (offensive red-team pack). The agentskills spec still has no
+  versioned release or security guidance (see Open questions).
 - **2026-12-04:** Large, fast-moving packs dominate new skill releases: gstack (about
   143k stars, daily releases), HyperFrames (about 93k, near-daily), and last30days
   (about 78k) were all added this week (see Key concepts). Young repos skipped as too
@@ -256,13 +261,20 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   [agentskills/agentskills](https://github.com/agentskills/agentskills) repo has no
   tagged releases, and [agentskills.io](https://agentskills.io/) lists the
   specification, creator guides (best practices, descriptions, evaluation, scripts), and
-  a client guide, but no security, versioning, or proposal pages yet.
+  a client guide, but no security, versioning, or proposal pages yet. Rechecked
+  2026-12-08: still no releases or tags; the latest commits (2026-11-04) added
+  `GOVERNANCE.md` and `MAINTAINERS.md` for the AAIF donation, so governance now lives
+  in the repo rather than on the site. The specification page has no security section
+  (network access appears only in the optional `compatibility` field) and no spec
+  version; the site's nine pages are unchanged. The repo has about 60 open issues and
+  75 open PRs, so proposals are queued but none merged since the donation.
 - Does APM's `apm.yml` format stay Microsoft's, or move toward a shared packaging
   standard for skills? No other agent vendor has said it will read `apm.yml` (as of
   2026-11-04).
 
 ## Sources
 
+- [quantum-safe: post-quantum cryptography migration skill](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
 - [drawio-design: agent skill for editable draw.io diagrams](../../sources/2026/12/2026-12-04-drawio-design-agent-skill.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Agent Skills overview](../../sources/2026/10/2026-10-04-claude-agent-skills-overview.md)

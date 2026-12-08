@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-08
 ---
 
 ## Overview
@@ -210,11 +210,11 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 | Framework | Latest stable | Date | Note |
 |---|---|---|---|
 | Microsoft Agent Framework | Python 1.26.0 / .NET 1.28.0 | 2026-11-13 / 2026-11-09 | 1.0 GA on 2026-04-03; Python 1.23 moved to MCP 2.x and 1.25 adds callable MCP discovery approval policies; Python 1.26 adds a 30 s Hyperlight limit (breaking) and deprecates the experimental memory store (Python checked 2026-12-03 on GitHub; the .NET release page shows 2026-11-06, see Open questions); .NET 1.28 adds a GA computer tool (`FoundryAITool.CreateComputerTool()`); .NET 1.26 had breaking AG-UI auth-scope and Docker parameter changes (checked 2026-11-12 on GitHub) |
-| OpenAI Agents SDK (Python) | 0.26.2 | 2026-12-01 | 0.26.0 breaking: Docker sandboxes need `DockerVolumeMountStrategy`; tripwires stop queued tools; 1.0.0-alpha.3 (2026-12-02) in preview makes the Codex harness the default; 1.0.0-alpha.4 (2026-12-04, GitHub only) restores MCP, agents as tools, and A2A, and custom `instructions` now replace the Codex base prompt (checked 2026-12-04) |
+| OpenAI Agents SDK (Python) | 0.26.2 | 2026-12-01 | 0.26.0 breaking: Docker sandboxes need `DockerVolumeMountStrategy`; tripwires stop queued tools; 1.0.0-alpha.3 (2026-12-02) in preview makes the Codex harness the default; 1.0.0-alpha.4 (2026-12-04, GitHub only) restores MCP, agents as tools, and A2A, and custom `instructions` now replace the Codex base prompt; 1.0.0-alpha.5 (2026-12-07) adds `inherit_env="all"` on `Sandbox` so sandbox commands see variables such as `DOCKER_HOST` (checked 2026-12-08) |
 | Google ADK (Python) | 2.16.0 | 2026-12-03 | 2.16 adds an experimental `GroundingPlugin`, `GridSearchAgentOptimizer`, a Gemini Decisions API classifier, and `load_skill_from_markdown`; breaking: `Workflow.retry_config` frozen after construction (checked 2026-12-04). 2.15: non-blocking tools in live agents, `pass_at_k` evals and per-argument tool scoring, fsspec artifacts; breaking: Visual Agent Builder removed, dynamic instruction routing on by default (checked 2026-11-20) |
 | Pydantic AI | 2.78.0 | 2026-12-02 | 2.78 wraps up before cost and timeout limits and falls back on rejected requests; Near-daily minor releases; 2.69 added `ToolBudgets` and Kubernetes/Windows sandboxes; 2.71 added harness capabilities (`WrapUpAtLimits`, `RequireVerification`, …), `PermissionRule`, `Goal`, `ToolBridge`; 2.74 adds a cross-provider `ComputerTool`/`ComputerUse()` and a `CDPBrowser` capability, and fixes six advisories (four in `PlaywrightBrowser`); 2.76 adds mid-session `UpdateTools` for realtime models and `CodeMode(allow_final_output=True)`; 2.77 adds SQLite/Postgres/MongoDB conversation stores and a `compact_history()` hook (checked 2026-12-03 on GitHub) |
 | Claude Agent SDK (Python) | 0.2.189 | 2026-11-25 | Notes after 0.2.177 not yet read (version checked 2026-12-04 on GitHub). 0.2.177 bundles Claude Code 2.1.317; `HookMatcher(on_failure="block")` makes hooks fail closed (checked 2026-11-03) |
-| Claude Agent SDK (TypeScript) | 0.3.336 | 2026-12-03 | 0.3.336 adds `config` to `PermissionDecisionClassification` (a host can report answering a permission itself) and matches Claude Code 2.1.336 (checked 2026-12-04). 0.3.335 adds the `Interrupt` hook event and `utilization_precise` in `get_usage`; the Agent tool result no longer lists the subagent's tools, and Read PDF page images come from `tool_result`. 0.3.334 (2026-12-01): parity with Claude Code 2.1.334; auto-compact defaults to about 400K on most 1M-context models (set `autoCompactWindow` in `modelSettings` to keep 1M); new `startup_failure_reason` values for Consumer Terms prompts and a missing `--resume` target. 0.3.333 (2026-11-30) breaking: `mcpServersDelivery` defaults to `'initialize'` (needs Claude Code 2.1.326+, or set `'argv'`); `tool_progress` heartbeats carry a `description`. 0.3.319 added MCP tasks in the background (`CLAUDE_AUTO_BACKGROUND_TASKS=1`); 0.3.317 added `onFailure: "block"` on hook matchers (checked 2026-12-03) |
+| Claude Agent SDK (TypeScript) | 0.3.339 | 2026-12-07 | 0.3.339 adds `askWhenAutoModeCannotCheck`, which sends actions to `canUseTool` instead of refusing them when auto mode's safety check is unavailable (only for apps where a person answers), and matches Claude Code 2.1.339 (checked 2026-12-08). 0.3.336 adds `config` to `PermissionDecisionClassification` (a host can report answering a permission itself) and matches Claude Code 2.1.336 (checked 2026-12-04). 0.3.335 adds the `Interrupt` hook event and `utilization_precise` in `get_usage`; the Agent tool result no longer lists the subagent's tools, and Read PDF page images come from `tool_result`. 0.3.334 (2026-12-01): parity with Claude Code 2.1.334; auto-compact defaults to about 400K on most 1M-context models (set `autoCompactWindow` in `modelSettings` to keep 1M); new `startup_failure_reason` values for Consumer Terms prompts and a missing `--resume` target. 0.3.333 (2026-11-30) breaking: `mcpServersDelivery` defaults to `'initialize'` (needs Claude Code 2.1.326+, or set `'argv'`); `tool_progress` heartbeats carry a `description`. 0.3.319 added MCP tasks in the background (`CLAUDE_AUTO_BACKGROUND_TASKS=1`); 0.3.317 added `onFailure: "block"` on hook matchers (checked 2026-12-03) |
 | CrewAI | 1.15.48 | 2026-12-02 | 1.15.48 adds approval before listed tools, tool calls kept across turns, skill reference files, and signed MCP HTTP requests; 1.15.46 adds `Flow.install_persistence`, typed state for conversational agents, and in-chat human feedback; 1.15.47 is docs only. 1.15.29 (2026-10-23) promoted AgentExecutor out of experimental (checked 2026-12-03 on GitHub) |
 | LlamaIndex | 0.14.26 | 2026-11-13 | Maintenance release: integrations raise their minimum Python version (breaking) and add Claude 5.5 and GPT-6 models; still no 0.15 or 1.0 (checked 2026-11-17 on GitHub and PyPI) |
 | LangGraph | 1.2.25 | 2026-12-01 | 1.2.25 is a bug-fix release (`stream_mode="tools"` alone now streams tool events live); 1.2.0 on 2026-05-12; 1.2.18 snapshots `DeltaChannel` every 100 updates instead of 1000 (faster reads on long threads, more storage; `snapshot_frequency=1000` restores the old value) (checked 2026-12-02 on GitHub) |
@@ -223,6 +223,11 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
+- **2026-12-08:** OpenAI Agents SDK 1.0.0-alpha.5 (2026-12-07) adds only
+  `inherit_env` for sandboxes, and its notes restate the 1.0 feature list, which
+  suggests the alpha scope is settling. The Claude Agent SDK (TypeScript) 0.3.339 adds a
+  human fallback for when auto mode's safety check is unavailable. Other watched
+  frameworks shipped only patches (LangGraph CLI 0.5.0 drops Python 3.10; vLLM 0.35.0).
 - **2026-12-04:** The OpenAI Agents SDK 1.0 line moves fast in GitHub-only alphas:
   alpha.3 (2026-12-02) made the Codex harness the default loop and alpha.4 (2026-12-04)
   restored MCP, agents as tools, and A2A while changing how `instructions` work. Expect
@@ -250,6 +255,8 @@ Release features are described under Key concepts.
 
 ## Sources
 
+- [Claude Agent SDK (TypeScript) v0.3.339](../../sources/2026/12/2026-12-08-claude-agent-sdk-ts-0-3-339.md)
+- [OpenAI Agents SDK v1.0.0-alpha.5](../../sources/2026/12/2026-12-08-openai-agents-sdk-1-0-alpha-5.md)
 - [DSPy 3.5.0 release notes](../../sources/2026/12/2026-12-06-dspy-3-5-release.md)
 - [OpenAI Agents SDK v1.0.0-alpha.4](../../sources/2026/12/2026-12-04-openai-agents-sdk-1-0-alpha-4.md)
 - [Google ADK (Python) v2.16.0](../../sources/2026/12/2026-12-04-google-adk-2-16.md)

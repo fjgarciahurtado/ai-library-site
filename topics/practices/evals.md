@@ -2,7 +2,7 @@
 title: "Evaluating LLM applications"
 tags: [evals, prompting, agents]
 related: [practices/prompting, agents/agent-patterns]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-08
 ---
 
 ## Overview
@@ -88,8 +88,19 @@ models in general; your own evals tell you what works for your use case.
    path; long tasks have many valid routes. OS-Omni (2026-11-26) does this for tasks
    averaging 67 human steps, and reports results per platform because averages hide
    large gaps.
+10. For stateful agents that act over weeks (coaches, assistants with memory), run the
+    real agent code against a virtual clock and an isolated database, with a simulated
+    user whose state is tracked in code. Grade each reply against written per-task
+    guidelines, using only data available at that moment, and require the judge to cite
+    the message and tool call behind every finding. Google uses this for Google Health
+    Coach (2026-12-07); it catches claims of actions that no tool call performed and
+    memory errors that single-turn evals miss.
 
 ## Current state
+
+- **2026-12-08:** Google described longitudinal simulation for its health-coach agent
+  (2026-12-07): weeks of use compressed into minutes via a virtual clock, with snapshots
+  to replay any step (see How to use it, step 10). No code or scores were published.
 
 - **2026-11-27:** OS-Omni, a 300-task computer-use benchmark across six platforms plus
   desktop-and-phone workflows, puts the best agent (Claude Opus 5.5) at 68.5% against
@@ -111,12 +122,15 @@ models in general; your own evals tell you what works for your use case.
 - How to evaluate multi-hour autonomous agent runs affordably. Partly answered
   (2026-11-27): OS-Omni shows a workable design (state-based checkers, step budgets of
   300–650, per-step timeouts), but its tasks take humans minutes, not hours, and the
-  paper's cost per run was not read. Still open for genuinely multi-hour runs.
+  paper's cost per run was not read. Still open for genuinely multi-hour runs. Google's
+  virtual-clock simulation (2026-12-07) makes multi-week runs cheap in wall-clock time,
+  but publishes no cost, accuracy, or judge-agreement figures.
 - Will other frontier labs give evaluators comparable (Tier 3) access? None had
   announced it as of 2026-10-16.
 
 ## Sources
 
+- [Longitudinal simulations for evaluating AI health agents](../../sources/2026/12/2026-12-08-google-longitudinal-agent-simulation-evals.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)
 - [AI Models Can Provably Hide Arbitrary Capabilities](../../sources/2026/10/2026-10-13-ai-models-hide-capabilities.md)
 - [An update on independent evaluators](../../sources/2026/10/2026-10-16-anthropic-independent-evaluators-update.md)

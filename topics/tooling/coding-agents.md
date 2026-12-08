@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 ---
 
 ## Overview
@@ -54,6 +54,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   falling back to the local classifier; `CLAUDE_CODE_AUTO_MODE_SERVER=0` restores the
   fallback. The same release adds `permissions.denyInsteadOfPrompting`, which denies any
   call that would wait on a prompt and lets the turn continue, for unattended runs.
+  Since 2.1.339 (2026-12-07), sessions without the server-side check (direct or gateway
+  connections) are warned that the built-in client-side check is ending (no date given),
+  including for hooks that edit tool input; auto mode now asks rather than refuses when
+  the check cannot run. The TypeScript Agent SDK's `askWhenAutoModeCannotCheck` routes
+  such actions to `canUseTool` for apps with a human reviewer.
   GitHub Copilot has a similar mode, "assisted permissions", generally available since
   2026-10-26 in Copilot CLI (`/permissions` → assisted), the Copilot app, and VS Code. A
   model lets clearly safe commands, paths, and URLs through and asks about the rest;
@@ -410,6 +415,12 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-08:** Claude Code 2.1.339 (2026-12-07) warns that auto mode's built-in
+  safety check is ending, makes Remote Control ask before turning on (remove
+  `disableRemoteControl: true` to get it back), installs `name@marketplace` plugins at
+  once at user scope, and adds Remote Control, `/background`, and `/fork` to Code Mode.
+  New tool: [go-anything](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md)
+  ports apps to Go piece by piece, gated on recorded outputs of the original (early).
 - **2026-12-07:** Claude Code 2.1.337 (2026-12-04, about 165 changes, mostly fixes) adds
   `/plugin install <git address>` and background skills in Desktop, cloud, and Remote
   Control sessions (`background: false` in frontmatter opts out). Over the weekend
@@ -449,6 +460,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.339](../../sources/2026/12/2026-12-08-claude-code-2-1-339.md)
+- [go-anything: port an app to Go, checked against the original](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md)
 - [Claude Code release 2.1.337](../../sources/2026/12/2026-12-07-claude-code-2-1-337.md)
 - [cluede: lossless, searchable memory for Claude Code](../../sources/2026/12/2026-12-07-cluede-claude-code-session-search.md)
 - [Claude Code release 2.1.336](../../sources/2026/12/2026-12-04-claude-code-2-1-336.md)
