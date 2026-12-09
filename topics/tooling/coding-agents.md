@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -415,6 +415,15 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-09:** Claude Code 2.1.340 (2026-12-08) makes accept-edits mode ask before
+  every `mv` (unattended runs need `Bash(mv *)` in `permissions.allow`), lets auto mode
+  block flagged browser and simulator actions from MCP servers despite allow rules, runs
+  macOS 15+ computer use in the background, and adds `lockedEffortLevel` for admins.
+  Codex CLI 0.175.0 (2026-12-09) replaces `codex cloud`/`codex apply` with
+  `codex exec --cloud` (scriptable, JSON output), lets Agent Plugins declare hooks in
+  `plugin.json`, and makes `/diff` cover the whole worktree. Gemini CLI 0.73.0
+  (2026-12-08) is hardening only (MCP OAuth origin checks, extension consent, ACP
+  `session/close`).
 - **2026-12-08:** Claude Code 2.1.339 (2026-12-07) warns that auto mode's built-in
   safety check is ending, makes Remote Control ask before turning on (remove
   `disableRemoteControl: true` to get it back), installs `name@marketplace` plugins at
@@ -460,6 +469,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.340](../../sources/2026/12/2026-12-09-claude-code-2-1-340.md)
+- [OpenAI Codex CLI 0.175.0](../../sources/2026/12/2026-12-09-codex-cli-0-175.md)
 - [Claude Code release 2.1.339](../../sources/2026/12/2026-12-08-claude-code-2-1-339.md)
 - [go-anything: port an app to Go, checked against the original](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md)
 - [Claude Code release 2.1.337](../../sources/2026/12/2026-12-07-claude-code-2-1-337.md)

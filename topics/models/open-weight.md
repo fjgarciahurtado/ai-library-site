@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -196,6 +196,11 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-09:** vLLM 0.35.0 (2026-12-08) can serve Kimi K3.1 Pro, Tencent HY4 and HY4
+  Flash, Thinking Machines Inkling 2 Small (594B total, 17B active, 1M context) and
+  Inkling 2 Mini, NVIDIA Nemotron Labs Diffusion 3B/8B, and Liquid AI LFM3-Omni. Its
+  default images move to CUDA 13.2.1, ROCm 10.1, and Python 3.14, so check drivers
+  before upgrading. Licences of the newly supported models are not checked here.
 - **2026-12-04:** GLM-5.4 still has no open weights (none on Hugging Face), but it now
   has API access outside Z.ai through Mistral Cloud (2026-12-02); Mistral's post names
   no licence (see GLM above).
@@ -259,6 +264,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [vLLM v0.35.0](../../sources/2026/12/2026-12-09-vllm-0-35.md)
 - [Ollama v0.40.20 and v0.40.21](../../sources/2026/12/2026-12-04-ollama-0-40-20-molmo-3.md)
 - [DeepSeek-V4-Pro model card](../../sources/2026/10/2026-10-04-deepseek-v4-pro-model-card.md)
 - [Qwen3.5-397B-A17B model card](../../sources/2026/10/2026-10-04-qwen3-5-397b-model-card.md)

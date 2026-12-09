@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -221,6 +221,15 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-09:** Anthropic's Usage Policy now prohibits using Claude to develop new
+  attacks on widely used cryptography (2026-12-08), enforced by safeguards on Opus 5.5,
+  Fable 5.2, and Mythos 5.2 for all customers, Cyber Verification Program included.
+  Crypto hygiene and migration work stays allowed (see
+  [Claude](../models/claude.md)). Pydantic AI 2.80.0 fixes an SSRF in its browser tools
+  (GHSA-7rc6-jpf2-2wcw, high) and a leak of server-side tool arguments to the chat UI
+  for MCP App tools (GHSA-h696-j8vf-685g); upgrade. Claude Managed Agents gain workload
+  authorization grants (beta), removing stored secrets for OAuth MCP servers (see
+  [MCP](../tooling/mcp.md)).
 - **2026-12-08:** A community skill,
   [quantum-safe](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
   (first commit 2026-12-05), inventories classical crypto and migrates it to hybrid
@@ -280,6 +289,9 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
+- [Pydantic AI v2.80.0](../../sources/2026/12/2026-12-09-pydantic-ai-2-80.md)
+- [Claude Platform release notes: workload authorization grants](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)
 - [quantum-safe: post-quantum cryptography migration skill](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
 - [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)
 - [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)

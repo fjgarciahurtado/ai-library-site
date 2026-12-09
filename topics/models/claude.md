@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -207,6 +207,12 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-09:** From 2026-12-08 the Usage Policy prohibits using Claude to develop new
+  attacks on widely used or post-quantum cryptography. Safeguards on Opus 5.5, Fable
+  5.2, and Mythos 5.2 may also block some legitimate cryptography research (expected
+  under 0.006% of Opus sessions); report false positives with `/feedback`. Centralized
+  Management for Enterprise admin keys is out of beta, and Managed Agents gain workload
+  authorization grants for MCP (beta; see [MCP](../tooling/mcp.md)).
 - **2026-12-07:** File checks for inference hooks are in beta for Claude Enterprise
   (2026-12-04; see [security](../practices/security.md)). No platform release notes or
   deprecations after 2026-12-04; Haiku 4.5 still has no retirement date (see Open
@@ -256,6 +262,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
 - [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)
 - [Claude Platform release notes: Terraform provider (beta)](../../sources/2026/12/2026-12-04-claude-terraform-provider-beta.md)
 - [Claude Managed Agents on Amazon Bedrock (beta)](../../sources/2026/12/2026-12-02-claude-managed-agents-bedrock.md)

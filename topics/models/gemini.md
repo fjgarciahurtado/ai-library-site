@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -196,6 +196,12 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-09:** Nano Banana 3 (`gemini-nano-banana-3`, 2026-12-08) is GA on the paid
+  tier: object-level edits, 3–6 editable layers, transparent PNG, layered SVG, and
+  upscaling to 8K, with `minimal`/`medium`/`high` thinking; prices are on the pricing
+  page, not recorded here. AI Studio adds a Managed Agents dashboard (triggers,
+  workspace files, allowlists, credentials). Lyria RealTime and the Live Music API shut
+  down on 2026-12-15 with no real-time replacement.
 - **2026-12-03:** Gemini 4 reaches the Live API: `gemini-4-live` and
   `gemini-4-live-translate` (2026-12-02) replace 3.8 Live and 3.5 Live Translate at the
   same token prices, with adjustable thinking and mid-call tool updates (see Key
@@ -245,6 +251,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Nano Banana 3, AI Studio Managed Agents dashboard, and Lyria RealTime shutdown](../../sources/2026/12/2026-12-09-gemini-nano-banana-3.md)
 - [Gemini 4 Live and Gemini 4 Live Translate](../../sources/2026/12/2026-12-03-gemini-4-live.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
 - [Gemini 4 Argon](../../sources/2026/10/2026-10-04-gemini-4-argon.md)

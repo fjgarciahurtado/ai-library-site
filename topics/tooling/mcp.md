@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-09
 ---
 
 ## Overview
@@ -225,6 +225,12 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-09:** Claude Managed Agents can call OAuth-protected MCP servers with
+  workload authorization grants (beta, by request, 2026-12-08): the agent authenticates
+  as itself, so no MCP client secret is stored. The TypeScript Claude Agent SDK
+  0.3.340 deprecates its MCP SDK v1 peer dependency and will switch to
+  `@modelcontextprotocol/server` `^2.3.0` in a release at least seven days later (see
+  Open questions).
 - **2026-12-04:** Hosted connectors are growing fast: GitHub Copilot has announced 51
   GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
   2026-12-03; current list not counted), all still in public preview. Claude Code's `claude mcp add --web` (2026-12-03) moves
@@ -249,11 +255,18 @@ the de facto standard, with official SDKs in many languages.
   Remote Control connectors since 2026-10-14. Microsoft Agent Framework (Python) moved to
   MCP 2.x in 1.23.0 (2026-10-22). Checked 2026-10-26: the Codex 0.164 and ADK 2.13
   release notes do not mention the 2026-07-28 protocol, and modelcontextprotocol.io has
-  no client support matrix. Still unknown: other major clients, and how many servers
-  support it.
+  no client support matrix. Updated 2026-12-09: the TypeScript Claude Agent SDK
+  (0.3.340, 2026-12-08) is the first SDK in the library to set a dated move off MCP SDK
+  v1: `@modelcontextprotocol/sdk` is deprecated as a peer dependency and replaced by
+  `@modelcontextprotocol/server` `^2.3.0` no sooner than 2026-12-15. Apps embedding MCP
+  servers through it should declare the v1 package themselves or migrate. Codex 0.175
+  and Gemini CLI 0.73 notes still do not mention the new protocol. Still unknown: other
+  major clients, and how many servers support it.
 
 ## Sources
 
+- [Claude Platform release notes: workload authorization grants](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)
+- [Claude Agent SDK (TypeScript) v0.3.340](../../sources/2026/12/2026-12-09-claude-agent-sdk-ts-0-3-340.md)
 - [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)
 - [Connect Azure DevOps, Trello, Cypress, and more to Copilot](../../sources/2026/12/2026-12-04-copilot-17-new-mcp-connectors.md)
 - [Claude Code release 2.1.335](../../sources/2026/12/2026-12-03-claude-code-2-1-335.md)
