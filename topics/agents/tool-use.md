@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -84,6 +84,12 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-10:** The Claude Messages API supports async tools (2026-12-09): reply to a
+  slow call with a `tool_result` whose `status` is `"running"` and let Claude wait or
+  check back through a declared tool; `capabilities.async_tools.supported` in the Models
+  API says which models support it. Managed Agents get async tools in beta
+  (`async_tools: {"type": "enabled"}`) and `auto` / `always_ask` permission policies for
+  custom tools.
 - **2026-12-07:** Simon Willison introduced Datasette Agent (2026-12-05), a chat agent
   over SQLite with any tool-calling model via `llm`; still alpha (see How to use it).
 - **2026-11-20:** Deferred tool loading is in preview or alpha at two of the three
@@ -118,3 +124,4 @@ how LLMs act in the world and the core of every agent.
 - [Datasette Agent](../../sources/2026/12/2026-12-07-datasette-agent.md)
 - [Gemini API: tool retrieval (preview) and Genie 4 GA](../../sources/2026/11/2026-11-20-gemini-api-tool-retrieval-preview.md)
 - [Pydantic AI v2.71.0](../../sources/2026/11/2026-11-20-pydantic-ai-v2-71.md)
+- [Claude Platform release notes: async tools and custom tool permission policies](../../sources/2026/12/2026-12-10-claude-async-tools-permission-policies.md)

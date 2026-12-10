@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -210,7 +210,7 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 | Framework | Latest stable | Date | Note |
 |---|---|---|---|
 | Microsoft Agent Framework | Python 1.26.0 / .NET 1.28.0 | 2026-11-13 / 2026-11-09 | 1.0 GA on 2026-04-03; Python 1.23 moved to MCP 2.x and 1.25 adds callable MCP discovery approval policies; Python 1.26 adds a 30 s Hyperlight limit (breaking) and deprecates the experimental memory store (Python checked 2026-12-03 on GitHub; the .NET release page shows 2026-11-06, see Open questions); .NET 1.28 adds a GA computer tool (`FoundryAITool.CreateComputerTool()`); .NET 1.26 had breaking AG-UI auth-scope and Docker parameter changes (checked 2026-11-12 on GitHub) |
-| OpenAI Agents SDK (Python) | 0.26.2 | 2026-12-01 | 0.26.0 breaking: Docker sandboxes need `DockerVolumeMountStrategy`; tripwires stop queued tools; 1.0.0-alpha.3 (2026-12-02) in preview makes the Codex harness the default; 1.0.0-alpha.4 (2026-12-04, GitHub only) restores MCP, agents as tools, and A2A, and custom `instructions` now replace the Codex base prompt; 1.0.0-alpha.5 (2026-12-07) adds `inherit_env="all"` on `Sandbox` so sandbox commands see variables such as `DOCKER_HOST` (checked 2026-12-08) |
+| OpenAI Agents SDK (Python) | 0.26.2 | 2026-12-01 | 0.26.0 breaking: Docker sandboxes need `DockerVolumeMountStrategy`; tripwires stop queued tools; 1.0.0-alpha.3 (2026-12-02) in preview makes the Codex harness the default; 1.0.0-alpha.4 (2026-12-04, GitHub only) restores MCP, agents as tools, and A2A, and custom `instructions` now replace the Codex base prompt; 1.0.0-alpha.5 (2026-12-07) adds `inherit_env="all"` on `Sandbox` so sandbox commands see variables such as `DOCKER_HOST` (checked 2026-12-08); 1.0.0-alpha.6 (2026-12-09) adds per-agent model providers including `ChatGPTProvider` (local ChatGPT sign-in via Codex CLI), and breaking: `max_turns` defaults to `None` and `store_response=False` (checked 2026-12-10) |
 | Google ADK (Python) | 2.16.0 | 2026-12-03 | 2.16 adds an experimental `GroundingPlugin`, `GridSearchAgentOptimizer`, a Gemini Decisions API classifier, and `load_skill_from_markdown`; breaking: `Workflow.retry_config` frozen after construction (checked 2026-12-04). 2.15: non-blocking tools in live agents, `pass_at_k` evals and per-argument tool scoring, fsspec artifacts; breaking: Visual Agent Builder removed, dynamic instruction routing on by default (checked 2026-11-20) |
 | Pydantic AI | 2.80.0 | 2026-12-08 | 2.80 fixes four advisories (browser-tool SSRF, high; server-side tool arguments leaking to the UI for MCP App tools) and adds `AdaptiveReasoning`, `ModelFallback(passes=N)`, `max_tool_concurrency`, and a `process_history` hook (checked 2026-12-09 on GitHub; notes truncated). 2.78 wraps up before cost and timeout limits and falls back on rejected requests; Near-daily minor releases; 2.69 added `ToolBudgets` and Kubernetes/Windows sandboxes; 2.71 added harness capabilities (`WrapUpAtLimits`, `RequireVerification`, …), `PermissionRule`, `Goal`, `ToolBridge`; 2.74 adds a cross-provider `ComputerTool`/`ComputerUse()` and a `CDPBrowser` capability, and fixes six advisories (four in `PlaywrightBrowser`); 2.76 adds mid-session `UpdateTools` for realtime models and `CodeMode(allow_final_output=True)`; 2.77 adds SQLite/Postgres/MongoDB conversation stores and a `compact_history()` hook (checked 2026-12-03 on GitHub) |
 | Claude Agent SDK (Python) | 0.2.189 | 2026-11-25 | Notes after 0.2.177 not yet read (version checked 2026-12-04 on GitHub). 0.2.177 bundles Claude Code 2.1.317; `HookMatcher(on_failure="block")` makes hooks fail closed (checked 2026-11-03) |
@@ -223,6 +223,11 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
+- **2026-12-10:** OpenAI Agents SDK 1.0.0-alpha.6 (2026-12-09) lets each agent choose its
+  own model provider (Responses, Chat Completions, callback, or a local ChatGPT sign-in),
+  removes the default 10-turn limit (set `max_turns` yourself), turns off server-side
+  history by default, and has Guardian review every MCP tool call when enabled. Google ADK
+  2.16.1 is a patch (Gemini 4 Live models, mTLS certificate reload).
 - **2026-12-08:** OpenAI Agents SDK 1.0.0-alpha.5 (2026-12-07) adds only
   `inherit_env` for sandboxes, and its notes restate the 1.0 feature list, which
   suggests the alpha scope is settling. The Claude Agent SDK (TypeScript) 0.3.339 adds a
@@ -255,6 +260,7 @@ Release features are described under Key concepts.
 
 ## Sources
 
+- [OpenAI Agents SDK v1.0.0-alpha.6](../../sources/2026/12/2026-12-10-openai-agents-sdk-1-0-alpha-6.md)
 - [Claude Agent SDK (TypeScript) v0.3.340](../../sources/2026/12/2026-12-09-claude-agent-sdk-ts-0-3-340.md)
 - [Pydantic AI v2.80.0](../../sources/2026/12/2026-12-09-pydantic-ai-2-80.md)
 - [LangGraph 1.3.0](../../sources/2026/12/2026-12-09-langgraph-1-3.md)

@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -136,7 +136,7 @@ on the date shown; prices change often, so recheck before relying on them.
 | GPT-6.2 Sol | $2 / $0.10 / $10 | Same price as 6.1 Sol; cache writes $2.50 (30 min); background windows 30–40% off | 2026-11-18 |
 | GPT-6 Astra | $10 / $1.00 / $50 | Above 272K input: input 2x, output 1.5x (all GPT-6). Fast $20 / $2 / $100; Ultrafast $60 / $6 / $300; Batch and Flex $5 / $0.50 / $25 | 2026-10-21 |
 | GPT-6.1 Sol | $2 / $0.10 / $10 | Fast $4 / $0.20 / $20; Ultrafast $12 / $0.60 / $60; Batch and Flex $1 / $0.05 / $5 | 2026-10-21 |
-| Kimi K3.1 Pro (Moonshot) | $2 / not checked / $10 | From Simon Willison's post, not Moonshot's pricing page. Highspeed variant costs 2x; cached input costs the same | 2026-10-23 |
+| Kimi K3.1 Pro (Moonshot) | $2 / not checked / $10 | Prices from Simon Willison's post; Moonshot's pricing page table did not render for reading on 2026-12-10. Moonshot's docs bill cache writes (5 min and 1 h), cache hits, and misses as separate items, which conflicts with the post's "cached input costs the same". Flat across the 1M context; batch 60% of standard; highspeed variant costs 2x | 2026-12-10 |
 | GPT-6 Luna | $0.10 / $0.01 / $0.50 | Decisions API: $0.10 uncached input, normal cache rates, no output charge | 2026-11-12 |
 | Gemini Decision 1 | $0.10 / not listed / none | Decisions API only; input billed once per request | 2026-11-12 |
 | Gemini 4 Argon | $2 / $0.10 / $10 | Introductory; $4 / $20 after 2026-11-30 (same as Opus 5.5). Cached price applies to implicit cache hits only. 1M shared input-output limit | 2026-10-15 |
@@ -159,6 +159,12 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-10:** New plugin
+  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) shows how long
+  Claude Code's prompt cache has left, and its optional Keep warm switch pings idle
+  sessions over 20k tokens to renew the cache (billed as cache reads, cheaper than a new
+  cache write). Moonshot's docs show Kimi K3.1 Pro batch inference at 60% of the standard
+  price and K2-series models retiring by the end of December 2026.
 - **2026-11-19:** Gemini 4 Neon ($3 / $15) costs more than Carbon and Argon until their
   rise to $4 / $20 after 2026-11-30, then less. The Gemini API can now slice documents,
   spreadsheets, video, and audio (page ranges, tabs, cell ranges, time intervals) so you
@@ -184,6 +190,9 @@ legacy, costs $1 / $5.
   uncached input, cache hits at `gpt-6-luna`'s caching rates, cache writes charged, no
   output charge). The guide does not give a separate cached rate, so the $0.01 figure is
   taken from `gpt-6-luna`'s standard cache-read price.
+- Kimi K3.1 Pro: what are the cache-hit and cache-write prices, and does $2 / $10 match
+  Moonshot's own table? The pricing page (platform.kimi.ai/docs/pricing/chat) loads its
+  table with JavaScript and could not be read on 2026-12-10.
 - OpenAI Ultrafast prices: answered 2026-10-21 (6x Standard). Still unknown: how much
   faster it is. OpenAI gives no tokens-per-second figure.
 
@@ -208,6 +217,8 @@ legacy, costs $1 / $5.
 - [Ribbon](../../sources/2026/10/2026-10-23-ribbon-claude-code-usage-band.md)
 - [Prompt caching: 12-hour lifetime (OpenAI API docs)](../../sources/2026/10/2026-10-21-openai-12-hour-prompt-caching.md)
 - [Kimi K3.1 Pro](../../sources/2026/10/2026-10-26-kimi-k3-1-pro.md)
+- [Kimi K3.1 Pro quickstart and K3 pricing page](../../sources/2026/12/2026-12-10-kimi-k3-1-pro-quickstart-pricing.md)
+- [cockpit: prompt-cache and agent-run view for Claude Code](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md)
 - [GitHub Copilot Fusion GA](../../sources/2026/10/2026-10-29-github-copilot-fusion-ga.md)
 - [Usage and Cost Analytics API](../../sources/2026/10/2026-10-30-claude-usage-cost-analytics-api.md)
 - [OpenAI API credits for ChatGPT plans](../../sources/2026/10/2026-10-30-openai-api-credits-chatgpt-plans.md)

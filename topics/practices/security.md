@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -221,6 +221,13 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-10:** Claude Code 2.1.341 stops sandboxed commands from reading saved SSH
+  keys and cloud CLI logins by default (re-allow per path with
+  `sandbox.filesystem.allowRead`), and `claude -p` no longer silently resumes a session
+  owned by another account or API key. On the Claude Platform (2026-12-09), Managed Agents
+  custom tools can require approval per call (`always_ask`), self-hosted agents can be
+  paused with one request, and Console API keys can no longer change telemetry
+  destinations.
 - **2026-12-09:** Anthropic's Usage Policy now prohibits using Claude to develop new
   attacks on widely used cryptography (2026-12-08), enforced by safeguards on Opus 5.5,
   Fable 5.2, and Mythos 5.2 for all customers, Cyber Verification Program included.
@@ -289,6 +296,8 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Claude Code release 2.1.341](../../sources/2026/12/2026-12-10-claude-code-2-1-341.md)
+- [Claude Platform release notes: async tools and custom tool permission policies](../../sources/2026/12/2026-12-10-claude-async-tools-permission-policies.md)
 - [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
 - [Pydantic AI v2.80.0](../../sources/2026/12/2026-12-09-pydantic-ai-2-80.md)
 - [Claude Platform release notes: workload authorization grants](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)

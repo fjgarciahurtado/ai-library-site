@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -122,6 +122,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-10:** OpenAI published per-query energy and water figures for ChatGPT and
+  Codex (2026-12-09, July 2026 traffic): median 0.33 Wh and 0.002 mL of data-centre
+  water, averages 2.9 Wh and 0.97 mL; API traffic and training are excluded. Average
+  electricity per query fell 27% from March to July.
 - **2026-12-03:** The OpenAI API now has health alerts (changelog 2026-12-03): rules on
   error rate, prompt cache hit rate, rate-limit use, and service-tier spillover send
   email or webhook notifications, set per organization or project in the dashboard or
@@ -181,6 +185,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [How much water and electricity does AI use?](../../sources/2026/12/2026-12-10-openai-energy-water-per-query.md)
 - [OpenAI API health alerts](../../sources/2026/12/2026-12-03-openai-api-health-alerts.md)
 - [OpenAI and AWS expand partnership at re:Invent](../../sources/2026/12/2026-12-02-openai-aws-reinvent-partnership.md)
 - [Introducing GPT-6 Sol and Luna](../../sources/2026/10/2026-10-04-gpt-6-sol-and-luna.md)

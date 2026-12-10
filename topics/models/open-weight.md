@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -128,7 +128,11 @@ is the $2 / $10 price). The weights are on Hugging Face (around 2026-11-02, so t
 promise to release them by 2026-11-04 was kept). The model has 2.8T total and 104B
 active parameters across 896 experts (16 routed plus 2 shared per token), hybrid KDA and
 Gated DSA attention, a vision encoder, and MXFP4 weights from quantization-aware
-training. The custom licence is MIT-style, but API hosts with more than $20M a year in
+training. The earlier `moonshotai/Kimi-K3` repo holds the original K3 release (same
+2.8T / 104B size, KDA and Attention Residuals, 1M context) under a separate "Kimi K3
+License"; K3.1 Pro is marked as its newer version. On Moonshot's API, K3-series pricing
+is flat across the 1M context and batch costs 60% of standard; K2-series models retire
+by the end of December 2026. The custom licence is MIT-style, but API hosts with more than $20M a year in
 revenue need a separate agreement, and products above 100M monthly users must credit
 Kimi in the UI. The recommended engines are vLLM, SGLang, and TokenSpeed.
 
@@ -196,6 +200,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-10:** Moonshot's API docs (now at platform.kimi.ai) confirm Kimi K3.1 Pro's
+  1M context, flat pricing with 60% batch rates, and K2 retirement by end of December
+  2026; the `Kimi-K3` Hugging Face repo is the original K3 base release (see Main
+  families).
 - **2026-12-09:** vLLM 0.35.0 (2026-12-08) can serve Kimi K3.1 Pro, Tencent HY4 and HY4
   Flash, Thinking Machines Inkling 2 Small (594B total, 17B active, 1M context) and
   Inkling 2 Mini, NVIDIA Nemotron Labs Diffusion 3B/8B, and Liquid AI LFM3-Omni. Its
@@ -245,8 +253,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   secondary report says so (noted 2026-10-04); no primary source has been found.
 - Kimi K3.1 Pro: the weights, licence, and architecture were answered on 2026-11-23
   from the model card. Still open: the exact weight release date (Hugging Face shows
-  only relative dates), whether the $2 / $10 price (from Simon Willison) matches
-  Moonshot's pricing page, and what the newer `Kimi-K3` repo contains.
+  only relative dates) and whether the $2 / $10 price (from Simon Willison) matches
+  Moonshot's pricing page, whose table did not render for reading on 2026-12-10. The
+  `Kimi-K3` repo was answered on 2026-12-10: it is the original K3 release.
 - Inkling 2 Mini (Thinking Machines): answered 2026-12-02 from the announcement and the
   Hugging Face card. The weights are Apache 2.0, released 2026-11-20, with an acceptable
   use policy. Still open: how that policy binds users under an Apache 2.0 grant, which
@@ -296,6 +305,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - [Mistral Large 4 model card](../../sources/2026/11/2026-11-01-mistral-large-4-model-card.md)
 - [Ollama v0.40.15](../../sources/2026/11/2026-11-09-ollama-v0-40-15.md)
 - [Kimi K3.1 Pro model card and licence](../../sources/2026/11/2026-11-23-kimi-k3-1-pro-model-card.md)
+- [Kimi K3.1 Pro quickstart and K3 pricing page](../../sources/2026/12/2026-12-10-kimi-k3-1-pro-quickstart-pricing.md)
 - [Ollama v0.40.17](../../sources/2026/11/2026-11-23-ollama-v0-40-17.md)
 - [GLM-5.4: Z.ai's first loop transformer (Simon Willison)](../../sources/2026/11/2026-11-24-glm-5-4-loop-transformer.md)
 - [GLM-5.4 model page (Z.ai docs)](../../sources/2026/11/2026-11-30-glm-5-4-model-docs.md)

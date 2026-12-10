@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 ## Overview
@@ -415,6 +415,18 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-10:** Claude Code 2.1.341 hides saved SSH and cloud logins from sandboxed
+  commands (allow per path with `sandbox.filesystem.allowRead`, or set
+  `sandbox.credentials.preset` to `"none"`), makes `claude -p` stop before resuming
+  another account's session (`--allow-account-switch` to override), adds
+  `customHeadersHelper` for gateways that need short-lived tokens, and `--callback-port`
+  for single-port MCP OAuth. New plugin:
+  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) shows prompt
+  cache time left, context fill, and running agents above the prompt
+  (`/plugin install cockpit@agent-plugins` after adding `mortitech/agent-plugins`; new
+  and small). Copilot code review severity filters are GA (repo Settings → Copilot →
+  Code review: all, medium and high, or high only). Codex and Gemini CLI shipped only
+  alphas and nightlies.
 - **2026-12-09:** Claude Code 2.1.340 (2026-12-08) makes accept-edits mode ask before
   every `mv` (unattended runs need `Bash(mv *)` in `permissions.allow`), lets auto mode
   block flagged browser and simulator actions from MCP servers despite allow rules, runs
@@ -469,6 +481,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.341](../../sources/2026/12/2026-12-10-claude-code-2-1-341.md)
+- [cockpit: prompt-cache and agent-run view for Claude Code](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md)
+- [Filter comments by severity in Copilot code review (GA)](../../sources/2026/12/2026-12-10-copilot-code-review-severity-filter.md)
 - [Claude Code release 2.1.340](../../sources/2026/12/2026-12-09-claude-code-2-1-340.md)
 - [OpenAI Codex CLI 0.175.0](../../sources/2026/12/2026-12-09-codex-cli-0-175.md)
 - [Claude Code release 2.1.339](../../sources/2026/12/2026-12-08-claude-code-2-1-339.md)
