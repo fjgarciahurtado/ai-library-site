@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -60,6 +60,12 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Current state
 
+- **2026-12-11:** Google's open-source
+  [AX (Agent Executor)](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
+  (2026-12-10, 0.4.0 developer preview) declares agent tasks in YAML (Workspace,
+  Gateway, Task, Secret). The same task runs on a local cluster and is then promoted
+  unchanged to Kubernetes, which fits the pattern of unattended agents working in
+  disposable sandboxes.
 - **2026-11-27:** OS-Omni (2026-11-26) measures long computer-use tasks (about 67
   human steps each) across six platforms: the best agent reaches 68.5% versus 77.3% for
   humans, with the weakest results on iOS and macOS (see [evals](../practices/evals.md)).
@@ -92,6 +98,7 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Sources
 
+- [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)
 - [ReAct](../../sources/2026/10/2026-10-04-react-reasoning-and-acting.md)
 - [Antimicrobial peptides with Google Antigravity](../../sources/2026/10/2026-10-16-deepmind-antimicrobial-peptides-antigravity.md)

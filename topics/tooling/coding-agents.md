@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -224,7 +224,14 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   (`claude plugin install xcode@claude-plugins-official`, 2026-11-06): it builds, runs,
   and tests schemes, renders SwiftUI previews, drives simulators, and searches Apple
   docs over MCP, linking the plugin shipped with your Xcode through
-  `xcrun agent plugin path`. For websites, Taste Skill (MIT, 2026-11) makes the agent
+  `xcrun agent plugin path`, which needs Xcode 27; on older Xcode use the MCP route
+  `claude mcp add --transport stdio xcode -- xcrun mcpbridge` instead
+  ([Apple docs](../../sources/2026/12/2026-12-11-apple-xcode-extending-customizing-agents.md)).
+  For security, Anthropic's
+  [security-guidance](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+  plugin (`/plugin install security-guidance@claude-plugins-official`) adds pattern
+  warnings on edits, an LLM review of each turn's diff, and an agentic review on
+  `git commit`. For websites, Taste Skill (MIT, 2026-11) makes the agent
   choose a palette, fonts, and layout for the client's business and checks the page in
   headless Chrome before handover (`/plugin marketplace add Leonxlnx/taste-skill`, then
   `/plugin install taste-skill@taste-skill`; see [skills](skills.md)). To watch a
@@ -415,6 +422,20 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-11:** [Claude Code 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
+  (2026-12-10) resumes failed workflows (`p` in `/workflows`), passes `model` and
+  context-window size to hooks, and lets plan mode decide when to use Explore/Plan
+  agents. Auto mode now ignores approvals from skill, command, and agent hooks, and no
+  longer auto-approves sandboxed Bash. Messages flagged as cryptanalysis switch Fable
+  5.2 → 5.1 and Opus 5.5 → 5. `/release-notes` is renamed `/changelog`.
+  [security-guidance 2.0.24](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+  adds post-quantum and weak-crypto warnings.
+  [Copilot programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
+  is in public preview (CLI: `/settings programmaticToolCalling on`; VS Code:
+  `chat.copilot.programmaticToolCalling.enabled`).
+  [Codex 0.177.0](../../sources/2026/12/2026-12-11-codex-cli-0-177.md) lets Codex Cloud
+  use installed ChatGPT plugins via `/plugins`. Apple's `xcode` plugin needs Xcode 27
+  (gap fill; see Open questions).
 - **2026-12-10:** Claude Code 2.1.341 hides saved SSH and cloud logins from sandboxed
   commands (allow per path with `sandbox.filesystem.allowRead`, or set
   `sandbox.credentials.preset` to `"none"`), makes `claude -p` stop before resuming
@@ -469,7 +490,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 - How much does Claude Code's Code Mode save in tokens or time? The docs (read
   2026-11-16) explain how to turn it on but give no figures.
 - Which Xcode version first ships `xcrun agent plugin path`, needed by Apple's `xcode`
-  Claude Code plugin? Neither the PR nor the marketplace entry says (checked 2026-11-06).
+  Claude Code plugin? Largely answered (2026-12-11): Xcode 27. Apple's docs describe
+  `xcrun agent skills export` but state no version, and the `plugin path` subcommand is
+  documented only by a third-party write-up that used Xcode 27, probably build
+  27A266a (2026-09-30). Still open: whether any Xcode 26.x point release has it.
 - How teams should review the volume of code agents produce. Partly answered
   (2026-10-13): Anthropic uses semantic approval rules and post-merge testing rather
   than reviewing every change equally. On 2026-10-15 the Claude Code team published
@@ -481,6 +505,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
+- [security-guidance plugin 2.0.24: post-quantum and weak-crypto warnings](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+- [Programmatic tool calling in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
+- [Codex CLI rust-v0.177.0](../../sources/2026/12/2026-12-11-codex-cli-0-177.md)
+- [Xcode: Extending and customizing agents](../../sources/2026/12/2026-12-11-apple-xcode-extending-customizing-agents.md)
 - [Claude Code release 2.1.341](../../sources/2026/12/2026-12-10-claude-code-2-1-341.md)
 - [cockpit: prompt-cache and agent-run view for Claude Code](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md)
 - [Filter comments by severity in Copilot code review (GA)](../../sources/2026/12/2026-12-10-copilot-code-review-severity-filter.md)

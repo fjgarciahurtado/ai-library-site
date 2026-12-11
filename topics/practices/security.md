@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -221,6 +221,15 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-11:** [Claude Code 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
+  tightens auto mode: approvals from hooks defined in skills, commands, and agents no
+  longer count, and sandboxed Bash is checked like other commands. Invalid managed
+  `sandbox` values now apply instead of being ignored. The
+  [security-guidance plugin](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+  (2.0.24) warns about quantum-vulnerable and weak crypto while code is written.
+  Google's [AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md) (0.4.0
+  preview) runs agent tasks in sandboxes behind an egress gateway that injects
+  credentials so the agent never holds them.
 - **2026-12-10:** Claude Code 2.1.341 stops sandboxed commands from reading saved SSH
   keys and cloud CLI logins by default (re-allow per path with
   `sandbox.filesystem.allowRead`), and `claude -p` no longer silently resumes a session
@@ -296,6 +305,9 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
+- [security-guidance plugin 2.0.24: post-quantum and weak-crypto warnings](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+- [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
 - [Claude Code release 2.1.341](../../sources/2026/12/2026-12-10-claude-code-2-1-341.md)
 - [Claude Platform release notes: async tools and custom tool permission policies](../../sources/2026/12/2026-12-10-claude-async-tools-permission-policies.md)
 - [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)

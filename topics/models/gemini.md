@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -91,7 +91,16 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     parameters are removed, and prefilled model turns are not accepted.
   - *Gemini Omni 1.2 Flash* (`gemini-omni-1.2-flash`, GA 2026-11-05) is the current
     Omni model: 15-second video, 30% cheaper video output than 1.1, and doubled paid
-    rate limits. Calls to `gemini-omni-1.1-flash` route to it from 2026-12-03.
+    rate limits. Calls to `gemini-omni-1.1-flash` route to it at 1.2 Flash rates; the
+    earlier notice gave 2026-12-03, but the changelog entry of 2026-12-10 dates the switch
+    to 2026-12-10, when 1.1 was also removed from AI Studio
+    ([changelog](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)).
+  - *Gemini Transcribe 1* (`gemini-transcribe-1`, 2026-12-10) is the dedicated
+    speech-to-text model: up to 8 hours of audio, word timestamps, 8-speaker diarization,
+    1,000-term vocabulary, 93 languages, at $1.25 audio in / $7.50 text out per 1M
+    tokens (about $0.19 per hour). `gemini-transcribe-live-1` is the streaming version
+    on the Live API ($2.50 / $15.00). Both replace the `gemini-3.5-transcribe` models
+    with a model-ID change.
 - **Gemini 4 Argon:** first released to cybersecurity partners in the Fairwind Program on
   2026-09-30, then publicly on 2026-10-13 (paid API tier, Gemini app for Pro and Ultra
   subscribers, Antigravity). On the Gemini API it is a Stable, GA model (model page
@@ -196,6 +205,10 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-11:** [Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
+  (2026-12-10) replace the 3.5 transcription models, with the batch model 37% cheaper.
+  `gemini-omni-1.1-flash` left AI Studio and its API calls now route to Omni 1.2 Flash.
+  The API changelog moved to `aistudio.google.com/docs/changelog`.
 - **2026-12-09:** Nano Banana 3 (`gemini-nano-banana-3`, 2026-12-08) is GA on the paid
   tier: object-level edits, 3–6 editable layers, transparent PNG, layered SVG, and
   upscaling to 8K, with `minimal`/`medium`/`high` thinking; prices are on the pricing
@@ -220,7 +233,9 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 - **Coming dates:** Gemini 4 Carbon and Argon go from $2 / $10 to $4 / $20 after
   2026-11-30. Gemini 2.5 Pro and 2.5 Flash are routed to 3.8 Flash and 3.5
   Flash-Lite from 2026-12-01, with breaking changes (migrate before then; see Key
-  concepts). Omni 1.1 Flash calls route to Omni 1.2 Flash from 2026-12-03. 3.8 Flash
+  concepts). Omni 1.1 Flash calls route to Omni 1.2 Flash (in effect from 2026-12-10 per the
+  changelog; first announced for 2026-12-03). Gemini 4 Argon routes to Carbon and Lyria
+  RealTime shuts down on 2026-12-15. 3.8 Flash
   and 3.6 Flash prices double on 2027-01-01.
 
 ## Open questions
@@ -251,6 +266,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Gemini API changelog: Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
 - [Nano Banana 3, AI Studio Managed Agents dashboard, and Lyria RealTime shutdown](../../sources/2026/12/2026-12-09-gemini-nano-banana-3.md)
 - [Gemini 4 Live and Gemini 4 Live Translate](../../sources/2026/12/2026-12-03-gemini-4-live.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)

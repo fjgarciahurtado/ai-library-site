@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -84,6 +84,11 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-11:** GitHub Copilot adds
+  [programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
+  in public preview (2026-12-10): the model writes a JavaScript program that the
+  `run_program` tool executes, so several tool calls run without a model turn each. It is
+  off by default in Copilot CLI, the app, VS Code, and the SDK.
 - **2026-12-10:** The Claude Messages API supports async tools (2026-12-09): reply to a
   slow call with a `tool_result` whose `status` is `"running"` and let Claude wait or
   check back through a declared tool; `capabilities.async_tools.supported` in the Models
@@ -110,6 +115,7 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [Programmatic tool calling in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
 - [ReAct](../../sources/2026/10/2026-10-04-react-reasoning-and-acting.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)
 - [OpenAI API changelog: GPT-6.1 Sol](../../sources/2026/10/2026-10-06-openai-api-changelog-gpt-6-1-sol.md)

@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -207,6 +207,12 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-11:** [Message Batches now emit OpenTelemetry spans](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)
+  (`anthropic.messages.create` per request; switch off per batch with an unsampled
+  `traceparent` header), and a beta Admin API sets tags on claude.ai projects to break
+  down Enterprise usage and cost (2026-12-10). Claude Code 2.1.345 switches Fable 5.2 to
+  5.1 and Opus 5.5 to Opus 5 for messages flagged as cryptanalysis, in line with the
+  2026-12-08 policy below (see [coding agents](../tooling/coding-agents.md)).
 - **2026-12-09:** From 2026-12-08 the Usage Policy prohibits using Claude to develop new
   attacks on widely used or post-quantum cryptography. Safeguards on Opus 5.5, Fable
   5.2, and Mythos 5.2 may also block some legitimate cryptography research (expected
@@ -262,6 +268,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude Platform release notes: Message Batch tracing and Admin API project tags](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)
 - [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
 - [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)
 - [Claude Platform release notes: Terraform provider (beta)](../../sources/2026/12/2026-12-04-claude-terraform-provider-beta.md)

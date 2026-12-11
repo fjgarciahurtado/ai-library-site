@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 ## Overview
@@ -171,6 +171,16 @@ API-only or available on request, and "self-hosting" probably means a deployment
 arranged with Mistral. Ollama 0.40.9 added Phonon speech
 models on Apple Silicon.
 
+Amazon entered open weights with Ergo (2026-12-01,
+[model card](../../sources/2026/12/2026-12-11-amazon-ergo-model-card.md)), a 1.1T MoE
+model with 55B active parameters, 1M context, text only, and always-on reasoning, aimed at
+agentic coding. The Amazon Ergo Open-Weights License is free and allows commercial
+use, fine-tuning, and redistribution under an acceptable use policy. Weights come in
+MXFP4 (626 GB), MXFP8, and BF16 (2.22 TB) and run on vLLM, SGLang, or Docker Model
+Runner. On Bedrock it costs $1 / $3 per 1M tokens ($0.03 cached input). Amazon calls it
+the strongest US open-weight coding model, but its own card shows Kimi K3.1 Pro ahead on
+DeepSWE (77.9 vs 74.2) and Terminal-Bench 4.0 (63.3 vs 46.2).
+
 Meta has not released open weights since Llama 4. Its newer Muse models are API-only:
 Muse Spark 1.1 (2026-07-09) and Muse Wonder / Muse Wonder Full (2026-10-12), its
 strongest agent models, with cross-session "Active Memory". Muse Wonder is on the Meta
@@ -200,6 +210,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-11:** Amazon Ergo (released 2026-12-01, added late) is the first open-weight
+  model from Amazon: 1.1T total / 55B active, permissive commercial licence, $1 / $3 on
+  Bedrock (see Main families). It is far too large for local hardware.
 - **2026-12-10:** Moonshot's API docs (now at platform.kimi.ai) confirm Kimi K3.1 Pro's
   1M context, flat pricing with 60% batch rates, and K2 retirement by end of December
   2026; the `Kimi-K3` Hugging Face repo is the original K3 base release (see Main
@@ -273,6 +286,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [Amazon Ergo model card](../../sources/2026/12/2026-12-11-amazon-ergo-model-card.md)
 - [vLLM v0.35.0](../../sources/2026/12/2026-12-09-vllm-0-35.md)
 - [Ollama v0.40.20 and v0.40.21](../../sources/2026/12/2026-12-04-ollama-0-40-20-molmo-3.md)
 - [DeepSeek-V4-Pro model card](../../sources/2026/10/2026-10-04-deepseek-v4-pro-model-card.md)
