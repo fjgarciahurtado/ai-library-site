@@ -1,6 +1,6 @@
 ---
 title: "Filter comments by severity in Copilot code review (GA)"
-url: https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/
+url: https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/
 archived:
 type: release
 author: GitHub

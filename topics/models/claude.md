@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -184,7 +184,18 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   cost reports are legacy but supported (see
   [cost and caching](../practices/cost-and-caching.md)). Per-project figures come from
   the Enterprise Analytics endpoint `GET /v1/organizations/analytics/projects` (beta,
-  2026-11-30), and the Compliance API covers the new projects experience.
+  2026-11-30), and the Compliance API covers the new projects experience. A beta Admin
+  API sets tags on claude.ai projects to break Enterprise usage and cost down further
+  (2026-12-10). Message Batches emit OpenTelemetry spans (`anthropic.messages.create`
+  per request; send an unsampled `traceparent` header to switch them off for a batch;
+  [source](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)).
+- Cryptography work: from 2026-12-08 the Usage Policy prohibits developing new attacks on
+  widely used or post-quantum cryptography. The safeguards on Opus 5.5, Fable 5.2, and
+  Mythos 5.2 may block some legitimate research (Anthropic expects under 0.006% of Opus
+  sessions); report false positives with `/feedback`. Claude Code switches flagged
+  messages to Fable 5.1 or Opus 5 (2.1.345; see [security](../practices/security.md)).
+- Enterprise admin keys can be managed centrally (Centralized Management, GA
+  2026-12-09).
 - To manage the platform as code, use the Terraform provider (beta, 2026-12-03, source
   `anthropics/anthropic` on the Terraform Registry). It manages workspaces, service
   accounts, Workload Identity Federation issuers and rules, and Managed Agents agents,
@@ -207,35 +218,21 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
-- **2026-12-11:** [Message Batches now emit OpenTelemetry spans](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)
-  (`anthropic.messages.create` per request; switch off per batch with an unsampled
-  `traceparent` header), and a beta Admin API sets tags on claude.ai projects to break
-  down Enterprise usage and cost (2026-12-10). Claude Code 2.1.345 switches Fable 5.2 to
-  5.1 and Opus 5.5 to Opus 5 for messages flagged as cryptanalysis, in line with the
-  2026-12-08 policy below (see [coding agents](../tooling/coding-agents.md)).
-- **2026-12-09:** From 2026-12-08 the Usage Policy prohibits using Claude to develop new
-  attacks on widely used or post-quantum cryptography. Safeguards on Opus 5.5, Fable
-  5.2, and Mythos 5.2 may also block some legitimate cryptography research (expected
-  under 0.006% of Opus sessions); report false positives with `/feedback`. Centralized
-  Management for Enterprise admin keys is out of beta, and Managed Agents gain workload
-  authorization grants for MCP (beta; see [MCP](../tooling/mcp.md)).
-- **2026-12-07:** File checks for inference hooks are in beta for Claude Enterprise
-  (2026-12-04; see [security](../practices/security.md)). No platform release notes or
-  deprecations after 2026-12-04; Haiku 4.5 still has no retirement date (see Open
-  questions).
-- **2026-12-04:** New platform betas this week: Managed Agents on Amazon Bedrock
-  (2026-12-01), the Terraform provider (2026-12-03), and the projects analytics endpoint
-  (2026-11-30). Claude Code and the Agent SDK now auto-compact at about 400K tokens by
-  default on most 1M-context models (see [coding agents](../tooling/coding-agents.md)).
-- **2026-12-01:** As scheduled, Sonnet 4.5 is retired and fast mode on Opus 4.8 is
-  removed (2026-11-30); both now return errors. Move to Sonnet 5.5, and move
-  `speed: "fast"` traffic to Opus 5.5. Opus 4.8 itself stays Active (retirement not
-  before 2027-05-28).
-- **2026-11-24:** Opus 4.5 is deprecated (2026-11-23) and retires on 2027-01-22.
-  Enterprise Frontier Safeguards is in beta. Haiku 4.5 is still the only 4.5 model
-  without a deprecation notice (rechecked 2026-12-01; see Open questions).
-- **2026-11-18:** Linked billing is in beta on the Claude API (2026-11-17; see How to
-  use it).
+- **2026-12-13:** Anthropic
+  [raised two risk ratings](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)
+  on 2026-12-10: misalignment to "low" (was "very low") and automated AI R&D to
+  "uncertain" (was "low"), citing a more capable internal model. Pretraining of the next
+  frontier model is delayed until January 2027, possibly longer; post-training of
+  existing base models continues.
+- **2026-12-11:** Platform betas from the past two weeks: Managed Agents on Amazon Bedrock
+  (2026-12-01), the Terraform provider (2026-12-03), inference-hook file checks
+  (2026-12-04), Managed Agents workload authorization grants for MCP (2026-12-09; see
+  [MCP](../tooling/mcp.md)), async tools (2026-12-09; see
+  [tool use](../agents/tool-use.md)), and project tags (2026-12-10). Linked billing
+  (2026-11-17) and Enterprise Frontier Safeguards (2026-11-23) are also still beta.
+- **2026-12-07:** Upcoming retirements: Opus 4.5 on 2027-01-22. Haiku 4.5 still has no
+  retirement date and cannot retire before 2027-02-05 (see Open questions). Opus 4.8
+  stays Active (not before 2027-05-28).
 - **2026-11-10:** Fable 5.2 is the newest model (2026-11-09; see How to use it), but the
   models overview (2026-11-11) still recommends Opus 5.5 as the default starting model.
 
@@ -268,6 +265,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Updating the alignment and AI R&D risk assessments from our August Risk Report](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)
 - [Claude Platform release notes: Message Batch tracing and Admin API project tags](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)
 - [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
 - [Claude inference hooks: file checks (beta)](../../sources/2026/12/2026-12-07-claude-inference-hooks-file-checks.md)

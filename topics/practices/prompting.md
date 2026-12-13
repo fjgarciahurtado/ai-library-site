@@ -2,7 +2,7 @@
 title: "Prompting and context engineering"
 tags: [prompting, reasoning, agents]
 related: [fundamentals/reasoning-models, practices/evals, agents/tool-use]
-last_reviewed: 2026-11-09
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -22,20 +22,27 @@ can do the job.
 - **Long documents first, question last:** usually improves long-context answers.
 - **Thinking:** let reasoning models think; do not micromanage their steps. Depth is now
   set with an effort parameter rather than with prompt wording: Claude's
-  `output_config.effort` (`low` to `max`), OpenAI's reasoning effort (`none` to `max` on
-  GPT-6.1 Terra), and Gemini's thinking levels (as of 2026-11-08; see
-  [reasoning models](../fundamentals/reasoning-models.md)).
+  `output_config.effort` (`low` to `max`), OpenAI's reasoning effort (`none` to `max`),
+  and Gemini's thinking levels (see
+  [reasoning models](../fundamentals/reasoning-models.md)). Not every model accepts every
+  value: GPT-6.1 Terra takes `none`, but GPT-6.2 Astra and Sol and GPT-6.3 Astra reject
+  it, so a prompt or config that switches reasoning off can break when ported
+  ([OpenAI guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md), read
+  2026-12-13).
 - **Instructions replace sampling knobs:** Claude API version `2026-10-21` rejects
-  `temperature`, `top_p`, and `top_k`, and Gemini 2.5 traffic routed to newer models
-  loses them from 2026-12-01, so tone and variety have to be asked for in the prompt.
+  `temperature`, `top_p`, and `top_k`, and since 2026-12-01 Gemini 2.5 Pro and 2.5 Flash
+  requests are routed to 3.8 Flash and 3.5 Flash-Lite, which drop sampling parameters
+  (Gemini API changelog, checked 2026-12-13). Tone and variety have to be asked for in
+  the prompt.
 - **Cache-friendly prompts:** put stable content (tools, system prompt, documents) first
   and per-request data last, so the prefix can be cached (see
   [cost and caching](cost-and-caching.md)).
 - **Structured outputs:** use schema-constrained output instead of "reply only in JSON".
 - **Prompt chaining:** split complex jobs into steps with checks in between.
 - **Outdated habits:** ALL-CAPS warnings, threats, and heavy "you MUST" language often
-  make newer models over-react. Assistant prefill is no longer supported on current
-  Claude models, and Gemini's newer models also reject prefilled model turns (as of
+  make newer models over-react; Anthropic's prompting guide (checked 2026-12-13) says to
+  "remove over-prompting", since lines such as "if in doubt, use [tool]" now cause
+  over-triggering. Assistant prefill returns a 400 error on Claude 4.6 and later, and Gemini's newer models also reject prefilled model turns (as of
   2026-11-03); use structured outputs or instructions instead. Forced `tool_choice` is
   rejected by Claude Fable 5.1, Opus 5.5, and Sonnet 5.5 (see
   [tool use](../agents/tool-use.md)).
@@ -56,7 +63,6 @@ can do the job.
   less prescriptive prompts. Telling frontier models what memory is for worked better than
   rules such as "record only failures", which lowered Opus 5 and Opus 4.7 scores. Older
   models still gained from explicit steering (see [memory](../agents/memory.md)).
-
 - **2026-11-08:** With adaptive thinking on by default, the trend is toward shorter,
   goal-focused prompts and investment in tool descriptions and context selection.
   Providers keep removing prompt-level controls (prefill, sampling parameters), so more
@@ -82,3 +88,4 @@ can do the job.
 - [GPT-6.1 Terra (OpenAI API model page)](../../sources/2026/10/2026-10-27-gpt-6-1-terra.md)
 - [Gemini API changelog: Gemini 2.5 Pro and 2.5 Flash deprecated](../../sources/2026/11/2026-11-03-gemini-2-5-pro-flash-deprecation.md)
 - [The components of agent memory](../../sources/2026/11/2026-11-09-anthropic-components-of-agent-memory.md)
+- [Reasoning models (OpenAI API guide)](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)

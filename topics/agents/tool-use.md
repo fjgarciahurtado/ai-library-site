@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -62,7 +62,18 @@ how LLMs act in the world and the core of every agent.
   as experimental Code Mode (2.1.323+, `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`; see
   [coding agents](../tooling/coding-agents.md)). The trade-off is review: in Claude
   Code's auto mode the safety classifier sees the program once, not each call, so values
-  computed at run time escape it; per-call rules and hooks still apply.
+  computed at run time escape it; per-call rules and hooks still apply. GitHub Copilot
+  added the same idea as
+  [programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
+  (public preview, 2026-12-10): a `run_program` tool executes the model's JavaScript in
+  Copilot CLI, the app, VS Code, and the SDK (off by default).
+- **Async tools:** a slow tool need not block the loop. Since 2026-12-09 the Claude
+  Messages API accepts a `tool_result` with `status: "running"`; Claude then waits or
+  checks back through a tool you declare, and `capabilities.async_tools.supported` in the
+  Models API says which models support it. Managed Agents have it in beta
+  (`async_tools: {"type": "enabled"}`), with `auto` / `always_ask` permission policies
+  for custom tools
+  ([source](../../sources/2026/12/2026-12-10-claude-async-tools-permission-policies.md)).
 
 ## How to use it
 
@@ -84,22 +95,12 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
-- **2026-12-11:** GitHub Copilot adds
-  [programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
-  in public preview (2026-12-10): the model writes a JavaScript program that the
-  `run_program` tool executes, so several tool calls run without a model turn each. It is
-  off by default in Copilot CLI, the app, VS Code, and the SDK.
-- **2026-12-10:** The Claude Messages API supports async tools (2026-12-09): reply to a
-  slow call with a `tool_result` whose `status` is `"running"` and let Claude wait or
-  check back through a declared tool; `capabilities.async_tools.supported` in the Models
-  API says which models support it. Managed Agents get async tools in beta
-  (`async_tools: {"type": "enabled"}`) and `auto` / `always_ask` permission policies for
-  custom tools.
-- **2026-12-07:** Simon Willison introduced Datasette Agent (2026-12-05), a chat agent
-  over SQLite with any tool-calling model via `llm`; still alpha (see How to use it).
+- **2026-12-11:** Code-calling tools are spreading but still previews: Copilot
+  programmatic tool calling (2026-12-10) and Claude Code's experimental Code Mode. Async
+  tools on Managed Agents are beta; on the Messages API they are new (2026-12-09).
 - **2026-11-20:** Deferred tool loading is in preview or alpha at two of the three
   vendors (Gemini tool retrieval, OpenAI Agents SDK `ToolSearch`); expect GA and API
-  changes. Claude Code's Code Mode is still experimental.
+  changes.
 - **2026-10-30:** Gemini API Computer Use is GA on Gemini 4 Argon, 3.8 Flash, and 3.5
   Flash-Lite; rate limits are not yet published.
 - **2026-10-22:** MCPtoCodeMode's claim of about 5.7× fewer input tokens is

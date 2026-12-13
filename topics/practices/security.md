@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -81,6 +81,23 @@ to limit what the agent can do if it is fooled.
   end-to-end cyberattack scenarios (the previous generation solved five), which triggered
   Google's strongest cyber and bio safeguards. External bio red teaming unlocked under 1%
   of sub-tasks (Google, 2026-10-13).
+- **Cryptanalysis and post-quantum migration:** Anthropic and OpenAI said jointly
+  ([2026-12-05](../../sources/2026/12/2026-12-07-anthropic-openai-cryptography-statement.md))
+  that their unreleased models found weaknesses in some widely used cryptography. No
+  algorithms are named and NIST's post-quantum standards are said to be unaffected; both
+  are moving their own systems to post-quantum cryptography in the first half of 2027.
+  From 2026-12-08 Anthropic's
+  [Usage Policy](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
+  prohibits using Claude to develop new attacks on widely used cryptography, enforced by
+  safeguards on Opus 5.5, Fable 5.2, and Mythos 5.2 for all customers (Cyber
+  Verification Program included); hygiene and migration work stays allowed. In Claude
+  Code 2.1.345, flagged messages switch to Fable 5.1 or Opus 5 (see
+  [Claude](../models/claude.md)). Tools for the migration: the community skill
+  [quantum-safe](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
+  inventories classical crypto (its `pqc_scan.py` is read-only) and migrates it to hybrid
+  ML-KEM/ML-DSA/SLH-DSA (repo created 2026-12-05, so review its edits), and Anthropic's
+  [security-guidance plugin](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
+  2.0.24 warns about quantum-vulnerable and weak crypto while code is written.
 - **Layered containment:** no single layer stops prompt injection. Anthropic describes
   three layers: the environment (sandbox, network egress, credentials), the model's own
   robustness, and limits on external content. The environment is the one that holds
@@ -122,7 +139,16 @@ to limit what the agent can do if it is fooled.
   the sandbox switching off mid-session, MCP OAuth refresh tokens sent to another host
   after a redirect, destructive Bash commands shown as reads, and Remote Control deleting
   git-ignored files such as `.env` in worktree mode. Since 2.1.325 sandboxed Bash prompts
-  again by default and plugin install warnings say plugins can run code.
+  again by default and plugin install warnings say plugins can run code. December
+  continued the pattern: 2.1.341 (2026-12-09) stops sandboxed commands reading saved SSH
+  keys and cloud CLI logins (re-allow per path with `sandbox.filesystem.allowRead`) and
+  stops `claude -p` silently resuming another account's session; 2.1.345 (2026-12-10)
+  makes auto mode ignore approvals from hooks defined in skills, commands, and agents,
+  checks sandboxed Bash like other commands, and applies invalid managed `sandbox` values
+  instead of ignoring them (see [coding agents](../tooling/coding-agents.md)).
+  Pydantic AI kept pace: 2.74.0 (2026-11) fixed four `PlaywrightBrowser` advisories, and
+  2.80.0 (2026-12-09) an SSRF in its browser tools (GHSA-7rc6-jpf2-2wcw, high) and a leak
+  of server-side MCP App tool arguments to the chat UI (GHSA-h696-j8vf-685g).
 - **Approval fatigue:** when users approve almost every prompt (about 93% in Claude Code,
   per Anthropic), permission prompts stop protecting anyone. Sandboxing that removes most
   prompts is safer than asking more often. Model-judged auto-approval is the other
@@ -147,7 +173,17 @@ to limit what the agent can do if it is fooled.
   unless an allow-list proxy is on; the proxy swaps a placeholder for the real API key so
   the agent never holds it. Adapters exist for Claude Code (`CLAUDE_CODE_SHELL_PREFIX`;
   Bash only, Read and Edit still run on the host), Codex (exec-server), and Pi (all
-  tools).
+  tools). Google's [AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
+  (open source, 0.4.0 preview, 2026-12) takes the same approach for declared agent
+  workloads: tasks run in sandboxes behind an egress gateway that injects credentials.
+- On Claude Managed Agents, mark risky custom tools `always_ask` so each call needs
+  approval, and use the one-request pause for self-hosted agents (2026-12-09). Workload
+  authorization grants (beta) let agents reach OAuth MCP servers without a stored secret
+  (see [MCP](../tooling/mcp.md)).
+- Check what packages coding agents add: Copilot code review can flag vulnerable and
+  unusually licensed dependencies in the PR that adds them (public preview, 2026-12-03;
+  Settings > Copilot > Code review). It skips low-severity advisories and uses a
+  built-in licence list, not your enterprise policy.
 - Scan agent changes for secrets: Copilot's security review specialist runs GitHub
   secret scanning (`/security-review`; `/settings aiSecretDetection on` in the CLI,
   2026-11-17), and agents can call it as a subagent. Add MCP servers with
@@ -198,7 +234,7 @@ to limit what the agent can do if it is fooled.
 - Enable `sandbox.allowNestedUserNamespaces` (Claude Code 2.1.305, Linux) only if you
   need Chromium or rootless podman inside the sandbox; the changelog warns that it
   weakens the sandbox's file protections.
-- Keep Claude Code current (2.1.325 or later as of 2026-11-22) if you use auto or
+- Keep Claude Code current (2.1.345 or later as of 2026-12-13) if you use auto or
   accept-edits mode, and review any wildcard Bash allow rules; 2.1.323 warns at startup
   about allow rules with `*` in a variable value. Self-hosted runners started with
   `--trust-workspace false` also block repository hooks and skills (2.1.319). For
@@ -221,71 +257,21 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
-- **2026-12-11:** [Claude Code 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
-  tightens auto mode: approvals from hooks defined in skills, commands, and agents no
-  longer count, and sandboxed Bash is checked like other commands. Invalid managed
-  `sandbox` values now apply instead of being ignored. The
-  [security-guidance plugin](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
-  (2.0.24) warns about quantum-vulnerable and weak crypto while code is written.
-  Google's [AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md) (0.4.0
-  preview) runs agent tasks in sandboxes behind an egress gateway that injects
-  credentials so the agent never holds them.
-- **2026-12-10:** Claude Code 2.1.341 stops sandboxed commands from reading saved SSH
-  keys and cloud CLI logins by default (re-allow per path with
-  `sandbox.filesystem.allowRead`), and `claude -p` no longer silently resumes a session
-  owned by another account or API key. On the Claude Platform (2026-12-09), Managed Agents
-  custom tools can require approval per call (`always_ask`), self-hosted agents can be
-  paused with one request, and Console API keys can no longer change telemetry
-  destinations.
-- **2026-12-09:** Anthropic's Usage Policy now prohibits using Claude to develop new
-  attacks on widely used cryptography (2026-12-08), enforced by safeguards on Opus 5.5,
-  Fable 5.2, and Mythos 5.2 for all customers, Cyber Verification Program included.
-  Crypto hygiene and migration work stays allowed (see
-  [Claude](../models/claude.md)). Pydantic AI 2.80.0 fixes an SSRF in its browser tools
-  (GHSA-7rc6-jpf2-2wcw, high) and a leak of server-side tool arguments to the chat UI
-  for MCP App tools (GHSA-h696-j8vf-685g); upgrade. Claude Managed Agents gain workload
-  authorization grants (beta), removing stored secrets for OAuth MCP servers (see
-  [MCP](../tooling/mcp.md)).
-- **2026-12-08:** A community skill,
-  [quantum-safe](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
-  (first commit 2026-12-05), inventories classical crypto and migrates it to hybrid
-  ML-KEM/ML-DSA/SLH-DSA. Its stand-alone `pqc_scan.py` is read-only and a cheap first
-  step toward the post-quantum migration urged on 2026-12-05; the repo is days old, so
-  review its edits. Claude Code 2.1.339 warns that auto mode's built-in safety check is
-  ending for sessions without the server-side check (see
-  [coding agents](../tooling/coding-agents.md)).
-- **2026-12-07:** MCP reference servers v2.7.0 (2026-12-05) fixes 32 advisories, five of
-  them Critical code-execution paths in `mcp-server-git`; pin `mcp-server-git>=2026.12.5`
-  and `server-filesystem@2.4.2` (see How to use it). Claude Enterprise inference hooks
-  gained file checks (beta, 2026-12-04).
-- **2026-12-07:** Anthropic and OpenAI said jointly (2026-12-05) that their unreleased
-  models found weaknesses in some widely used cryptography. NIST's post-quantum
-  standards are said to be unaffected and no algorithms are named; both are moving their
-  own systems to post-quantum cryptography in the first half of 2027 and have added
-  safeguards against models helping with cryptographic attacks. Plan post-quantum
-  migration for long-lived secrets.
-- **2026-12-04:** Copilot code review can now flag vulnerable and unusually licensed
-  dependencies in the pull request that adds them (public preview, 2026-12-03). Turn on
-  "Dependency vulnerabilities" and "License compliance" under Settings > Copilot > Code
-  review. It skips low-severity advisories and uses a built-in licence list, not your
-  enterprise policy. Useful as a check on packages that coding agents add.
-- **2026-11-30:** MCP reference servers fixed two batches of advisories in November:
-  six in 2026.11.11 (High: command execution through repository Git config in
-  `mcp-server-git`) and eight in v2.6.0 on 2026-11-27 (six in `mcp-server-git`, one High:
-  Git LFS filters from repo config ran with server privileges; one in
-  `mcp-server-fetch`; one in `server-memory`). Treat repository contents as untrusted
-  input (pins superseded by v2.7.0 on 2026-12-05; see above).
-- **2026-11-25:** Upgrade Pydantic AI to 2.74.0 or later if you use its
-  `PlaywrightBrowser` tool (four advisories fixed; see
-  [frameworks](../frameworks/landscape.md)). Claude Code 2.1.332's new
-  `PreSkillShellCommand` hook (beta skills over MCP) lets you vet shell commands that
-  third-party skills run (see [skills](../tooling/skills.md)). Agent-built defences
-  (Claude Security plugin, Shirudo) are new this week (see Key concepts).
-- **2026-11-19:** Claude Code is fixing permission and sandbox gaps in nearly every
-  release (2.1.319 to 2.1.328 in two weeks; see Sandbox escapes). Expect more; update
-  often.
-- **2026-11-18:** Prime Radiant's external sandboxes are experimental, and Copilot's
-  on-demand secret scanning is new (see How to use it).
+- **2026-12-11:** Claude Code keeps closing permission and sandbox gaps in nearly every
+  release (2.1.319 to 2.1.345 in five weeks; see Sandbox escapes), and its built-in
+  client-side auto mode check is ending for sessions without the server-side check (no
+  date yet). Update often and re-test unattended setups.
+- **2026-12-07:** The MCP reference servers had three security batches in under four
+  weeks (2026.11.11, v2.6.0, v2.7.0 with five Critical `mcp-server-git` advisories);
+  current pins are `mcp-server-git>=2026.12.5` and `server-filesystem@2.4.2` (see How to
+  use it). Expect more.
+- **2026-12-07:** Post-quantum migration was brought forward after the joint
+  Anthropic–OpenAI statement of 2026-12-05 (see Key concepts); details of the weakened
+  cryptography are still undisclosed. Plan migration for long-lived secrets.
+- **2026-12-04:** In preview or beta: inference-hook file checks, Copilot dependency
+  scans, Prime Radiant external sandboxes, Google AX, Managed Agents workload grants,
+  and skills over MCP with the `PreSkillShellCommand` hook (see
+  [skills](../tooling/skills.md)).
 - **2026-11-04:** Dependabot support for APM-pinned skills and MCP servers covers
   version updates only; no advisory database for skills exists yet.
 

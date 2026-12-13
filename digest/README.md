@@ -4,6 +4,7 @@
 
 ## Weekly summaries
 
+- [Week 2026-W50](weekly/2026-W50.md)
 - [Week 2026-W49](weekly/2026-W49.md)
 - [Week 2026-W48](weekly/2026-W48.md)
 - [Week 2026-W47](weekly/2026-W47.md)

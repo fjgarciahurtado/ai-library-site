@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -122,6 +122,11 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-13:** OpenAI's
+  [reasoning guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md) now says
+  "Start with `gpt-6.3-astra` for most reasoning workloads"; GPT-6.3 Astra accepts effort
+  `low` to `max` (no `none`). Its release is not yet in this library (see Open
+  questions).
 - **2026-12-10:** OpenAI published per-query energy and water figures for ChatGPT and
   Codex (2026-12-09, July 2026 traffic): median 0.33 Wh and 0.002 mL of data-centre
   water, averages 2.9 Wh and 0.97 mL; API traffic and training are excluded. Average
@@ -157,6 +162,9 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Open questions
 
+- When was GPT-6.3 Astra released, and at what price? OpenAI's reasoning guide names it
+  the default reasoning model (read 2026-12-13), but no announcement or model page is in
+  the library yet; the daily run should look for it.
 - OpenAI's announcement posts keep returning 403 to automated reads, so vendor
   benchmark claims are unchecked for GPT-6.2 Astra and Sol (2026-11-17), `gpt-6-cyber`
   (2026-11-05), GPT-6.1 Terra (2026-10-26), and the Decisions API GA latency figures
@@ -185,6 +193,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [Reasoning models (OpenAI API guide)](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)
 - [How much water and electricity does AI use?](../../sources/2026/12/2026-12-10-openai-energy-water-per-query.md)
 - [OpenAI API health alerts](../../sources/2026/12/2026-12-03-openai-api-health-alerts.md)
 - [OpenAI and AWS expand partnership at re:Invent](../../sources/2026/12/2026-12-02-openai-aws-reinvent-partnership.md)

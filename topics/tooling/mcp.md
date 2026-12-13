@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -28,7 +28,11 @@ the de facto standard, with official SDKs in many languages.
 - **Scale:** the maintainers reported SDK downloads approaching 500 million a month
   (2026-07-28).
 - **Transports:** stdio for local servers; HTTP for remote ones.
-- **Authorization:** OAuth-based for remote servers, aligned with OpenID Connect.
+- **Authorization:** OAuth-based for remote servers, aligned with OpenID Connect. Agents
+  can increasingly authenticate as themselves instead of holding a client secret: Claude
+  Managed Agents' workload authorization grants (beta, by request, 2026-12-08) let an
+  agent call OAuth-protected MCP servers with its workload identity
+  ([source](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)).
 - **Extensions:** a formal extensions framework and deprecation policy. Tasks (for
   long-running operations) is an opt-in extension. Client support: Claude Code 2.1.319
   and the TypeScript Agent SDK 0.3.319 (2026-11-06) move a tool call that the server runs
@@ -225,20 +229,16 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
-- **2026-12-09:** Claude Managed Agents can call OAuth-protected MCP servers with
-  workload authorization grants (beta, by request, 2026-12-08): the agent authenticates
-  as itself, so no MCP client secret is stored. The TypeScript Claude Agent SDK
-  0.3.340 deprecates its MCP SDK v1 peer dependency and will switch to
-  `@modelcontextprotocol/server` `^2.3.0` in a release at least seven days later (see
-  Open questions).
-- **2026-12-04:** Hosted connectors are growing fast: GitHub Copilot has announced 51
-  GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
-  2026-12-03; current list not counted), all still in public preview. Claude Code's `claude mcp add --web` (2026-12-03) moves
-  servers you add locally into claude.ai connectors.
+- **2026-12-09:** The TypeScript Claude Agent SDK 0.3.340 deprecates its MCP SDK v1 peer
+  dependency and will switch to `@modelcontextprotocol/server` `^2.3.0` no sooner than
+  2026-12-15 (see Open questions).
 - **2026-12-07:** Third reference-server security batch in under four weeks: v2.7.0
   (2026-12-05) fixes 32 advisories, 5 Critical, all Critical ones in `mcp-server-git`
   (after six in 2026.11.11 and eight in v2.6.0 on 2026-11-27). Upgrade and pin (see How
   to use it).
+- **2026-12-04:** Hosted connectors are growing fast: GitHub Copilot has announced 51
+  GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
+  2026-12-03), all still in public preview (see Hosted connectors).
 - **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
   and VS Code 1.148 is the second client (see Key concepts).
 - **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:

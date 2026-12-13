@@ -85,10 +85,11 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     `gemini-embedding-2` at that model's rates, and the two share an embedding space, so
     stored vectors stay valid (see [embeddings](../fundamentals/embeddings.md)).
   - *Gemini 2.5:* since 2026-09-18, only existing active users can use it. 2.5 Pro and
-    2.5 Flash were deprecated on 2026-11-02. From 2026-12-01 their requests are routed
-    to 3.8 Flash and 3.5 Flash-Lite and billed at those models' rates. Expect breaking
-    changes when that happens: `thinking_level` replaces `thinking_budget`, sampling
-    parameters are removed, and prefilled model turns are not accepted.
+    2.5 Flash were deprecated on 2026-11-02. Since 2026-12-01 their requests are routed
+    to 3.8 Flash and 3.5 Flash-Lite and billed at those models' rates (confirmed in the
+    changelog, checked 2026-12-13). Breaking changes: `thinking_level` replaces
+    `thinking_budget`, sampling parameters are removed, and prefilled model turns are not
+    accepted.
   - *Gemini Omni 1.2 Flash* (`gemini-omni-1.2-flash`, GA 2026-11-05) is the current
     Omni model: 15-second video, 30% cheaper video output than 1.1, and doubled paid
     rate limits. Calls to `gemini-omni-1.1-flash` route to it at 1.2 Flash rates; the
@@ -163,8 +164,8 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   across the context window, as of 2026-11-12); 3.8 Flash
   $0.75 / $3.75 (doubling on 2027-01-01; 3.7 Flash was priced the same), 3.5 Flash
   $1.50 / $9.00 (deprecated; no longer on the pricing page on 2026-11-03), 3.1 Pro
-  Preview $2 / $12 ($4 / $18 above 200K), 2.5 Pro $1.25 / $10 (until it is routed to
-  3.8 Flash on 2026-12-01), 2.5 Flash-Lite $0.10 / $0.40. Added on 2026-10-26 from the page updated
+  Preview $2 / $12 ($4 / $18 above 200K), 2.5 Pro $1.25 / $10 (routed to and billed as
+  3.8 Flash since 2026-12-01), 2.5 Flash-Lite $0.10 / $0.40. Added on 2026-10-26 from the page updated
   2026-10-22: 3.6 Flash $0.75 / $3.75 (the same as 3.8 Flash, including the doubling),
   3.5 Flash-Lite $0.30 / $2.50, and 3.1 Flash-Lite $0.25 / $1.50. See
   [cost and caching](../practices/cost-and-caching.md).

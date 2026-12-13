@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -223,27 +223,19 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
-- **2026-12-10:** OpenAI Agents SDK 1.0.0-alpha.6 (2026-12-09) lets each agent choose its
-  own model provider (Responses, Chat Completions, callback, or a local ChatGPT sign-in),
+- **2026-12-10:** The OpenAI Agents SDK 1.0 line moves fast in GitHub-only alphas
+  (alpha.3 to alpha.6 between 2026-12-02 and 2026-12-09; details in the table). alpha.6
   removes the default 10-turn limit (set `max_turns` yourself), turns off server-side
-  history by default, and has Guardian review every MCP tool call when enabled. Google ADK
-  2.16.1 is a patch (Gemini 4 Live models, mTLS certificate reload).
-- **2026-12-08:** OpenAI Agents SDK 1.0.0-alpha.5 (2026-12-07) adds only
-  `inherit_env` for sandboxes, and its notes restate the 1.0 feature list, which
-  suggests the alpha scope is settling. The Claude Agent SDK (TypeScript) 0.3.339 adds a
-  human fallback for when auto mode's safety check is unavailable. Other watched
-  frameworks shipped only patches (LangGraph CLI 0.5.0 drops Python 3.10; vLLM 0.35.0).
-- **2026-12-04:** The OpenAI Agents SDK 1.0 line moves fast in GitHub-only alphas:
-  alpha.3 (2026-12-02) made the Codex harness the default loop and alpha.4 (2026-12-04)
-  restored MCP, agents as tools, and A2A while changing how `instructions` work. Expect
-  a real migration from 0.x when 1.0 ships; 0.26.x stays the stable line.
+  history by default, and has Guardian review every MCP tool call when enabled. Expect a
+  real migration from 0.x when 1.0 ships; 0.26.x stays the stable line.
+- **2026-12-09:** The Claude Agent SDK (TypeScript) is switching its MCP dependency to
+  MCP SDK v2 (`@modelcontextprotocol/server`) in a 0.3.x release after 2026-12-15 (see
+  table and [MCP](../tooling/mcp.md)).
+- **2026-12-09:** Pydantic AI ships near-daily (2.71 to 2.80 in about three weeks);
+  expect its table row to go stale fast.
 - **2026-12-03:** Microsoft Agent Framework (Python) deprecates its experimental
   `MemoryStore` family for removal after 2026-12-31; move to `FileMemoryProvider` before
   then (no automatic migration).
-- **2026-12-02:** Claude Managed Agents (beta) and OpenAI's Bedrock Managed Agents
-  (preview) both arrived on Amazon Bedrock on 2026-12-01 (see Key concepts).
-- **2026-11-27:** Pydantic AI ships near-daily (2.71 to 2.78 in two weeks); expect its
-  table row to go stale fast.
 
 ## Open questions
 

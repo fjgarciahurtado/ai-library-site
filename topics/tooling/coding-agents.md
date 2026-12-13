@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 ## Overview
@@ -58,7 +58,16 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   connections) are warned that the built-in client-side check is ending (no date given),
   including for hooks that edit tool input; auto mode now asks rather than refuses when
   the check cannot run. The TypeScript Agent SDK's `askWhenAutoModeCannotCheck` routes
-  such actions to `canUseTool` for apps with a human reviewer.
+  such actions to `canUseTool` for apps with a human reviewer. Since 2.1.340 (2026-12-08)
+  accept-edits mode asks before every `mv` (unattended runs need `Bash(mv *)` in
+  `permissions.allow`), and auto mode can block flagged browser and simulator actions
+  from MCP servers despite allow rules. Since 2.1.341 (2026-12-09) sandboxed commands
+  cannot read saved SSH and cloud logins (allow a path with
+  `sandbox.filesystem.allowRead`, or set `sandbox.credentials.preset` to `"none"`).
+  Since 2.1.345 (2026-12-10) auto mode ignores approvals returned by skill, command, and
+  agent hooks and no longer auto-approves sandboxed Bash, so check setups that relied on
+  either. Remote Control asks before turning on since 2.1.339 (remove
+  `disableRemoteControl: true` from settings to get it back).
   GitHub Copilot has a similar mode, "assisted permissions", generally available since
   2026-10-26 in Copilot CLI (`/permissions` → assisted), the Copilot app, and VS Code. A
   model lets clearly safe commands, paths, and URLs through and asks about the rest;
@@ -117,7 +126,13 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   and a status line, and `claude plugin validate` warns about `bin/` files that claude.ai
   rejects. Since 2.1.333 (2026-11-30) looping `asyncRewake` hooks stop after 8 wakes
   (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`). Codex CLI 0.173.0 shares MCP connections by
-  default and lets admins block daemon updates.
+  default and lets admins block daemon updates. Plugins install straight from a git
+  address (`/plugin install owner/repo`, 2.1.337, 2026-12-04), and `name@marketplace`
+  installs take effect at once at user scope (2.1.339). Skills run in the background in
+  Desktop, cloud, and Remote Control sessions since 2.1.337 (`background: false` in
+  frontmatter opts out). Since 2.1.345 hooks receive the `model` and context-window size.
+  Codex Agent Plugins can declare hooks in `plugin.json` (0.175.0, 2026-12-09), and Codex
+  Cloud can use installed ChatGPT plugins via `/plugins` (0.177.0, 2026-12-11).
 - **Code Mode:** Claude Code 2.1.323 adds an experimental opt-in mode in which Claude
   writes JavaScript that calls its tools, instead of one tool call per model turn, so
   intermediate results need not pass through the context. Turn it on with
@@ -135,7 +150,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   (2026-11-19) it also runs with OpenTelemetry events and metrics on (one event per
   tool call; tracing still disables it) and with telemetry or feature flags off. In
   2.1.329 a `PreToolUse` hook that errors no longer refuses a script's tool call: set
-  `"onFailure": "block"` on the hook to keep it fail-closed.
+  `"onFailure": "block"` on the hook to keep it fail-closed. Since 2.1.339 (2026-12-07)
+  Remote Control, `/background`, and `/fork` also work in Code Mode.
   Good for repeated edits across files, filtered searches, and parallel commands.
 - **Effort:** in Claude Code, typing `ultrathink` runs that one turn at `xhigh` effort on
   the 5.5-generation models and Fable 5.1 (2.1.311, 2026-10-26;
@@ -148,6 +164,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   [cost and caching](../practices/cost-and-caching.md)). Codex takes model, effort, and speed inline in `/model`
   (0.164) and lets you change effort mid-conversation (0.165). Codex `/presets` saves
   prompts, slash commands, or permission settings in ten slots (0.164, 2026-10-23).
+  Admins can pin effort with `lockedEffortLevel` (Claude Code 2.1.340). Since 2.1.345,
+  messages flagged as cryptanalysis switch Fable 5.2 to 5.1 and Opus 5.5 to 5 (see
+  [security](../practices/security.md)).
 - **Unattended runs:** since 2.1.311 Claude Code no longer retries requests the API marks
   as not retryable (a retry loop could hang scripts); since 2.1.314 `claude -p` exits 1
   when startup fails, and since 2.1.337 (2026-12-04) it also exits 1 with
@@ -167,7 +186,12 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out). Since 2.1.336 (2026-12-03)
   WebFetch gives up after 30 seconds without data (`CLAUDE_CODE_WEBFETCH_SILENCE_MS=0`
   turns this off), and `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` sets the timeout for
-  background Bash commands.
+  background Bash commands. Since 2.1.341 (2026-12-09) `claude -p` stops before resuming
+  another account's session (`--allow-account-switch` overrides), and since 2.1.345
+  (2026-12-10) a failed workflow can be resumed with `p` in `/workflows`
+  (`/release-notes` is now `/changelog`). In Codex, `codex exec --cloud` (0.175.0,
+  2026-12-09) runs Codex Cloud tasks from scripts with JSON output; it replaces the
+  removed `codex cloud` and `codex apply`.
 - **Observability:** Claude Code emits OpenTelemetry with GenAI attributes (2.1.300),
   and fields that explain why auto mode allowed or blocked a tool call (2.1.301). The
   `claude_code.safety_event` event added in 2.1.307 was removed again in 2.1.312
@@ -187,7 +211,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   (2026-11-25) Sonnet 5.5 and Opus 5.5 are the defaults on some providers, and Foundry's
   Sonnet 4, Opus 4, and Opus 4.1 are marked retired. 2.1.331 fixed MCP calls that could
   hang for 30 minutes. Since 2.1.334 (2026-12-01) `claude gateway --check config` checks
-  an LLM gateway setup. Codex has a built-in Vertex AI
+  an LLM gateway setup, and since 2.1.341 `customHeadersHelper` supplies short-lived
+  gateway tokens and `--callback-port` fixes MCP OAuth to a single port. Codex has a built-in Vertex AI
   provider (`model_provider = "gcp"`, 0.165, 2026-10-27) and enterprise MCP sign-in
   (0.164).
 - **Add-ons for everyday work** (added to the library in October 2026; MIT unless
@@ -307,7 +332,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   the workspace view on by default and adds `codex exec --remote <ADDR>` to run against
   an existing app server. Codex 0.174.0 (2026-12-04) links the terminal to Codex Cloud:
   `codex --cloud` and `codex resume --cloud` start and reopen cloud chats, and the Agent
-  Command Center lists local and cloud tasks together.
+  Command Center lists local and cloud tasks together; Codex 0.175.0 makes `/diff` cover
+  the whole worktree. Claude Code computer use on macOS 15+ runs in the background since
+  2.1.340 (2026-12-08). Gemini CLI 0.73.0 (2026-12-08) was hardening only (MCP OAuth
+  origin checks, extension consent, ACP `session/close`).
 - **SDKs:** for example the Claude Agent SDK packages the Claude Code harness as a
   library for building your own agents. The GitHub Copilot SDK is being renamed the
   Microsoft Copilot SDK (2026-10-28).
@@ -341,8 +369,15 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   by risk, capped by the configured maximum, and can flag secrets in review comments.
   Since 2026-12-03 it can also comment on dependency vulnerabilities and licences (opt-in
   public preview, extra AI credits; see [security](../practices/security.md)).
+  Severity filters are GA (2026-12-09; repo Settings → Copilot → Code review: all,
+  medium and high, or high only;
+  [source](../../sources/2026/12/2026-12-10-copilot-code-review-severity-filter.md)).
   From 2026-12-30, Copilot code review on Business and Enterprise is billed to the
   organization by default unless admins pick **Member** in the Copilot policy.
+  Anthropic's `security-guidance` plugin
+  (`/plugin install security-guidance@claude-plugins-official`) adds post-quantum and
+  weak-crypto warnings in 2.0.24
+  ([source](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)).
 
 ## How to use it
 
@@ -404,7 +439,19 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   agent port only the hot functions to Rust, checked by replaying recorded calls:
   `/plugin marketplace add EL4CTEO/fast-anything`, then
   `/fast-anything:fast python app.py` (also an MCP server; the benchmarks are the
-  author's own).
+  author's own). To port a whole app to Go instead,
+  [go-anything](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md) moves it piece
+  by piece, each step gated on recorded outputs of the original (`go-anything setup`
+  wires it into Claude Code, Codex, Cursor, and others; early, December 2026).
+- To watch the prompt cache, context fill, and running agents, the
+  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) plugin adds a
+  status row and `/cockpit` pane (add marketplace `mortitech/agent-plugins`, then
+  `/plugin install cockpit@agent-plugins`; new and small, December 2026).
+- In GitHub Copilot, programmatic tool calling (public preview, 2026-12-11) lets the
+  model write a JavaScript program that chains tool calls (CLI:
+  `/settings programmaticToolCalling on`; VS Code:
+  `chat.copilot.programmaticToolCalling.enabled`;
+  [source](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)).
 - To run Claude Code on local models, use `ollama launch claude`. From Ollama 0.40.17 it
   supports deferred tool loading, so MCP tools no longer fill a small model's context.
   Codex CLI does the same for optional stdio MCP servers since 0.172.0: they start on
@@ -419,69 +466,27 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 - On GitHub, assigning an issue to an agent now moves it to In progress on the new
   repository boards (public preview, 2026-11-23), and linked PRs move it to In review.
   Agents can read and set statuses through the GitHub MCP server.
+- Keep an agent's plan, research, or mockup with the issue rather than in a session that
+  ends: GitHub issue artifacts (GA 2026-12-10, Free, Team, and Enterprise Cloud) attach
+  them from **Add artifact**, the Copilot app, or any agent via `gh issue artifact`
+  (create, edit, list, view, download, delete;
+  [source](../../sources/2026/12/2026-12-13-github-issue-artifacts-ga.md)).
 
 ## Current state
 
-- **2026-12-11:** [Claude Code 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
-  (2026-12-10) resumes failed workflows (`p` in `/workflows`), passes `model` and
-  context-window size to hooks, and lets plan mode decide when to use Explore/Plan
-  agents. Auto mode now ignores approvals from skill, command, and agent hooks, and no
-  longer auto-approves sandboxed Bash. Messages flagged as cryptanalysis switch Fable
-  5.2 → 5.1 and Opus 5.5 → 5. `/release-notes` is renamed `/changelog`.
-  [security-guidance 2.0.24](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
-  adds post-quantum and weak-crypto warnings.
-  [Copilot programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
-  is in public preview (CLI: `/settings programmaticToolCalling on`; VS Code:
-  `chat.copilot.programmaticToolCalling.enabled`).
-  [Codex 0.177.0](../../sources/2026/12/2026-12-11-codex-cli-0-177.md) lets Codex Cloud
-  use installed ChatGPT plugins via `/plugins`. Apple's `xcode` plugin needs Xcode 27
-  (gap fill; see Open questions).
-- **2026-12-10:** Claude Code 2.1.341 hides saved SSH and cloud logins from sandboxed
-  commands (allow per path with `sandbox.filesystem.allowRead`, or set
-  `sandbox.credentials.preset` to `"none"`), makes `claude -p` stop before resuming
-  another account's session (`--allow-account-switch` to override), adds
-  `customHeadersHelper` for gateways that need short-lived tokens, and `--callback-port`
-  for single-port MCP OAuth. New plugin:
-  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) shows prompt
-  cache time left, context fill, and running agents above the prompt
-  (`/plugin install cockpit@agent-plugins` after adding `mortitech/agent-plugins`; new
-  and small). Copilot code review severity filters are GA (repo Settings → Copilot →
-  Code review: all, medium and high, or high only). Codex and Gemini CLI shipped only
-  alphas and nightlies.
-- **2026-12-09:** Claude Code 2.1.340 (2026-12-08) makes accept-edits mode ask before
-  every `mv` (unattended runs need `Bash(mv *)` in `permissions.allow`), lets auto mode
-  block flagged browser and simulator actions from MCP servers despite allow rules, runs
-  macOS 15+ computer use in the background, and adds `lockedEffortLevel` for admins.
-  Codex CLI 0.175.0 (2026-12-09) replaces `codex cloud`/`codex apply` with
-  `codex exec --cloud` (scriptable, JSON output), lets Agent Plugins declare hooks in
-  `plugin.json`, and makes `/diff` cover the whole worktree. Gemini CLI 0.73.0
-  (2026-12-08) is hardening only (MCP OAuth origin checks, extension consent, ACP
-  `session/close`).
-- **2026-12-08:** Claude Code 2.1.339 (2026-12-07) warns that auto mode's built-in
-  safety check is ending, makes Remote Control ask before turning on (remove
-  `disableRemoteControl: true` to get it back), installs `name@marketplace` plugins at
-  once at user scope, and adds Remote Control, `/background`, and `/fork` to Code Mode.
-  New tool: [go-anything](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md)
-  ports apps to Go piece by piece, gated on recorded outputs of the original (early).
-- **2026-12-07:** Claude Code 2.1.337 (2026-12-04, about 165 changes, mostly fixes) adds
-  `/plugin install <git address>` and background skills in Desktop, cloud, and Remote
-  Control sessions (`background: false` in frontmatter opts out). Over the weekend
-  Codex and Gemini CLI shipped only alphas and nightlies.
-- **2026-12-04:** Release pace stays high: Claude Code 2.1.333 to 2.1.336, Codex CLI
-  0.173.0 and 0.174.0, and VS Code 1.149 shipped in the week to 2026-12-04, all folded
-  into the sections above. Gemini CLI had only fix nightlies. Both Claude Code and Codex
-  now support fail-closed hooks.
-- **2026-12-04:** Still in preview or experimental: Copilot code review dependency scans
-  (extra AI credits), Copilot for JetBrains Automation, VS Code 1.149 AI secret
-  detection, VS Code 1.148 Dev Container and sandbox-profile isolation and session inbox
-  (`sessions.list.inboxEnabled`), skills served by MCP servers (Claude Code beta), and
-  Code Mode (its hook behaviour changed in 2.1.329).
-- **2026-11-26:** Copilot code review is billed to the organization by default from
-  2026-12-30 for Business and Enterprise orgs that have not chosen; pick **Member** to
-  keep today's behaviour.
-- **2026-11-24:** `gh event listen` (GitHub CLI 2.105.0) is a preview that needs Event
-  Streams access (waitlist). Copilot connectors, browser use, and GitHub issue statuses
-  and boards are in public preview.
+- **2026-12-11:** Release pace stays high: Claude Code 2.1.337 to 2.1.345, Codex CLI
+  0.175.0 and 0.177.0, and Gemini CLI 0.73.0 shipped in the week to 2026-12-11, all
+  folded into the sections above. Claude Code's auto mode keeps tightening (sandboxed
+  Bash, hook approvals, `mv`), and its built-in client-side check is ending on a date
+  not yet given: re-test unattended setups after each update.
+- **2026-12-11:** Still in preview or experimental: Copilot programmatic tool calling,
+  Copilot code review dependency scans (extra AI credits), Copilot for JetBrains
+  Automation, Copilot connectors, browser use, and issue boards, `gh event listen`
+  (needs Event Streams access), VS Code 1.149 AI secret detection, VS Code 1.148
+  sandbox-profile isolation and session inbox, skills served by MCP servers (Claude Code
+  beta), and Code Mode.
+- **2026-11-26:** Copilot code review switches to organization billing by default on
+  2026-12-30 (see Reviewing agent-written code).
 - **2026-11-17:** VS Code's Local harness is deprecated and will be removed in February
   2027; move sessions to the Copilot harness (see Comparing models).
 
@@ -505,6 +510,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Issue artifacts are now generally available](../../sources/2026/12/2026-12-13-github-issue-artifacts-ga.md)
 - [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
 - [security-guidance plugin 2.0.24: post-quantum and weak-crypto warnings](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
 - [Programmatic tool calling in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
