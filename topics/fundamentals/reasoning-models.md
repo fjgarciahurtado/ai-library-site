@@ -2,7 +2,7 @@
 title: "Reasoning models and extended thinking"
 tags: [reasoning, llm, cost]
 related: [fundamentals/llms, fundamentals/training-and-fine-tuning, practices/prompting]
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -33,6 +33,10 @@ is now trained into the models with reinforcement learning.
   while Carbon and Argon default to `medium` (2026-11-18; see
   [Gemini](../models/gemini.md)), so the same prompt can cost more on a cheaper-looking
   model. Check the default effort when switching models.
+- **Persistent reasoning:** OpenAI's beta mode (GPT-6.3 Astra, 2026-12-11) lets one turn
+  run for up to 24 hours, which takes test-time compute well past the `max` effort level.
+  OpenAI reports 78.5% on open math research problems, against 67.3% at `max`. It is in
+  the Responses API and Codex, and you leave effort unset when you use it.
 - **Interleaved thinking:** thinking between tool calls in an agent loop, not just at the start.
 - **Hidden reasoning:** vendors typically return a summary of the reasoning or nothing,
   not the raw chain of thought. Thinking tokens are still billed.
@@ -59,6 +63,9 @@ is now trained into the models with reinforcement learning.
 
 ## Current state
 
+- **2026-12-14:** [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+  (2026-12-11) adds persistent reasoning (beta, up to 24 hours per turn) as a step beyond
+  effort levels, and accepts effort `low` to `max` (no `none`).
 - **2026-11-26:** Anthropic's effort docs confirm Fable 5.2 defaults to `high`, like
   Sonnet 5.5; Opus 5.5 and Haiku 5.5 default to `medium`. Set `effort` explicitly when
   moving requests between models.
@@ -74,6 +81,7 @@ is now trained into the models with reinforcement learning.
 
 ## Sources
 
+- [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Chain-of-thought prompting](../../sources/2026/10/2026-10-04-chain-of-thought-prompting.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)
 - [Thinking Inertia](../../sources/2026/10/2026-10-13-thinking-inertia-paper.md)

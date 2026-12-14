@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -95,6 +95,11 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-14:** [Copilot decision models](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
+  (preview, 2026-12-12) put decision-style models (`gpt-6-luna-decisions`,
+  `microsoft-decision-1-1`) into the Copilot CLI and SDK. OpenAI and Google already offer
+  Decisions APIs. For a classification or gate step, ask a structured question and
+  get probabilities back, instead of generating text and parsing it.
 - **2026-12-11:** Code-calling tools are spreading but still previews: Copilot
   programmatic tool calling (2026-12-10) and Claude Code's experimental Code Mode. Async
   tools on Managed Agents are beta; on the Messages API they are new (2026-12-09).
@@ -116,6 +121,7 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [Decision models in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
 - [Programmatic tool calling in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
 - [ReAct](../../sources/2026/10/2026-10-04-react-reasoning-and-acting.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)

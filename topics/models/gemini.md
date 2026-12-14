@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -198,7 +198,8 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   yes/no (`noul`), multiple-choice (2–255 options), and rubric-score questions with
   probabilities and a confidence value, over text, images, audio, video, or PDFs (up to
   256K tokens and 1,000 questions per request). Price $0.10 per 1M input tokens, no
-  output charge, free tier in AI Studio. In Python:
+  output charge, free tier in AI Studio. Rate limits run from 200 RPM (free) to
+  90,000 RPM (Tier 3), and there is no Batch API (checked 2026-12-14). In Python:
   `client.decisions.create(model="gemini-decision-1", ...)` on the `v1beta` API.
   Vertex AI support is "coming soon". Google claims 150–250 ms latency and the lowest
   calibration error on its own, unnamed benchmark suite. OpenAI's equivalent is covered in
@@ -206,6 +207,12 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
+  (announced 2026-12-11, in effect 2027-01-12). Cache writes on all Gemini 4 models will
+  cost 1.25x base input (Carbon and Argon $5.00, Neon $3.75, Hydrogen $1.875 per 1M).
+  Reads stay at 0.05x, and a minimum 5-minute TTL becomes the default. To opt out per
+  request, use `cache_control={"mode": "off"}`. Batch and Gemini 3.x are unchanged.
+  Gap fill: Decision 1 rate limits are now published (see Open questions).
 - **2026-12-11:** [Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
   (2026-12-10) replace the 3.5 transcription models, with the batch model 37% cheaper.
   `gemini-omni-1.1-flash` left AI Studio and its API calls now route to Omni 1.2 Flash.
@@ -237,7 +244,8 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   concepts). Omni 1.1 Flash calls route to Omni 1.2 Flash (in effect from 2026-12-10 per the
   changelog; first announced for 2026-12-03). Gemini 4 Argon routes to Carbon and Lyria
   RealTime shuts down on 2026-12-15. 3.8 Flash
-  and 3.6 Flash prices double on 2027-01-01.
+  and 3.6 Flash prices double on 2027-01-01. Gemini 4 cache writes cost 1.25x input from
+  2027-01-12.
 
 ## Open questions
 
@@ -256,17 +264,24 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   model's price, no free tier). Still open: rate limits, and the docs page still does
   not say GA.
 - Is traffic routed from deprecated 3.5 Flash to 3.6 Flash billed at the 3.6 Flash
-  price? The deprecations page still does not say (checked 2026-11-03). The 2.5
+  price? The deprecations page confirms the routing but still does not say how it is
+  billed (checked 2026-12-14). The 2.5
   notices of 2026-11-02 do say routed traffic is billed at the target's rates, and 3.5
   Flash is no longer on the pricing page, so 3.6 Flash pricing is likely but
   unconfirmed.
 - Nano Banana 2.1 per-image prices were not on its model page on 2026-10-07.
-- Is the Decisions API GA or preview, and what are its rate limits? The changelog
-  (2026-11-11) gives no label, the docs URL linked from the announcement returned 404 on
-  2026-11-12, and the Python example uses the `v1beta` API version.
+- Is the Decisions API GA or preview? Rate limits were answered on 2026-12-14: the
+  rate-limits page lists Free 200 RPM, Tier 1 4,500 RPM, Tier 2 15,000 RPM, and Tier 3
+  90,000 RPM, with no Batch API support
+  ([source](../../sources/2026/12/2026-12-14-gemini-decision-1-rate-limits.md)). The
+  release stage is still open. The models page and the 2026-11-11 changelog entry give
+  no label, `/docs/decisions` still returned 404 on 2026-12-14, and the Python example
+  uses the `v1beta` API version.
 
 ## Sources
 
+- [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
+- [Gemini API rate limits: Gemini Decision 1](../../sources/2026/12/2026-12-14-gemini-decision-1-rate-limits.md)
 - [Gemini API changelog: Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
 - [Nano Banana 3, AI Studio Managed Agents dashboard, and Lyria RealTime shutdown](../../sources/2026/12/2026-12-09-gemini-nano-banana-3.md)
 - [Gemini 4 Live and Gemini 4 Live Translate](../../sources/2026/12/2026-12-03-gemini-4-live.md)

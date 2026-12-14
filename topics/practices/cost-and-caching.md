@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -49,7 +49,9 @@ Other levers:
   cache reads, but Claude Opus 5.5 and Sonnet 5.5 charge 5% and Fable 5.1 and 5.2 2.5%
   (as of 2026-11-10). The deeper the discount, the more a stable prefix is worth. Not every
   model offers explicit caching: Gemini 4 Argon supports only implicit (automatic)
-  caching (as of 2026-10-15).
+  caching (as of 2026-10-15). Cache writes are not always free. From 2027-01-12, Gemini 4
+  writes cost 1.25x input, the same as Anthropic's 5-minute writes, while reads stay at
+  0.05x. You can opt out per request with `cache_control={"mode": "off"}`.
 - **Cache lifetime matters for idle sessions:** once a cache expires, the next request
   pays full input price for the whole context. Claude Code (2.1.299, 2026-10-14) compacts
   conversations over 200K tokens after about 54 idle minutes, just before the one-hour
@@ -132,6 +134,7 @@ on the date shown; prices change often, so recheck before relying on them.
 | Claude Opus 5.5 | $4 / $0.20 / $20 | Fast mode $8 / $40 (GA since 2026-10-15) | 2026-10-20 |
 | Claude Sonnet 5.5 | $2 / $0.10 / $10 | Cache reads cut from $0.20, around 2026-10-07 per Simon Willison (the docs give no date) | 2026-10-08 |
 | Claude Haiku 5.5 | $0.10 / $0.01 / $0.50 | Prompts ≤100K; 5x above. Batch halves both tiers | 2026-10-08 |
+| GPT-6.3 Astra | $8 / $0.40 / $40 | Same as 6.2 Astra; cache writes $10 (30 min) or $20 (12 h); above 272K $16 / $0.80 / $60; Batch 50%, Fast 2x, no Ultrafast | 2026-12-14 |
 | GPT-6.2 Astra | $8 / $0.40 / $40 | Cache writes $10 (30 min) or $20 (12 h). Fast 2x; Ultrafast 3x until 2027-02-28, then 6x; Batch 50%; background windows 30–40% off | 2026-11-18 |
 | GPT-6.2 Sol | $2 / $0.10 / $10 | Same price as 6.1 Sol; cache writes $2.50 (30 min); background windows 30–40% off | 2026-11-18 |
 | GPT-6 Astra | $10 / $1.00 / $50 | Above 272K input: input 2x, output 1.5x (all GPT-6). Fast $20 / $2 / $100; Ultrafast $60 / $6 / $300; Batch and Flex $5 / $0.50 / $25 | 2026-10-21 |
@@ -139,7 +142,7 @@ on the date shown; prices change often, so recheck before relying on them.
 | Kimi K3.1 Pro (Moonshot) | $2 / not checked / $10 | Prices from Simon Willison's post; Moonshot's pricing page table did not render for reading on 2026-12-10. Moonshot's docs bill cache writes (5 min and 1 h), cache hits, and misses as separate items, which conflicts with the post's "cached input costs the same". Flat across the 1M context; batch 60% of standard; highspeed variant costs 2x | 2026-12-10 |
 | GPT-6 Luna | $0.10 / $0.01 / $0.50 | Decisions API: $0.10 uncached input, normal cache rates, no output charge | 2026-11-12 |
 | Gemini Decision 1 | $0.10 / not listed / none | Decisions API only; input billed once per request | 2026-11-12 |
-| Gemini 4 Argon | $2 / $0.10 / $10 | Introductory; $4 / $20 after 2026-11-30 (same as Opus 5.5). Cached price applies to implicit cache hits only. 1M shared input-output limit | 2026-10-15 |
+| Gemini 4 Argon | $4 / $0.20 / $20 | $2 / $0.10 / $10 until 2026-11-30 (now the same as Opus 5.5; base rate from the 2026-12-11 changelog). Cached price applies to implicit cache hits only. 1M shared input-output limit. Gemini 4 cache writes cost 1.25x input from 2027-01-12 | 2026-12-14 |
 | Gemini 4 Hydrogen | $1.50 / $0.075 / $7.50 | Flat across the 1M context; free tier too. Cheapest Gemini 4 model; replaces 3.8 Flash for most work | 2026-11-13 |
 | Gemini 4 Neon | $3 / $0.15 / $15 | Paid tier only; implicit caching only (no explicit caching); `high` thinking by default, so output costs more than the price suggests | 2026-11-19 |
 | Gemini 3.1 Pro Preview | $2.00 / $0.20 / $12.00 | Above 200K: $4.00 / $0.40 / $18.00 | 2026-10-07 |
@@ -159,6 +162,11 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
+  (in effect 2027-01-12). Cache writes cost 1.25x input on Gemini 4, reads stay at
+  0.05x, and a minimum 5-minute TTL is added. Prompts that are written once and rarely
+  reused will cost more, so turn caching off for them. [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+  keeps GPT-6.2 Astra's prices.
 - **2026-12-10:** New plugin
   [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) shows how long
   Claude Code's prompt cache has left, and its optional Keep warm switch pings idle
@@ -198,6 +206,8 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
+- [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Prompt caching docs](../../sources/2026/10/2026-10-04-claude-prompt-caching-docs.md)
 - [Claude models overview](../../sources/2026/10/2026-10-04-claude-models-overview.md)
 - [DeepSeek API: models and pricing](../../sources/2026/10/2026-10-05-deepseek-api-pricing.md)

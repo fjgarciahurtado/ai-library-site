@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -18,8 +18,8 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Key concepts
 
-- **GPT-6 tiers:** Astra (`gpt-6.2-astra` since 2026-11-17, for demanding reasoning and
-  coding; GPT-6 Astra, `gpt-6-astra`, was launched with claims of state of the art on
+- **GPT-6 tiers:** Astra (`gpt-6.3-astra` since 2026-12-11, for demanding reasoning and
+  coding, replacing `gpt-6.2-astra` from 2026-11-17 as the recommended version; GPT-6 Astra, `gpt-6-astra`, was launched with claims of state of the art on
   computer use, browsing, software engineering, cybersecurity, and professional work),
   Sol (`gpt-6.2-sol` since 2026-11-17, for everyday coding and agent work, near-Astra
   quality at lower cost), Terra (`gpt-6.1-terra`, since
@@ -68,10 +68,11 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   for output on the whole request. This includes GPT-6.1 Terra: its model page states
   the surcharge (checked 2026-11-18), and GPT-6.2 Astra and Sol.
 - Prices per 1M tokens (input / cached input / output, as of 2026-10-06; Terra as of
-  2026-10-26; GPT-6.2 as of 2026-11-17):
+  2026-10-26; GPT-6.2 as of 2026-11-17; GPT-6.3 Astra as of 2026-12-11):
 
 | Model | Price | Knowledge cutoff |
 |---|---|---|
+| GPT-6.3 Astra | $8 / $0.40 / $40 | 2026-05-18 |
 | GPT-6.2 Astra | $8 / $0.40 / $40 | 2026-05-18 |
 | GPT-6 Astra | $10 / $1.00 / $50 | 2026-04-30 |
 | GPT-6.2 Sol | $2 / $0.10 / $10 | 2026-06-01 |
@@ -79,6 +80,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 | GPT-6.1 Terra | $1 / $0.05 / $5 | 2026-06-01 |
 | GPT-6 Luna | $0.10 / $0.01 / $0.50 | 2026-05-18 |
 
+- GPT-6.3 Astra (2026-12-11) is the current default for hard reasoning work. Effort runs
+  from `low` to `max`. For problems that justify hours of compute, persistent reasoning
+  (beta, Responses API and Codex) allows up to 24 hours per turn; leave effort out when
+  you use it. The Responses API also adds a `video_read` tool and direct audio input.
 - GPT-6.2 Astra and Sol reject reasoning effort `none`. Tool calling needs the Responses
   API, which with GPT-6.2 changes how reasoning is kept when you edit a conversation
   prefix and how top-level `instructions` are handled; read OpenAI's migration guide
@@ -122,11 +127,17 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-14:** [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+  (2026-12-11) costs the same as GPT-6.2 Astra ($8 / $0.40 / $40). It is in ChatGPT,
+  Codex, the API, and GitHub Copilot. New with it: persistent reasoning (beta, up to 24
+  hours per turn), `video_read`, and audio input in the Responses API. OpenAI reports
+  67.3% on Terminal-Bench 4.1, against 65.8% for Claude Opus 5.5 and Fable 5.2 (vendor
+  figures). OpenAI's decision model `gpt-6-luna-decisions` is now in the Copilot CLI and
+  SDK (see [coding agents](../tooling/coding-agents.md)).
 - **2026-12-13:** OpenAI's
   [reasoning guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md) now says
   "Start with `gpt-6.3-astra` for most reasoning workloads"; GPT-6.3 Astra accepts effort
-  `low` to `max` (no `none`). Its release is not yet in this library (see Open
-  questions).
+  `low` to `max` (no `none`).
 - **2026-12-10:** OpenAI published per-query energy and water figures for ChatGPT and
   Codex (2026-12-09, July 2026 traffic): median 0.33 Wh and 0.002 mL of data-centre
   water, averages 2.9 Wh and 0.97 mL; API traffic and training are excluded. Average
@@ -162,9 +173,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Open questions
 
-- When was GPT-6.3 Astra released, and at what price? OpenAI's reasoning guide names it
-  the default reasoning model (read 2026-12-13), but no announcement or model page is in
-  the library yet; the daily run should look for it.
+- When was GPT-6.3 Astra released, and at what price? Answered 2026-12-14: released
+  2026-12-11 at $8 / $0.40 / $40, the same as GPT-6.2 Astra. Still open: whether
+  GPT-6.2 Astra will be deprecated (none announced), and what persistent reasoning
+  costs in practice.
 - OpenAI's announcement posts keep returning 403 to automated reads, so vendor
   benchmark claims are unchecked for GPT-6.2 Astra and Sol (2026-11-17), `gpt-6-cyber`
   (2026-11-05), GPT-6.1 Terra (2026-10-26), and the Decisions API GA latency figures
@@ -193,6 +205,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Reasoning models (OpenAI API guide)](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)
 - [How much water and electricity does AI use?](../../sources/2026/12/2026-12-10-openai-energy-water-per-query.md)
 - [OpenAI API health alerts](../../sources/2026/12/2026-12-03-openai-api-health-alerts.md)

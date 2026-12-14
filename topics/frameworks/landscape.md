@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -122,7 +122,7 @@ now start from vendor SDKs and add a framework only when it clearly helps.
     should be on at least those versions. The 2.5x
     line added sandboxed workspaces (E2B, SSH, Bubblewrap, Sprites, Daytona since 2.59,
     and local `DockerSandbox` for Docker/Podman and `BoxLiteSandbox` micro-VMs since
-    2.60), plugins, and its own `clai2` terminal agent. 2.58 (2026-10-20) added hard
+    2.60), plugins, and its own terminal agent (`clai2`, now Pax). 2.58 (2026-10-20) added hard
     limits on runs (`timeout=`, `RunContext.deadline`) and model requests
     (`request_timeout`, `max_retries`), steering for delegated tasks, and an
     `openai-chatgpt` provider that signs in with a ChatGPT plan. 2.59 added ElevenLabs
@@ -166,7 +166,12 @@ now start from vendor SDKs and add a framework only when it clearly helps.
     `WrapUpAtLimits` wrap up before `cost_limit` and the run `timeout=` rather than
     fail, makes `FallbackModel`/`ModelFallback` move on when a provider rejects a
     request, makes agent-graph waits durable (Lambda, Absurd, pgtask), and makes the Pax
-    CLI scriptable (stdin via `-`, `--output-format` JSON).
+    CLI scriptable (stdin via `-`, `--output-format` JSON). 2.81 (2026-12-11) deprecates
+    `clai` in favour of Pax (`pydantic-ai-pax`). Pax adds browser and `/review` built-ins
+    (both off by default), per-prompt `$MODEL` and `+EFFORT` overrides, and plugins over
+    `pax acp`, and renames `/sandbox` to `/workspace`. The framework adds
+    `BedrockAgentCoreSandbox` and FTS5 search over stored step history
+    ([source](../../sources/2026/12/2026-12-14-pydantic-ai-2-81-pax.md)).
   - Vercel AI SDK: TypeScript toolkit for AI apps, UIs, and agents. Version 7
     (2026-06-25) adds per-tool approval policies, durable resumable runs
     (`WorkflowAgent`), layered timeouts, a portable sandbox abstraction, OpenTelemetry
@@ -204,6 +209,11 @@ now start from vendor SDKs and add a framework only when it clearly helps.
 
 ## Current state
 
+- **2026-12-14:** [Pydantic AI 2.81](../../sources/2026/12/2026-12-14-pydantic-ai-2-81-pax.md)
+  (2026-12-11) makes Pax its terminal coding agent and deprecates `clai`. [LangGraph 1.3.3](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3)
+  (2026-12-12) is a patch release that deprecates v3 event streaming and SDK
+  `client.threads.stream()`. No other watched framework released between 2026-12-12 and
+  2026-12-14.
 Latest versions from GitHub release feeds or PyPI, with the check date in each row
 (rows without one were checked on 2026-10-04):
 
@@ -252,6 +262,7 @@ Release features are described under Key concepts.
 
 ## Sources
 
+- [Pydantic AI v2.81.0: Pax replaces clai, AgentCore sandbox](../../sources/2026/12/2026-12-14-pydantic-ai-2-81-pax.md)
 - [Claude Agent SDK (TypeScript) v0.3.345](../../sources/2026/12/2026-12-11-claude-agent-sdk-ts-0-3-345.md)
 - [OpenAI Agents SDK v1.0.0-alpha.6](../../sources/2026/12/2026-12-10-openai-agents-sdk-1-0-alpha-6.md)
 - [Claude Agent SDK (TypeScript) v0.3.340](../../sources/2026/12/2026-12-09-claude-agent-sdk-ts-0-3-340.md)

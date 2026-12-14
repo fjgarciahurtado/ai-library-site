@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -205,9 +205,18 @@ the de facto standard, with official SDKs in many languages.
   2026.12.5, through `gpg.program`, submodule filters, `core.worktree`, or a hidden
   `.git` (five Critical advisories, release v2.7.0, 2026-12-05), plus symlink and
   hard-link escapes from `--repository`. v2.7.0 also fixes `--read-only-dir` bypasses in
-  server-filesystem and memory-exhaustion bugs in fetch. If you launch servers with
-  `uvx`, pin `mcp-server-git>=2026.12.5` and `mcp-server-fetch>=2026.12.5` so a cached
-  old version is not reused. For npm, pin `@modelcontextprotocol/server-filesystem@2.4.2`
+  server-filesystem and memory-exhaustion bugs in fetch. **This changed in v2.8.0
+  (2026-12-11):** `mcp-server-git` 2026.12.11 removed that hardening and now trusts the
+  repository the way Git does. Only argument-level protections remain. In exchange, LFS
+  checkouts and partial clones work, and `git_merge` and `git_checkout` are marked
+  destructive. Use it only on trusted repositories, or run it in a sandbox. Read the
+  README "Security model" section first
+  ([source](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)). The fetch
+  server now simplifies at most 4 pages at once (`--max-concurrent-extractions`, 1–64).
+  If you launch servers with
+  `uvx`, pin `mcp-server-fetch>=2026.12.11` and choose a git server version on purpose
+  (2026.12.5 is the last hardened one; 2026.12.11 trusts the repository) so a cached
+  old version is not reused. For npm, pin `@modelcontextprotocol/server-filesystem@2.4.3`
   and `@modelcontextprotocol/server-memory@2.2.3` (or later) explicitly: npm ranks the
   new 2.x versions below the old date-based ones. Note that server-memory 2.2.3 errors
   if the directory of `MEMORY_FILE_PATH` does not exist.
@@ -229,6 +238,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-14:** [Reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
+  (2026-12-11) reverse course on `mcp-server-git`: the hardening against hostile
+  repositories is gone, and the server now trusts the repository (see How to use it).
+  The fetch server gets a concurrency cap and a 60-second deadline per page. The
+  conformance suite was dropped from the repo's CI.
 - **2026-12-09:** The TypeScript Claude Agent SDK 0.3.340 deprecates its MCP SDK v1 peer
   dependency and will switch to `@modelcontextprotocol/server` `^2.3.0` no sooner than
   2026-12-15 (see Open questions).
@@ -265,6 +279,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [MCP reference servers v2.8.0: git server trusts repositories, fetch concurrency cap](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
 - [Claude Platform release notes: workload authorization grants](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)
 - [Claude Agent SDK (TypeScript) v0.3.340](../../sources/2026/12/2026-12-09-claude-agent-sdk-ts-0-3-340.md)
 - [MCP reference servers v2.7.0: 32 security fixes](../../sources/2026/12/2026-12-07-mcp-reference-servers-v2-7-security.md)

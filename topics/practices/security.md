@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -249,14 +249,20 @@ to limit what the agent can do if it is fooled.
   filter or a `.git` file pointer could still be abused, and before 2026.12.5
   `gpg.program`, submodule filters, `core.worktree`, or a hidden `.git` could (five
   Critical advisories; see [MCP](../tooling/mcp.md)).
-  Upgrade the reference servers, and point Git tools only at repositories whose `.git`
-  folder you trust.
+  Since v2.8.0 (2026-12-11), `mcp-server-git` 2026.12.11 has dropped this hardening on
+  purpose and trusts the repository the way Git does. Point Git tools only at
+  repositories whose `.git` folder you trust, or run the server in a sandbox.
 - Set spending and iteration limits.
 - Rate-limit agent traffic, restrict which hosts agents can write to, and make agent
   requests identifiable (user agent, contact details) to the sites they visit.
 
 ## Current state
 
+- **2026-12-14:** [MCP reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
+  (2026-12-11) removes `mcp-server-git`'s protections against hostile repositories:
+  untrusted clones are now your problem. [Claude Code 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
+  has auto mode check edits to hook scripts, redacts secret headers in `claude mcp get`,
+  and makes the Linux sandbox use the system `bwrap` and `socat`.
 - **2026-12-11:** Claude Code keeps closing permission and sandbox gaps in nearly every
   release (2.1.319 to 2.1.345 in five weeks; see Sandbox escapes), and its built-in
   client-side auto mode check is ending for sessions without the server-side check (no
@@ -291,6 +297,8 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [MCP reference servers v2.8.0: git server trusts repositories, fetch concurrency cap](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
+- [Claude Code release 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
 - [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
 - [security-guidance plugin 2.0.24: post-quantum and weak-crypto warnings](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
 - [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)

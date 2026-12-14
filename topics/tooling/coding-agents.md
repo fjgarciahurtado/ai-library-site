@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -66,7 +66,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   `sandbox.filesystem.allowRead`, or set `sandbox.credentials.preset` to `"none"`).
   Since 2.1.345 (2026-12-10) auto mode ignores approvals returned by skill, command, and
   agent hooks and no longer auto-approves sandboxed Bash, so check setups that relied on
-  either. Remote Control asks before turning on since 2.1.339 (remove
+  either. Since 2.1.346 (2026-12-11) auto mode also checks edits to hook scripts. On
+  Linux the sandbox always uses the system `bwrap` and `socat` (set `sandbox.bwrapPath` or
+  `sandbox.socatPath` to override), and on macOS `sandbox.allowNewRepositories` lets
+  sandboxed commands clone or create repositories in the project. Remote Control asks before turning on since 2.1.339 (remove
   `disableRemoteControl: true` from settings to get it back).
   GitHub Copilot has a similar mode, "assisted permissions", generally available since
   2026-10-26 in Copilot CLI (`/permissions` → assisted), the Copilot app, and VS Code. A
@@ -443,6 +446,16 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   [go-anything](../../sources/2026/12/2026-12-08-go-anything-port-to-go.md) moves it piece
   by piece, each step gated on recorded outputs of the original (`go-anything setup`
   wires it into Claude Code, Codex, Cursor, and others; early, December 2026).
+- To see a codebase as nested boxes and what each agent turn changed,
+  [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md) maps it
+  (`/plugin marketplace add papapitufo/atlas`, then `/plugin install atlas@atlas`, new
+  session, `/atlas`). By default it publishes source snippets to a private Claude
+  artifact, so use `/atlas local` on private code. New in December 2026, MIT.
+- For yes/no or multiple-choice checks in scripts, Copilot decision models (public
+  preview, 2026-12-12) answer with per-option probabilities. Use `copilot -p` with
+  `--decision` and pipe the context on stdin, or the SDK's `decisions.ask` (up to 32
+  questions per call). The models are `gpt-6-luna-decisions` and `microsoft-decision-1-1`
+  ([source](../../sources/2026/12/2026-12-14-copilot-decision-models.md)).
 - To watch the prompt cache, context fill, and running agents, the
   [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) plugin adds a
   status row and `/cockpit` pane (add marketplace `mortitech/agent-plugins`, then
@@ -474,6 +487,14 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-14:** [Claude Code 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
+  (2026-12-11) changes the Linux sandbox to use system `bwrap`/`socat` (breaking), adds
+  OpenTelemetry detail (`OTEL_LOG_SYSTEM_PROMPTS`), and checks hook-script edits in auto
+  mode. [Copilot decision models](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
+  (preview, 2026-12-12) bring calibrated yes/no answers to headless Copilot. New plugin:
+  [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md). GPT-6.3 Astra
+  (2026-12-11) is in Codex and Copilot, and Codex adds persistent reasoning (see
+  [GPT](../models/gpt.md)).
 - **2026-12-11:** Release pace stays high: Claude Code 2.1.337 to 2.1.345, Codex CLI
   0.175.0 and 0.177.0, and Gemini CLI 0.73.0 shipped in the week to 2026-12-11, all
   folded into the sections above. Claude Code's auto mode keeps tightening (sandboxed
@@ -510,6 +531,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
+- [Atlas: Claude Code plugin that maps a codebase as nested boxes](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md)
+- [Decision models in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
 - [Issue artifacts are now generally available](../../sources/2026/12/2026-12-13-github-issue-artifacts-ga.md)
 - [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)
 - [security-guidance plugin 2.0.24: post-quantum and weak-crypto warnings](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)

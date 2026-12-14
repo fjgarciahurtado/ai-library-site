@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-14
 ---
 
 ## Overview
@@ -229,6 +229,12 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-14:** New in GitHub trends:
+  [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md), a plugin plus
+  skill that maps a codebase as nested boxes and records what each turn changed (Claude
+  Code, Pi, OpenCode). It also shows a pattern: a skill that comes with hooks so it can
+  watch a session as it happens. Skipped this week: a one-commit icon skill whose star
+  count looked inflated.
 - **2026-12-08:** New this week: quantum-safe, a post-quantum crypto migration skill
   shipped as a plugin (`/plugin marketplace add DrCintas/quantum-safe`). Skipped: walle
   (agent cleanup utility that deletes files; whole history is one day of commits) and
@@ -274,6 +280,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Atlas: Claude Code plugin that maps a codebase as nested boxes](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md)
 - [quantum-safe: post-quantum cryptography migration skill](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
 - [drawio-design: agent skill for editable draw.io diagrams](../../sources/2026/12/2026-12-04-drawio-design-agent-skill.md)
 - [Scientific data curation and citation checks in Google Antigravity](../../sources/2026/12/2026-12-02-antigravity-scientific-literature-plugin.md)
