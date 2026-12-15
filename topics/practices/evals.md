@@ -2,7 +2,7 @@
 title: "Evaluating LLM applications"
 tags: [evals, prompting, agents]
 related: [practices/prompting, agents/agent-patterns]
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -98,6 +98,13 @@ models in general; your own evals tell you what works for your use case.
 
 ## Current state
 
+- **2026-12-15:** Google published a recipe for [domain-tuned agent metrics](../../sources/2026/12/2026-12-15-google-tuning-agent-eval-metrics.md)
+  (2026-12-14): code checks plus step-based LLM judges, calibrated against human
+  Agree/Disagree labels, then registered as shared metrics. In its small example, tuned
+  checks were far more stable than the generic AutoRater (1 vs 7 flipped verdicts in 24
+  sessions). [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+  adds `/eval-builder` (beta), which replays `/code-review` on past PRs to test whether a
+  `REVIEW.md` change helps.
 - **2026-12-08:** Google described longitudinal simulation for its health-coach agent
   (2026-12-07): weeks of use compressed into minutes via a virtual clock, with snapshots
   to replay any step (see How to use it, step 10). No code or scores were published.
@@ -130,6 +137,8 @@ models in general; your own evals tell you what works for your use case.
 
 ## Sources
 
+- [Tuning evaluation metrics to your agent's domain (Google Developers Blog)](../../sources/2026/12/2026-12-15-google-tuning-agent-eval-metrics.md)
+- [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
 - [Longitudinal simulations for evaluating AI health agents](../../sources/2026/12/2026-12-08-google-longitudinal-agent-simulation-evals.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)
 - [AI Models Can Provably Hide Arbitrary Capabilities](../../sources/2026/10/2026-10-13-ai-models-hide-capabilities.md)

@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -258,6 +258,13 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-15:** npm will [expire all bypass-2FA publish tokens](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)
+  with direct-publishing access on 2027-02-28: move CI to trusted publishing (OIDC) or
+  to staged publishing with 2FA approval. [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+  (2026-12-14) tightens permissions: `Bash(rm *)`-style allow rules no longer cover
+  commands run via `xargs`, shell-syntax read-only commands need permission in SDK apps
+  and GitHub Actions, `rm` on home or system folders is always refused, and TLS rejects
+  certificates not marked as CAs.
 - **2026-12-14:** [MCP reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
   (2026-12-11) removes `mcp-server-git`'s protections against hostile repositories:
   untrusted clones are now your problem. [Claude Code 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
@@ -297,6 +304,8 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [npm to end direct publishing with bypass-2FA tokens on 2027-02-28](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)
+- [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
 - [MCP reference servers v2.8.0: git server trusts repositories, fetch concurrency cap](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
 - [Claude Code release 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
 - [Claude Code release 2.1.345](../../sources/2026/12/2026-12-11-claude-code-2-1-345.md)

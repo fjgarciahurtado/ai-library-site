@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -127,6 +127,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-15:** [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
+  (2026-12-14) adds real-time Mac control to the ChatGPT desktop app for Pro and
+  Business Premium users, drawing on ChatGPT and Codex allowances (about 5–25 hours a
+  week depending on plan). Its safety details are in the GPT-6.1 Terra system card.
 - **2026-12-14:** [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
   (2026-12-11) costs the same as GPT-6.2 Astra ($8 / $0.40 / $40). It is in ChatGPT,
   Codex, the API, and GitHub Copilot. New with it: persistent reasoning (beta, up to 24
@@ -205,6 +209,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [Meet Skydive: ChatGPT operates your Mac in real time](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
 - [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Reasoning models (OpenAI API guide)](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)
 - [How much water and electricity does AI use?](../../sources/2026/12/2026-12-10-openai-energy-water-per-query.md)

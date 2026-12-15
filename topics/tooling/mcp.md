@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -238,6 +238,12 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-15:** Anthropic's [MCP tunnels plugin](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)
+  (`/create-docker-mcp-tunnel`) sets up an outbound-only tunnel so Managed Agents or the
+  Messages API can reach a private MCP server; its README dropped the "preview" label on
+  2026-12-14 (see Open questions). [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+  turns on MCP tasks (long-running tool calls) by default (`CLAUDE_CODE_DISABLE_MCP_TASKS=1`
+  to opt out) and extends MCP-served skills (beta) to Bedrock, Vertex, and Foundry.
 - **2026-12-14:** [Reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
   (2026-12-11) reverse course on `mcp-server-git`: the hardening against hostile
   repositories is gone, and the server now trusts the repository (see How to use it).
@@ -263,6 +269,9 @@ the de facto standard, with official SDKs in many languages.
 
 ## Open questions
 
+- Are Anthropic's MCP tunnels generally available? The official plugin's README dropped
+  its "preview" wording on 2026-12-14, but no release note or announcement was found
+  that day (checked 2026-12-15).
 - How quickly clients and servers migrate to the stateless spec. Partly answered: Google
   ADK supports MCP SDK 2.x only as an opt-in (2026-10-02), while Claude Code has used the
   new protocol by default for local servers since 2026-10-06 and for its cloud and
@@ -279,6 +288,8 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [MCP tunnels plugin for Claude Code (claude-plugins-official)](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)
+- [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
 - [MCP reference servers v2.8.0: git server trusts repositories, fetch concurrency cap](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
 - [Claude Platform release notes: workload authorization grants](../../sources/2026/12/2026-12-09-claude-managed-agents-workload-grants.md)
 - [Claude Agent SDK (TypeScript) v0.3.340](../../sources/2026/12/2026-12-09-claude-agent-sdk-ts-0-3-340.md)

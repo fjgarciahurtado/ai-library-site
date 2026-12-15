@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -229,6 +229,15 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-15:** The [Claude Plugins API is out of beta](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
+  (2026-12-14): Claude Enterprise admins can upload plugin versions from CI, pin or roll
+  back the served version, and mark plugins `required`, `auto_install`, `available`, or
+  `not_available` per organization or group. Without the beta header,
+  `content_scan.reason` values use underscores instead of hyphens. New in GitHub trends:
+  [web-agent-testers](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
+  (Claude Code plugin; persona browser tests compiled to Playwright) and
+  [Icon Design](../../sources/2026/12/2026-12-15-icon-design-skill.md) (one icon skill
+  for Claude Code, Codex, and Cursor; star count unverified).
 - **2026-12-14:** New in GitHub trends:
   [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md), a plugin plus
   skill that maps a codebase as nested boxes and records what each turn changed (Claude
@@ -280,6 +289,9 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Claude Plugins API leaves beta (Claude Enterprise)](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
+- [web-agent-testers: Claude Code plugin that turns persona test runs into Playwright tests](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
+- [Icon Design: one skill for icons in Claude Code, Codex, and Cursor](../../sources/2026/12/2026-12-15-icon-design-skill.md)
 - [Atlas: Claude Code plugin that maps a codebase as nested boxes](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md)
 - [quantum-safe: post-quantum cryptography migration skill](../../sources/2026/12/2026-12-08-quantum-safe-pqc-migration-skill.md)
 - [drawio-design: agent skill for editable draw.io diagrams](../../sources/2026/12/2026-12-04-drawio-design-agent-skill.md)

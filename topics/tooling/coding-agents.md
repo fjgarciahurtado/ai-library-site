@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-15
 ---
 
 ## Overview
@@ -487,6 +487,17 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-15:** [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+  (2026-12-14) adds `/eval-builder` (beta: replays `/code-review` on past PRs to test
+  `REVIEW.md` changes), an allow-once/always prompt when auto mode blocks an action
+  (`ctrl+x o` / `ctrl+x y`), refusal of `rm` on home or system folders, and MCP tasks by
+  default. Breaking: `CLAUDE_CONFIG_DIR` no longer loads `~/.claude` instructions,
+  `Bash(...)` allow rules no longer cover `xargs`, and shell-syntax read-only commands
+  need permission in Agent SDK apps and GitHub Actions. New plugin:
+  [web-agent-testers](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
+  (persona browser testers that compile their paths to Playwright tests). OpenAI's
+  [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md) brings
+  real-time Mac control to the ChatGPT app (see [tool use](../agents/tool-use.md)).
 - **2026-12-14:** [Claude Code 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
   (2026-12-11) changes the Linux sandbox to use system `bwrap`/`socat` (breaking), adds
   OpenTelemetry detail (`OTEL_LOG_SYSTEM_PROMPTS`), and checks hook-script edits in auto
@@ -531,6 +542,8 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+- [web-agent-testers: Claude Code plugin that turns persona test runs into Playwright tests](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
 - [Claude Code release 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
 - [Atlas: Claude Code plugin that maps a codebase as nested boxes](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md)
 - [Decision models in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
