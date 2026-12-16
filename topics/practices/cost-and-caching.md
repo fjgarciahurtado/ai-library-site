@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -79,7 +79,9 @@ Other levers:
     tokens, no output charge; cache reads and writes are billed at `gpt-6-luna`'s normal
     caching rates (cache read $0.01), and long-context and regional premiums apply. Up
     to 400 questions per request (GA guide, checked 2026-11-12).
-  - Google's Decisions API (`gemini-decision-1`, 2026-11-11): $0.10 per 1M input tokens,
+  - Google's Decisions API (`gemini-decision-1`, 2026-11-11, and `gemini-decision-2`,
+    2026-12-15, at the same price
+    ([source](../../sources/2026/12/2026-12-16-gemini-decision-2.md))): $0.10 per 1M input tokens,
     no output or thinking charges; the shared input is billed once per request and each
     question adds only its own tokens. Up to 1,000 questions, and it also accepts audio,
     video, and PDFs. Google claims it is about 5x cheaper than 3.5 Flash-Lite for the
@@ -142,6 +144,7 @@ on the date shown; prices change often, so recheck before relying on them.
 | Kimi K3.1 Pro (Moonshot) | $2 / $0.20 / $10 | Input and output match Simon Willison's post. Cache hit $0.20 and cache write $2 come from Moonshot's docs index (<https://platform.kimi.ai/llms.txt>, read 2026-12-15) through an automated summary, not a rendered table, so treat them as provisional; the pricing page says K3 cache writes are billed by TTL (5 min / 1 h) but no split was found. This corrects the post's "cached input costs the same". Flat across the 1M context; batch 60% of standard; `-highspeed` is $4 / $0.20 / $20 with $4 cache writes | 2026-12-15 |
 | GPT-6 Luna | $0.10 / $0.01 / $0.50 | Decisions API: $0.10 uncached input, normal cache rates, no output charge | 2026-11-12 |
 | Gemini Decision 1 | $0.10 / not listed / none | Decisions API only; input billed once per request | 2026-11-12 |
+| Gemini Decision 2 | $0.10 / not listed / none | Decisions API only (`v1beta`) | 2026-12-15 |
 | Gemini 4 Argon | $4 / $0.20 / $20 | $2 / $0.10 / $10 until 2026-11-30 (now the same as Opus 5.5; base rate from the 2026-12-11 changelog). Cached price applies to implicit cache hits only. 1M shared input-output limit. Gemini 4 cache writes cost 1.25x input from 2027-01-12 | 2026-12-14 |
 | Gemini 4 Hydrogen | $1.50 / $0.075 / $7.50 | Flat across the 1M context; free tier too. Cheapest Gemini 4 model; replaces 3.8 Flash for most work | 2026-11-13 |
 | Gemini 4 Neon | $3 / $0.15 / $15 | Paid tier only; implicit caching only (no explicit caching); `high` thinking by default, so output costs more than the price suggests | 2026-11-19 |
@@ -162,6 +165,9 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
+  (2026-12-15) keeps decision-model pricing at $0.10 per 1M input with no output charge,
+  the same as Decision 1 and OpenAI's Decisions API.
 - **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
   (in effect 2027-01-12). Cache writes cost 1.25x input on Gemini 4, reads stay at
   0.05x, and a minimum 5-minute TTL is added. Prompts that are written once and rarely
@@ -210,6 +216,7 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
 - [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
 - [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Prompt caching docs](../../sources/2026/10/2026-10-04-claude-prompt-caching-docs.md)

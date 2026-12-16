@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -66,7 +66,9 @@ how LLMs act in the world and the core of every agent.
   added the same idea as
   [programmatic tool calling](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)
   (public preview, 2026-12-10): a `run_program` tool executes the model's JavaScript in
-  Copilot CLI, the app, VS Code, and the SDK (off by default).
+  Copilot CLI, the app, VS Code, and the SDK (off by default). In VS Code 1.151
+  (2026-12-15) it is turned on with `chat.copilot.programmaticToolCalling.enabled`
+  ([source](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)).
 - **Async tools:** a slow tool need not block the loop. Since 2026-12-09 the Claude
   Messages API accepts a `tool_result` with `status: "running"`; Claude then waits or
   checks back through a tool you declare, and `capabilities.async_tools.supported` in the
@@ -95,6 +97,11 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-16:** [Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
+  can use computer use (2026-12-15): desktop apps and a browser inside GitHub's sandbox,
+  with screenshots and videos returned for review. Unlike Skydive, it runs in the cloud
+  rather than on your own machine. [VS Code 1.151](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
+  exposes Copilot programmatic tool calling as a preview setting.
 - **2026-12-15:** OpenAI's [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
   (2026-12-14) is computer use from a live video feed rather than screenshots, which
   OpenAI says is over 10× faster than ChatGPT's earlier computer use. It runs in the
@@ -126,6 +133,8 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [GitHub Copilot now supports computer use in cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
+- [Visual Studio Code 1.151 release notes](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
 - [Meet Skydive: ChatGPT operates your Mac in real time](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
 - [Decision models in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
 - [Programmatic tool calling in GitHub Copilot (public preview)](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)

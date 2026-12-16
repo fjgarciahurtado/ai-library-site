@@ -2,7 +2,7 @@
 title: "Memory for agents"
 tags: [memory, agents, tokens]
 related: [agents/agent-patterns, fundamentals/tokens-and-context, fundamentals/rag]
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -72,7 +72,10 @@ above fit into one or more of its layers:
    notes and act as a map.
 4. **Injected context:** what loads at every start (`CLAUDE.md`, the `MEMORY.md` index).
    It must stay small: long instruction files lower adherence, and Claude Code's auto
-   memory loads only the first 200 lines or 25 KB of `MEMORY.md`.
+   memory loads only the first 200 lines or 25 KB of `MEMORY.md`. Since Claude Code
+   2.1.348 (2026-12-15), `MEMORY.md` is presented as background, not as instructions to
+   follow exactly, so strict rules belong in `CLAUDE.md`
+   ([source](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)).
 5. **Dreaming:** an offline pass in which the agent rereads transcripts, corrects wrong
    notes, promotes useful ones up the stack, and prunes the rest. Managed Agents offers it
    as a feature, with a cookbook.
@@ -98,6 +101,9 @@ above fit into one or more of its layers:
 
 ## Current state
 
+- **2026-12-16:** [Claude Code 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
+  stops treating auto memory as binding instructions. Move any rule that must always
+  hold from `MEMORY.md` to `CLAUDE.md`.
 - **2026-12-07:** cluede (new this week in GitHub trends) adds full-text search over all
   past Claude Code sessions through MCP tools; it stores transcripts verbatim, secrets
   included (see Key concepts).
@@ -130,6 +136,7 @@ above fit into one or more of its layers:
 
 ## Sources
 
+- [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)
 - [Muse Wonder](../../sources/2026/10/2026-10-13-meta-muse-wonder.md)
 - [Graphicle: code graph and memory for coding agents](../../sources/2026/10/2026-10-20-graphicle-code-graph-memory-mcp.md)

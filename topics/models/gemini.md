@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -193,8 +193,13 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   as regular tokens at the model's price and is not on the free tier (pricing page,
   2026-11-03). Turn on `enable_prompt_injection_detection` (off by default). See
   [tool use](../agents/tool-use.md).
-- Classification, routing, and grading: use Gemini Decision 1 (`gemini-decision-1`,
-  2026-11-11) through the Decisions API instead of parsing generated text. It answers
+- Classification, routing, and grading: use the Decisions API instead of parsing
+  generated text. The newest model is Gemini Decision 2 (`gemini-decision-2`,
+  2026-12-15): same $0.10 per 1M input price and no output charge, same inputs and 256K
+  limit, and Google claims a tied top score (79) on the Artificial Analysis Decision Index
+  with 120–170 ms latency
+  ([source](../../sources/2026/12/2026-12-16-gemini-decision-2.md)). Decision 2's rate
+  limits were not checked. Gemini Decision 1 (`gemini-decision-1`, 2026-11-11) answers
   yes/no (`noul`), multiple-choice (2–255 options), and rubric-score questions with
   probabilities and a confidence value, over text, images, audio, video, or PDFs (up to
   256K tokens and 1,000 questions per request). Price $0.10 per 1M input tokens, no
@@ -207,6 +212,13 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
+  (`gemini-decision-2`, 2026-12-15) joins Decision 1 on the Decisions API at $0.10 per
+  1M input, with no output charge (see How to use it). [Lyria 4](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)
+  (`lyria-4`, GA on the paid tier at $0.10 per request) generates 48 kHz songs of up to
+  5 minutes and supports section and stem editing. On the same day, Lyria RealTime and
+  the Live Music API shut down as scheduled, and Gemini 4 Argon now routes to Carbon.
+  Gemini CLI 0.74.0 (2026-12-15) is a fix release.
 - **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
   (announced 2026-12-11, in effect 2027-01-12). Cache writes on all Gemini 4 models will
   cost 1.25x base input (Carbon and Argon $5.00, Neon $3.75, Hydrogen $1.875 per 1M).
@@ -242,9 +254,8 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   2026-11-30. Gemini 2.5 Pro and 2.5 Flash are routed to 3.8 Flash and 3.5
   Flash-Lite from 2026-12-01, with breaking changes (migrate before then; see Key
   concepts). Omni 1.1 Flash calls route to Omni 1.2 Flash (in effect from 2026-12-10 per the
-  changelog; first announced for 2026-12-03). Gemini 4 Argon routes to Carbon and Lyria
-  RealTime shuts down on 2026-12-15. 3.8 Flash
-  and 3.6 Flash prices double on 2027-01-01. Gemini 4 cache writes cost 1.25x input from
+  changelog; first announced for 2026-12-03). Since 2026-12-15, Gemini 4 Argon routes to
+  Carbon and Lyria RealTime is shut down. 3.8 Flash and 3.6 Flash prices double on 2027-01-01. Gemini 4 cache writes cost 1.25x input from
   2027-01-12.
 
 ## Open questions
@@ -280,6 +291,8 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
+- [Lyria 4: evolving music generation into co-production](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)
 - [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
 - [Gemini API rate limits: Gemini Decision 1](../../sources/2026/12/2026-12-14-gemini-decision-1-rate-limits.md)
 - [Gemini API changelog: Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)

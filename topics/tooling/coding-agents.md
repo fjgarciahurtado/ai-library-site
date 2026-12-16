@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -401,7 +401,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   2.1.333 (2026-11-30), a local `/code-review` also reads the root `REVIEW.md` from the
   default branch, so you can run the team's review rules before pushing. Since 2.1.334
   (2026-12-01) it also reads `REVIEW.md` files in subfolders, so each part of a monorepo
-  can have its own rules.
+  can have its own rules. Since 2.1.348 (2026-12-15), `/code-review` on Opus 5.5 and
+  Fable below max effort hides minor findings; add `--include-nits` or
+  `--include-pre-existing` to see them.
 - Long sessions: from Claude Code 2.1.334 (and Agent SDK TS 0.3.334), auto-compact
   starts at about 400K tokens by default on most 1M-context models (rolling out). To
   use more of the window, raise it in `/config` (Auto-compact window) or with
@@ -487,6 +489,21 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-16:** [Claude Code 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
+  (2026-12-15) passes prompt `attachments` to `UserPromptSubmit` hooks, hides minor
+  `/code-review` findings by default (`--include-nits`), treats `MEMORY.md` as background
+  only, and adds `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` for headless runs.
+  [Codex 0.178.0](../../sources/2026/12/2026-12-16-codex-cli-0-178.md) defaults new chats
+  to GPT-6.3 Astra and adds `/goal`, `/persistent`, spend warnings in `/status`, and a `$`
+  skill picker in Cloud chats. [VS Code 1.151](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
+  makes GitHub environments GA and previews background automations
+  (`chat.automations.runInBackground`). GitHub adds
+  [PR artifacts](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
+  (public preview: agents attach Markdown or HTML reports to a PR, including through the
+  GitHub MCP Server v2.3.0+) and
+  [computer use in Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md).
+  Gemini CLI 0.74.0 (2026-12-15) is mostly fixes; its default sandbox image no longer
+  includes global npm/npx.
 - **2026-12-15:** [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
   (2026-12-14) adds `/eval-builder` (beta: replays `/code-review` on past PRs to test
   `REVIEW.md` changes), an allow-once/always prompt when auto mode blocks an action
@@ -542,6 +559,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
+- [OpenAI Codex 0.178.0](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)
+- [Visual Studio Code 1.151 release notes](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
+- [Pull request artifacts are now in public preview](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
+- [GitHub Copilot now supports computer use in cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
 - [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
 - [web-agent-testers: Claude Code plugin that turns persona test runs into Playwright tests](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
 - [Claude Code release 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)

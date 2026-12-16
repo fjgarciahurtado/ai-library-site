@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-16
 ---
 
 ## Overview
@@ -238,10 +238,20 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-16:** Claude API tracing now covers
+  [MCP calls](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
+  (2026-12-15): each `initialize`, `tools/list`, and `tools/call` the API sends to your
+  server gets an MCP client span, and the `traceparent` your server receives points to
+  it, so server traces join the Claude request. GitHub's
+  [PR artifacts](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
+  (preview) can be published through the GitHub MCP Server v2.3.0+ with the
+  `pull_request_artifacts` flag. Gap fill: MCP tunnels are still a research preview per
+  the [docs](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md).
 - **2026-12-15:** Anthropic's [MCP tunnels plugin](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)
   (`/create-docker-mcp-tunnel`) sets up an outbound-only tunnel so Managed Agents or the
-  Messages API can reach a private MCP server; its README dropped the "preview" label on
-  2026-12-14 (see Open questions). [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
+  Messages API can reach a private MCP server. Its README dropped the "preview" label on
+  2026-12-14, but the docs still say research preview (checked 2026-12-16; see Open
+  questions). [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
   turns on MCP tasks (long-running tool calls) by default (`CLAUDE_CODE_DISABLE_MCP_TASKS=1`
   to opt out) and extends MCP-served skills (beta) to Bedrock, Vertex, and Foundry.
 - **2026-12-14:** [Reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
@@ -269,9 +279,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Open questions
 
-- Are Anthropic's MCP tunnels generally available? The official plugin's README dropped
-  its "preview" wording on 2026-12-14, but no release note or announcement was found
-  that day (checked 2026-12-15).
+- Are Anthropic's MCP tunnels generally available? Answered 2026-12-16: no. The
+  [docs page](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md) still calls
+  them a research preview, with no uptime commitment, no ZDR or HIPAA eligibility, and
+  access by request. The plugin README's missing "preview" wording is not a GA signal.
+  Still open: a GA date, which no Anthropic page gives.
 - How quickly clients and servers migrate to the stateless spec. Partly answered: Google
   ADK supports MCP SDK 2.x only as an opt-in (2026-10-02), while Claude Code has used the
   new protocol by default for local servers since 2026-10-06 and for its cloud and
@@ -288,6 +300,9 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Claude Platform release notes: API tracing for MCP and more, limited sandboxes (2026-12-15/16)](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
+- [MCP tunnels (Claude Platform docs)](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md)
+- [Pull request artifacts are now in public preview](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
 - [MCP tunnels plugin for Claude Code (claude-plugins-official)](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)
 - [Claude Code release 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
 - [MCP reference servers v2.8.0: git server trusts repositories, fetch concurrency cap](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
