@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -156,6 +156,20 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   `"onFailure": "block"` on the hook to keep it fail-closed. Since 2.1.339 (2026-12-07)
   Remote Control, `/background`, and `/fork` also work in Code Mode.
   Good for repeated edits across files, filtered searches, and parallel commands.
+  Savings are modest and come mostly from the smaller tool list: independent blog tests
+  (November 2026) measured about 35–37% fewer raw input tokens, about 17% once cached
+  tokens are priced at their lower rate, and slower runs in most cases. Anthropic gives
+  no figures ([MindStudio test](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)).
+  MCP event subscriptions may need Code Mode turned off (see MCP events below).
+- **MCP events (beta):** since Claude Code 2.1.349 (2026-12-16), Claude can subscribe to
+  events that an MCP server offers (such as a finished build) and start work when one
+  arrives. Start with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, ask which events
+  are available, subscribe, and approve the prompt; stop it from `/tasks`. Needs Pro, Max,
+  or Ultra, a local interactive terminal, an auto-mode-capable model, and a server on MCP
+  2026-07-28. It does not work with claude.ai connectors or in `bypassPermissions` or
+  `dontAsk` modes. Subscribe only to trusted servers: Claude acts on event payloads with
+  your permissions while you are away
+  ([source](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)).
 - **Effort:** in Claude Code, typing `ultrathink` runs that one turn at `xhigh` effort on
   the 5.5-generation models and Fable 5.1 (2.1.311, 2026-10-26;
   `CLAUDE_CODE_DISABLE_ULTRATHINK=1` turns it off since 2.1.316); cloud routines have an
@@ -489,6 +503,16 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-17:** [Claude Code 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
+  (2026-12-16) adds MCP event subscriptions (beta), a built-in Claude Platform plugin
+  that searches the API docs (turn off in `/plugin`), `CLAUDE_CODE_WEB_SEARCH_MODEL`,
+  sign-in prompts for MCP auth during tool calls, and 64 concurrent subagents by default
+  (was 20). `/design` and `/design-sync` were removed or narrowed because standalone
+  Claude Design has closed. 2.1.350–2.1.351 are bug fixes.
+  [Copilot is GA in Xcode 27.3](../../sources/2026/12/2026-12-17-copilot-xcode-ga.md)
+  (Settings > Intelligence), and the
+  [Copilot app renders MCP Apps](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
+  (preview). Code Mode savings now have outside measurements (see Code Mode above).
 - **2026-12-16:** [Claude Code 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
   (2026-12-15) passes prompt `attachments` to `UserPromptSubmit` hooks, hides minor
   `/code-review` findings by default (`--include-nits`), treats `MEMORY.md` as background
@@ -541,8 +565,11 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Open questions
 
-- How much does Claude Code's Code Mode save in tokens or time? The docs (read
-  2026-11-16) explain how to turn it on but give no figures.
+- How much does Claude Code's Code Mode save in tokens or time? Partly answered
+  (2026-12-17): blog tests on 2.1.323 measured about 35–37% fewer raw input tokens,
+  about 17% cost-weighted, and usually slower runs. Still open: a controlled benchmark
+  with many runs, and figures after 2.1.328 shortened tool descriptions. Anthropic's
+  docs still give no numbers.
 - Which Xcode version first ships `xcrun agent plugin path`, needed by Apple's `xcode`
   Claude Code plugin? Largely answered (2026-12-11): Xcode 27. Apple's docs describe
   `xcrun agent skills export` but state no version, and the `plugin path` subcommand is
@@ -559,6 +586,10 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
+- [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
+- [GitHub Copilot is now generally available in Xcode](../../sources/2026/12/2026-12-17-copilot-xcode-ga.md)
+- [MCP Apps in the GitHub Copilot app (public preview)](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
 - [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
 - [OpenAI Codex 0.178.0](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)
 - [Visual Studio Code 1.151 release notes](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)

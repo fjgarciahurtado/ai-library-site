@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -59,6 +59,13 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     translates speech in 70+ languages, starting in under two seconds. Both keep the
     token prices of the models they replace (3.8 Live and 3.5 Live Translate), with
     higher rate limits (Google's figures; no context window given).
+  - *Gemini Live 1* (`gemini-live-1`, GA 2026-12-16 on Free and Paid tiers) serves the
+    new Live Interactions API (WebRTC and WebSocket, with ephemeral `auth_tokens` for
+    browsers) and `BidiGenerateContent`, with 70+ languages and 2,000+ voices.
+    `gemini-4-live` stays available with no shutdown date. *Gemini Live Duplex 1*
+    (`gemini-live-duplex-1`, v1beta) is full-duplex with barge-in and live 1 FPS camera
+    or screen video, but not for always-on use. Prices were not given in the changelog
+    ([source](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)).
   - *Gemini 4 Hydrogen* (`gemini-4-hydrogen`, GA 2026-11-12) is the lowest-cost Gemini 4
     model, built for fast execution: 1M input and up to 1M output tokens, thinking
     levels low/medium/high (default) plus a new `xhigh`, free tier included. Google
@@ -212,6 +219,11 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-17:** [gemini-live-1 is GA and gemini-live-duplex-1 is out](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
+  (2026-12-16), with WebRTC and WebSocket transports for the Live Interactions API.
+  ADK 2.17 now defaults its classifiers to Gemini Decision 2 (see
+  [frameworks](../frameworks/landscape.md)).
+
 - **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
   (`gemini-decision-2`, 2026-12-15) joins Decision 1 on the Decisions API at $0.10 per
   1M input, with no output charge (see How to use it). [Lyria 4](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)
@@ -291,6 +303,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Gemini API changelog: gemini-live-1 GA and gemini-live-duplex-1 (2026-12-16)](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
 - [Lyria 4: evolving music generation into co-production](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)
 - [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)

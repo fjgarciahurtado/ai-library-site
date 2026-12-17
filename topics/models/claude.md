@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -218,6 +218,14 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-17:** Platform notes for 2026-12-16 add an official
+  [Rust SDK](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md) (public beta,
+  `cargo add anthropic`), "Sign in with Claude" (beta OAuth login for connectors, apps,
+  and websites; up to 10 test users before review), GA OpenTelemetry export (drop the
+  `telemetry-destinations-2026-08-11` beta header), and tag-based cost breakdowns for
+  eligible Enterprise orgs. Claude Code 2.1.349 notes that standalone Claude Design has
+  closed (see [coding agents](../tooling/coding-agents.md)).
+
 - **2026-12-13:** Anthropic
   [raised two risk ratings](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)
   on 2026-12-10: misalignment to "low" (was "very low") and automated AI R&D to
@@ -265,6 +273,7 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude Platform release notes: Rust SDK, Sign in with Claude, OpenTelemetry GA (2026-12-16)](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md)
 - [Updating the alignment and AI R&D risk assessments from our August Risk Report](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)
 - [Claude Platform release notes: Message Batch tracing and Admin API project tags](../../sources/2026/12/2026-12-11-claude-batch-tracing-project-tags.md)
 - [Updates to our Usage Policy and cyber safeguards for cryptanalysis](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)

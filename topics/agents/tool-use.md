@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -97,6 +97,15 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-17:** Open computer-use tools for MCP clients:
+  [localdive](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
+  is a local, voice-driven take on Skydive for macOS, Windows, and Linux (Ollama models,
+  plus an MCP server), and
+  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) lets an
+  agent tap, type, and read notifications on an Android phone over remote MCP. Both
+  control real devices, so use a dedicated machine or phone. Outside tests put Claude
+  Code's Code Mode savings at about 17–37% of input tokens
+  ([source](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)).
 - **2026-12-16:** [Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
   can use computer use (2026-12-15): desktop apps and a browser inside GitHub's sandbox,
   with screenshots and videos returned for review. Unlike Skydive, it runs in the cloud
@@ -133,6 +142,9 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [localdive: local voice-driven computer use with an MCP server](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
+- [droidpod: turn a spare Android phone into a remote MCP server](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md)
+- [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
 - [GitHub Copilot now supports computer use in cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
 - [Visual Studio Code 1.151 release notes](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
 - [Meet Skydive: ChatGPT operates your Mac in real time](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)

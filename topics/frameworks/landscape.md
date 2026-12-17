@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -209,6 +209,16 @@ now start from vendor SDKs and add a framework only when it clearly helps.
 
 ## Current state
 
+- **2026-12-17:** [ADK Python 2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
+  exports full ADK apps as MCP servers, batches classifier questions, and switches
+  classifier defaults to `gemini-decision-2` (behaviour change; pin
+  `gemini-decision-1` to keep the old one).
+  [Pydantic AI 2.82.0](../../sources/2026/12/2026-12-17-pydantic-ai-2-82.md) adds GPT-6.3
+  Astra, a `user_id` run argument, per-step `DynamicCapability`, and named retry-limit
+  errors. Anthropic released a
+  [Rust SDK in public beta](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md)
+  (`cargo add anthropic`; breaking changes possible before 1.0). LangGraph 1.3.4 only
+  deprecates `step_timeout` on `invoke()`/`stream()`.
 - **2026-12-16:** [Microsoft Agent Framework Python 1.28.0](../../sources/2026/12/2026-12-16-microsoft-agent-framework-1-28.md)
   (2026-12-15) adds optional A2A hosting and breaks Foundry hosting imports (they move to
   `agent_framework.foundry`). The Claude Agent SDK TypeScript 0.3.348 (2026-12-15) matches
@@ -276,6 +286,9 @@ Release features are described under Key concepts.
 
 ## Sources
 
+- [Google ADK (Python) v2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
+- [Pydantic AI v2.82.0](../../sources/2026/12/2026-12-17-pydantic-ai-2-82.md)
+- [Claude Platform release notes: Rust SDK, Sign in with Claude, OpenTelemetry GA (2026-12-16)](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md)
 - [Microsoft Agent Framework python-1.28.0](../../sources/2026/12/2026-12-16-microsoft-agent-framework-1-28.md)
 - [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
 - [Claude Agent SDK (Python) v0.2.194 and TypeScript v0.3.347](../../sources/2026/12/2026-12-15-claude-agent-sdk-py-0-2-194.md)

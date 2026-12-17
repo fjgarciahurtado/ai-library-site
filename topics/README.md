@@ -16,30 +16,30 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-13)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-17)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-15)
-- [Gemini (Google)](models/gemini.md) (reviewed 2026-12-16)
+- [Gemini (Google)](models/gemini.md) (reviewed 2026-12-17)
 - [Open-weight models](models/open-weight.md) (reviewed 2026-12-11)
 
 ## Agents
 
 - [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-11)
 - [Memory for agents](agents/memory.md) (reviewed 2026-12-16)
-- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-16)
+- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-17)
 
 ## Tooling
 
 - [Agent skills](tooling/skills.md) (reviewed 2026-12-15)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-16)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-16)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-17)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-17)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-16)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-17)
 
 ## Practices
 
-- [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-16)
+- [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-17)
 - [Evaluating LLM applications](practices/evals.md) (reviewed 2026-12-15)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-12-13)
 - [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-16)

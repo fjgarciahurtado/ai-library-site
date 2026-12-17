@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -165,6 +165,13 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-17:** Outside tests of Claude Code's experimental
+  [Code Mode](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md) (November
+  2026, v2.1.323) found about 35–37% fewer raw input tokens but only about 17% lower
+  cost once cache reads are priced in, because most of the saving is the smaller tool
+  list that would have been cached anyway. Runs were often slower. Treat larger claims
+  (up to 71%) as single anecdotes.
+
 - **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
   (2026-12-15) keeps decision-model pricing at $0.10 per 1M input with no output charge,
   the same as Decision 1 and OpenAI's Decisions API.
@@ -216,6 +223,7 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
 - [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
 - [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)

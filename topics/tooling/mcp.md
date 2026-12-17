@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 ---
 
 ## Overview
@@ -238,6 +238,17 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-17:** Claude Code 2.1.349 adds
+  [MCP event subscriptions](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
+  (beta, `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`): a server on protocol 2026-07-28 can
+  offer events, such as a finished build, that start Claude working. It also prompts
+  for sign-in when a server asks for auth mid-call. The
+  [GitHub Copilot app renders MCP Apps](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
+  inline or in a side panel (preview).
+  [ADK 2.17](../../sources/2026/12/2026-12-17-google-adk-2-17.md) exports a whole ADK
+  app as an MCP server. New server:
+  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) turns a
+  spare Android phone into a remote MCP server (early release; public by default).
 - **2026-12-16:** Claude API tracing now covers
   [MCP calls](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
   (2026-12-15): each `initialize`, `tools/list`, and `tools/call` the API sends to your
@@ -300,6 +311,10 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Claude Code release 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
+- [MCP Apps in the GitHub Copilot app (public preview)](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
+- [Google ADK (Python) v2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
+- [droidpod: turn a spare Android phone into a remote MCP server](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md)
 - [Claude Platform release notes: API tracing for MCP and more, limited sandboxes (2026-12-15/16)](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
 - [MCP tunnels (Claude Platform docs)](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md)
 - [Pull request artifacts are now in public preview](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
