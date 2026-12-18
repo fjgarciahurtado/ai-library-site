@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -97,6 +97,10 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-18:** [Ollama 0.40.24](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
+  (pre-release) runs Ai2's MolmoWeb2 browser-agent models locally in 2B–27B sizes
+  (`ollama pull molmoweb2:9b`), driving Chrome through Ai2's extension, and improves tool
+  calling through its OpenAI-compatible API.
 - **2026-12-17:** Open computer-use tools for MCP clients:
   [localdive](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
   is a local, voice-driven take on Skydive for macOS, Windows, and Linux (Ollama models,
@@ -142,6 +146,7 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
 - [localdive: local voice-driven computer use with an MCP server](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
 - [droidpod: turn a spare Android phone into a remote MCP server](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md)
 - [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)

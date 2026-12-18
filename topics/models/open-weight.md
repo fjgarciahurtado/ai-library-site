@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -47,6 +47,7 @@ As of 2026-10-22, checked against official model cards and announcements:
 | Flint (Recursive, coding agents) | 2026-10-21 (on Ollama) | 39.8B / ~2.5B (MoE), per model card | 262K | Apache 2.0 |
 | Gemma 4 (E2B to 31B) | 2026-04-03 | 2.3B effective to 31B dense; 26B A4B MoE | 128K–256K | Apache 2.0 |
 | Kimi K3.1 Pro (Moonshot) | 2026-10-23 (API); weights ~2026-11-02 | 2.8T / 104B (MoE, MXFP4) | 1M | Kimi K3.1-Pro License (MIT-style; agreement for MaaS over $20M/yr, attribution above 100M MAU) |
+| Mistral 5 Flash / Nano | 2026-12-17 (preview) | 422B / 24B and 95B / 7B (MoE) | not stated | Mistral Ecosystem Open-Weight 5 (modified MIT) |
 | Mistral Large 4 | 2026-10-06 (API preview); weights public by 2026-11-01 | ~1T / 49B (52B with embeddings; multimodal MoE) | 1M | Mistral Ecosystem Open-Weight License (modified MIT; MaaS needs a commercial licence) |
 | Mistral Large 3 | 2025-12-02 | ~675B / 41B (MoE) | 256K | Apache 2.0 |
 | gpt-oss-120b / gpt-oss-20b (OpenAI) | 2025-08 | 117B / 5.1B; 21B / 3.6B (MoE, MXFP4) | not stated on model cards | Apache 2.0 |
@@ -210,6 +211,16 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-18:** [Mistral 5 Nano and Flash](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
+  (preview, 2026-12-17): open-weight MoE models built with NVIDIA, Flash 422B / 24B
+  active and Nano 95B / 7B active, under the new Mistral Ecosystem Open-Weight 5 licence
+  (modified MIT). API prices per 1M tokens: Flash $0.21 / $0.60, Nano $0.105 / $0.30.
+  Whether the weights are already downloadable was not checked. New in
+  [Ollama 0.40.23–0.40.24](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md):
+  Ai2's MolmoWeb2 browser agents (2B–27B), Cloudflare's Clef 2, Nemotron 3.5 Decision
+  8B, and d3.1-nano (2.2B); licences not checked. Google's LiteRT added desktop
+  accelerators for Gemma 4 (TensorRT RTX, Apple Core AI, OpenVINO) on 2026-12-17
+  (Google-reported 1.4–1.6x faster than llama.cpp on an RTX 5080; no source note).
 - **2026-12-11:** Amazon Ergo (released 2026-12-01, added late) is the first open-weight
   model from Amazon: 1.1T total / 55B active, permissive commercial licence, $1 / $3 on
   Bedrock (see Main families). It is far too large for local hardware.
@@ -241,6 +252,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   parameters to the GLM-5 base, described as "750B scale", and earlier GLM-5.x models
   are about 753–754B total, so 750B is most likely the total. Still open: the active
   parameter count, which no Z.ai page states, and whether weights will be published.
+  Rechecked 2026-12-18: `huggingface.co/zai-org/GLM-5.4` returns HTTP 401 (no public
+  repo), and the Z.ai guide still gives no parameter count, licence, or weights plan; it
+  only says the model is "comparable to 2T-3T parameter models".
 
 - Flint benchmarks: the parameter counts and licence are confirmed by Recursive's model
   card (2026-10-23). Still open: why its SWE-bench Pro v2 score (89.7%) is above its
@@ -286,6 +300,8 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [Mistral 5: Nano and Flash (preview)](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
+- [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
 - [Amazon Ergo model card](../../sources/2026/12/2026-12-11-amazon-ergo-model-card.md)
 - [vLLM v0.35.0](../../sources/2026/12/2026-12-09-vllm-0-35.md)
 - [Ollama v0.40.20 and v0.40.21](../../sources/2026/12/2026-12-04-ollama-0-40-20-molmo-3.md)

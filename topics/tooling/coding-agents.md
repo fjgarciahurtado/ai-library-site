@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -503,6 +503,18 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-18:** [Claude Code 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
+  (2026-12-17) adds `/code-review --stack` (reviews stacked branches; with `--comment`
+  each finding goes to its own branch's PR), permission rules on a single MCP tool
+  parameter, the managed `pluginRedirects` setting, `/diff` tabs per repo,
+  `sandbox.network.allowLocalPorts` on macOS, `/fast` on Claude models on Google Cloud,
+  and `OTEL_LOG_TOOL_NAMES`. Behind a TLS proxy or custom CA, some requests now go to
+  `/v1/messages/` paths (all paid plans from 2027-01-05). GitHub now
+  [syncs personal Copilot skills, agents, and instructions to cloud sessions](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
+  from a `.copilot` folder in your dotfiles repo. [Clipy](../../sources/2026/12/2026-12-18-clipy-screen-recorder-for-agents.md)
+  (repo) turns screen recordings and videos into text and frames agents can read; Claude
+  Code plugin `watch@clipy`. Codex 0.179.0 (2026-12-17) and Gemini CLI 0.74.1 are minor
+  UI and fix releases.
 - **2026-12-17:** [Claude Code 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
   (2026-12-16) adds MCP event subscriptions (beta), a built-in Claude Platform plugin
   that searches the API docs (turn off in `/plugin`), `CLAUDE_CODE_WEB_SEARCH_MODEL`,
@@ -586,6 +598,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
+- [Customize GitHub Copilot in the cloud with dotfiles](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
+- [Clipy: screen recordings that coding agents can read](../../sources/2026/12/2026-12-18-clipy-screen-recorder-for-agents.md)
 - [Claude Code release 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
 - [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
 - [GitHub Copilot is now generally available in Xcode](../../sources/2026/12/2026-12-17-copilot-xcode-ga.md)

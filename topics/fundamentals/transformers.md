@@ -2,7 +2,7 @@
 title: "Transformers"
 tags: [transformers, llm]
 related: [fundamentals/llms, fundamentals/tokens-and-context, fundamentals/embeddings]
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -81,7 +81,10 @@ You rarely work with the architecture directly when using an API, but it explain
   over 28 layers, extra cost of one sliding KV-cache window (no figure given). Still
   open: numeric benchmark gains over GLM-5.3. The page shows them only as charts that
   could not be read automatically, and the blog post (<https://z.ai/blog/glm-5.4>) still
-  returns an empty page.
+  returns an empty page. Rechecked 2026-12-18: the blog is still empty, the Hugging Face
+  repo returns HTTP 401, and the Z.ai guide still has no score table. Its only figures
+  are from a 30B ablation: looping cuts average output length by 10–14% on GPQA-Diamond
+  and MMLU-Pro. Text-generation parameters are "consistent with GLM-5.3".
 
 - Will non-attention or hybrid architectures overtake transformers for long context?
 

@@ -12,30 +12,30 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-11-25)
 - [Tokens and context windows](fundamentals/tokens-and-context.md) (reviewed 2026-11-15)
 - [Training and fine-tuning](fundamentals/training-and-fine-tuning.md) (reviewed 2026-11-15)
-- [Transformers](fundamentals/transformers.md) (reviewed 2026-11-30)
+- [Transformers](fundamentals/transformers.md) (reviewed 2026-12-18)
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-17)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-18)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-15)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-12-17)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-12-11)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-12-18)
 
 ## Agents
 
 - [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-11)
 - [Memory for agents](agents/memory.md) (reviewed 2026-12-16)
-- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-17)
+- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-18)
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-15)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-17)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-17)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-18)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-18)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-18)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-17)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-18)
 
 ## Practices
 

@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -209,6 +209,14 @@ now start from vendor SDKs and add a framework only when it clearly helps.
 
 ## Current state
 
+- **2026-12-18:** Gemini Enterprise now runs a
+  [managed A2A 0.3.0 proxy](../../sources/2026/12/2026-12-18-gemini-enterprise-agents-a2a.md)
+  for registered ADK, A2A, Dialogflow, and Workflow Builder agents (`message:send`,
+  `message:stream`, agent card), so callers need no A2A server of their own; mid-turn
+  pauses return task objects the simple pattern does not handle. ADK Python 1.40.0 and
+  2.17.1 (2026-12-17/18) add SSRF protection to REST and web-page tools (1.x) and LiteLLM
+  session-ID forwarding. Claude Agent SDK TypeScript 0.3.352 matches Claude Code
+  2.1.352 (fast mode on Google Cloud, `SESSION_NOT_FOUND` errors).
 - **2026-12-17:** [ADK Python 2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
   exports full ADK apps as MCP servers, batches classifier questions, and switches
   classifier defaults to `gemini-decision-2` (behaviour change; pin
@@ -286,6 +294,7 @@ Release features are described under Key concepts.
 
 ## Sources
 
+- [Beyond the chat window: Calling Gemini Enterprise agents with A2A](../../sources/2026/12/2026-12-18-gemini-enterprise-agents-a2a.md)
 - [Google ADK (Python) v2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
 - [Pydantic AI v2.82.0](../../sources/2026/12/2026-12-17-pydantic-ai-2-82.md)
 - [Claude Platform release notes: Rust SDK, Sign in with Claude, OpenTelemetry GA (2026-12-16)](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md)

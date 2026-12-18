@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -229,6 +229,13 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-18:** GitHub Copilot now
+  [syncs personal skills, custom agents, and instructions to cloud sessions](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
+  from a `.copilot` folder in your dotfiles repo (turn on "Sync your customizations to
+  the cloud" in Copilot coding agent settings; github.com and GHE Cloud). New portable
+  skill: [project-blueprint](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)
+  writes a spec, `AGENTS.md`, and a phased plan before coding (clone into
+  `~/.claude/skills/`; new and small, MIT).
 - **2026-12-15:** The [Claude Plugins API is out of beta](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
   (2026-12-14): Claude Enterprise admins can upload plugin versions from CI, pin or roll
   back the served version, and mark plugins `required`, `auto_install`, `available`, or
@@ -289,6 +296,8 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [project-blueprint: portable skill that plans a project before coding](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)
+- [Customize GitHub Copilot in the cloud with dotfiles](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
 - [Claude Plugins API leaves beta (Claude Enterprise)](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
 - [web-agent-testers: Claude Code plugin that turns persona test runs into Playwright tests](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
 - [Icon Design: one skill for icons in Claude Code, Codex, and Cursor](../../sources/2026/12/2026-12-15-icon-design-skill.md)

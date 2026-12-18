@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Overview
@@ -88,7 +88,8 @@ the de facto standard, with official SDKs in many languages.
   2.1.302).
 - **Client behaviour in Claude Code:** MCP permission rules match exact server names
   (`mcp__a` no longer matches `a__b`), and policy-blocked servers are not contacted
-  (2.1.299). Tool descriptions are capped at 4,096 characters by default. After a
+  (2.1.299). Since 2.1.352 a rule can also match one tool parameter, for example
+  `mcp__github__create_pull_request(repo:acme*)`. Tool descriptions are capped at 4,096 characters by default. After a
   dropped connection, an HTTP tool call is retried only if the tool is read-only or
   idempotent (2.1.307). Cloud sessions do not wait for a plugin's stdio servers unless
   the server sets `alwaysLoad: true`, and tool search is on by default behind a custom
@@ -238,6 +239,14 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-18:** The [MCP Swift SDK reached Tier 1](../../sources/2026/12/2026-12-18-mcp-swift-sdk-tier-1.md)
+  with 1.0.0 (2026-12-17): full 2026-07-28 support, all counted conformance tests
+  passing, Swift 6.2.3+ / macOS 15 / iOS 18, no Windows yet; it does not validate tool
+  arguments against the schema. [Claude Code 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
+  adds permission rules on a single MCP tool parameter and `OTEL_LOG_TOOL_NAMES` for MCP
+  server names in telemetry. The GitHub MCP server adds
+  [`list_code_quality_findings`](../../sources/2026/12/2026-12-18-github-mcp-code-quality-findings.md)
+  (enable the `code_quality` toolset; Team and Enterprise Cloud).
 - **2026-12-17:** Claude Code 2.1.349 adds
   [MCP event subscriptions](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
   (beta, `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`): a server on protocol 2026-07-28 can
@@ -311,6 +320,9 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [The Official Swift SDK for MCP Reaches Tier 1](../../sources/2026/12/2026-12-18-mcp-swift-sdk-tier-1.md)
+- [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
+- [List GitHub Code Quality findings with the GitHub MCP server](../../sources/2026/12/2026-12-18-github-mcp-code-quality-findings.md)
 - [Claude Code release 2.1.349](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
 - [MCP Apps in the GitHub Copilot app (public preview)](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
 - [Google ADK (Python) v2.17.0](../../sources/2026/12/2026-12-17-google-adk-2-17.md)
