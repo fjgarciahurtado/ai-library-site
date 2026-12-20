@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-15
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -137,7 +137,9 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   hours per turn), `video_read`, and audio input in the Responses API. OpenAI reports
   67.3% on Terminal-Bench 4.1, against 65.8% for Claude Opus 5.5 and Fable 5.2 (vendor
   figures). OpenAI's decision model `gpt-6-luna-decisions` is now in the Copilot CLI and
-  SDK (see [coding agents](../tooling/coding-agents.md)).
+  SDK (see [coding agents](../tooling/coding-agents.md)). Since Codex 0.178.0
+  (2026-12-15) it is the default for new Codex chats, replacing GPT-6.2 Sol
+  ([source](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)).
 - **2026-12-13:** OpenAI's
   [reasoning guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md) now says
   "Start with `gpt-6.3-astra` for most reasoning workloads"; GPT-6.3 Astra accepts effort
@@ -163,14 +165,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   base models (6.2 Astra $8 / $0.40 / $40; 6.2 Sol $2 / $0.10 / $10 per 1M input /
   cached / output), as a promotion "at least through December 31, 2026". Legal
   configurations (`gpt-6.2-astra-law`) are also on the pricing page. `chat-latest` now
-  tracks the newest ChatGPT model; OpenAI recommends GPT-6.2 for production.
+  tracks the newest ChatGPT model. (OpenAI's production recommendation moved to GPT-6.3
+  Astra on 2026-12-13; see above.)
 - **2026-11-20:** GPT-Live standby (2026-11-19) pauses inference in idle WebRTC
-  sessions, which should lower the cost of long sessions (no figures given). GPT-6.2
-  Sol is now the Codex CLI default (0.171.0; see
-  [coding agents](../tooling/coding-agents.md)).
-- **2026-11-18:** GPT-6.2 Astra and Sol (2026-11-17) and background completion windows
-  (beta) are new (see Key concepts and How to use it). Simon Willison reports Astra 6.2
-  scores below Claude Fable 5.2 on several benchmarks, without figures.
+  sessions, which should lower the cost of long sessions (no figures given).
 - **2026-10-29:** ChatGPT's $100, $200, and $500 plans now include an equal amount of
   expiring API credits for one API organization (reported by Simon Willison; OpenAI's
   help article returned 403; see Open questions).

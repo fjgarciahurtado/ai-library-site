@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -34,7 +34,12 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   `engines["claude-code"]` in `plugin.json`; outside that range it is not installed,
   updated, or loaded. `claude plugin validate` type-checks TypeScript hook modules
   (`--strict` fails on findings), and a plugin's `agent` setting is deprecated. Authors
-  who rely on recent hook or mod features should add an `engines` range.
+  who rely on recent hook or mod features should add an `engines` range. For
+  organizations, the Claude Plugins API is GA since 2026-12-14: Claude Enterprise admins
+  upload plugin versions from CI, pin or roll back the served version, and mark plugins
+  `required`, `auto_install`, `available`, or `not_available` per organization or group.
+  Without the beta header, `content_scan.reason` values use underscores instead of
+  hyphens ([source](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)).
 - **Skills served by MCP servers:** since Claude Code 2.1.332 (2026-11-25, beta) an MCP
   server can serve skills, shown as `server:skill`, so a team ships skills with its
   tools from one server (SEP-2640). VS Code 1.148 (2026-11-25) lets extensions show them
@@ -142,7 +147,11 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   Since 2026-11-18 (GA, Business and Enterprise), a team maintainer can pick Agent
   Plugins from built-in, enterprise, or repository-hosted marketplaces that are on by
   default for the team's members in VS Code, the Copilot app, and Copilot CLI
-  (team → **Customize Copilot**); organization and enterprise policy still wins.
+  (team → **Customize Copilot**); organization and enterprise policy still wins. Since
+  2026-12-18, personal skills, custom agents, and instructions in a `.copilot` folder of
+  your dotfiles repo sync to Copilot cloud sessions (turn on "Sync your customizations to
+  the cloud" in Copilot coding agent settings; github.com and GHE Cloud;
+  [source](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)).
 - **Research skill pack:** ARIS (Auto-claude-code-research-in-sleep, about 19.5k stars
   on 2026-11-20) bundles about 83 Markdown skills for ML research (literature,
   experiments, review, rebuttals, slides) with a loop where one model does the work and
@@ -197,6 +206,18 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 - **Skills in frameworks:** Google ADK 2.16.0 (2026-12-03) builds an ADK skill from
   SKILL.md text (`load_skill_from_markdown`), and crewAI's `load_skill` reads a skill's
   reference files since 1.15.48 (see [frameworks](../frameworks/landscape.md)).
+- **Skills that watch a session:** some skills ship with hooks so they can observe a
+  session as it runs. [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md)
+  (December 2026; Claude Code, Pi, OpenCode) maps a codebase as nested boxes and records
+  what each turn changed (see [coding agents](coding-agents.md)).
+- **New in December 2026:**
+  [project-blueprint](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)
+  (MIT, small) writes a spec, `AGENTS.md`, and a phased plan before coding (clone into
+  `~/.claude/skills/`); [web-agent-testers](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
+  compiles persona browser tests to Playwright; [Icon Design](../../sources/2026/12/2026-12-15-icon-design-skill.md)
+  is one icon skill for Claude Code, Codex, and Cursor (star count unverified); and
+  quantum-safe migrates code to post-quantum crypto (see
+  [security](../practices/security.md)).
 
 ## How to use it
 
@@ -229,50 +250,24 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
-- **2026-12-18:** GitHub Copilot now
-  [syncs personal skills, custom agents, and instructions to cloud sessions](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
-  from a `.copilot` folder in your dotfiles repo (turn on "Sync your customizations to
-  the cloud" in Copilot coding agent settings; github.com and GHE Cloud). New portable
-  skill: [project-blueprint](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)
-  writes a spec, `AGENTS.md`, and a phased plan before coding (clone into
-  `~/.claude/skills/`; new and small, MIT).
-- **2026-12-15:** The [Claude Plugins API is out of beta](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
-  (2026-12-14): Claude Enterprise admins can upload plugin versions from CI, pin or roll
-  back the served version, and mark plugins `required`, `auto_install`, `available`, or
-  `not_available` per organization or group. Without the beta header,
-  `content_scan.reason` values use underscores instead of hyphens. New in GitHub trends:
-  [web-agent-testers](../../sources/2026/12/2026-12-15-web-agent-testers-plugin.md)
-  (Claude Code plugin; persona browser tests compiled to Playwright) and
-  [Icon Design](../../sources/2026/12/2026-12-15-icon-design-skill.md) (one icon skill
-  for Claude Code, Codex, and Cursor; star count unverified).
-- **2026-12-14:** New in GitHub trends:
-  [Atlas](../../sources/2026/12/2026-12-14-atlas-codebase-map-plugin.md), a plugin plus
-  skill that maps a codebase as nested boxes and records what each turn changed (Claude
-  Code, Pi, OpenCode). It also shows a pattern: a skill that comes with hooks so it can
-  watch a session as it happens. Skipped this week: a one-commit icon skill whose star
-  count looked inflated.
-- **2026-12-08:** New this week: quantum-safe, a post-quantum crypto migration skill
-  shipped as a plugin (`/plugin marketplace add DrCintas/quantum-safe`). Skipped: walle
-  (agent cleanup utility that deletes files; whole history is one day of commits) and
-  Claude-BugHunter (offensive red-team pack). The agentskills spec still has no
-  versioned release or security guidance (see Open questions).
+- **2026-12-18:** Skills are becoming portable across a user's environments: Copilot
+  syncs personal skills to cloud sessions, and Claude Enterprise admins can push
+  required plugins from CI through the now-GA Plugins API (see Discovery in Copilot and
+  Plugins). The agentskills spec still has no versioned release or security guidance
+  (see Open questions).
 - **2026-12-04:** Large, fast-moving packs dominate new skill releases: gstack (about
   143k stars, daily releases), HyperFrames (about 93k, near-daily), and last30days
   (about 78k) were all added this week (see Key concepts). Young repos skipped as too
   thin to recommend yet: inkworks-skill, generate-icons, SeniorMode, and unprompted.
-- **2026-11-27:** Skills served over MCP (SEP-2640) now work in two clients, Claude
-  Code 2.1.332 (beta) and VS Code 1.148; expect more (see Skills served by MCP servers).
+- **2026-12-14:** Skills served over MCP (SEP-2640) work in two clients, Claude Code
+  (beta since 2.1.332; on Bedrock, Vertex, and Foundry since 2.1.347) and VS Code 1.148
+  (see Skills served by MCP servers).
 - **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server
   for several agents is becoming the norm: diagram-design (about 70,400 stars on
   2026-11-23) ships for Claude Code, Codex, Copilot, Droid, and Pi, and open-artifact
   (about 460 stars in its first week) for Claude Code, Codex, Cursor, Copilot, and
   Antigravity.
 - **2026-11-18:** Copilot Evals for skills is a public preview (see How to use it).
-- **2026-11-17:** Copilot's plugin-only customization policy is new (see Discovery in
-  Copilot); expect other vendors to add similar controls.
-- **2026-11-10:** Star counts for popular design and writing skills keep climbing: Taste
-  Skill about 112,600 (+3,700 in a week), Impeccable about 101,700 (2026-11-04), and
-  Humanizer about 64,500.
 
 ## Open questions
 

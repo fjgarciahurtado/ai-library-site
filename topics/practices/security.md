@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -35,6 +35,10 @@ to limit what the agent can do if it is fooled.
   npm package, 2026-11). Cloned repositories can also carry their own skills, hooks, and
   MCP servers; GitHub Copilot admins (Enterprise Cloud) can require these to come only
   from plugins or managed settings (`strictPluginOnlyCustomization`, 2026-11-17).
+  Package registries are tightening publishing too: npm will expire every bypass-2FA
+  token with direct-publishing access on 2027-02-28, so CI must move to trusted
+  publishing (OIDC) or staged publishing with 2FA approval
+  ([source](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)).
 - **Sensitive data exposure:** secrets in prompts, logs, or training data.
 - **Improper output handling:** passing model output unchecked into shells, SQL, or HTML.
 - **Unbounded consumption:** runaway loops and cost attacks.
@@ -97,7 +101,10 @@ to limit what the agent can do if it is fooled.
   inventories classical crypto (its `pqc_scan.py` is read-only) and migrates it to hybrid
   ML-KEM/ML-DSA/SLH-DSA (repo created 2026-12-05, so review its edits), and Anthropic's
   [security-guidance plugin](../../sources/2026/12/2026-12-11-security-guidance-plugin-crypto-warnings.md)
-  2.0.24 warns about quantum-vulnerable and weak crypto while code is written.
+  2.0.24 warns about quantum-vulnerable and weak crypto while code is written. Since
+  2026-12-15 that plugin warns about GitHub Actions edits only when an outsider-controlled
+  value reaches a script or a PR's code runs with secrets
+  ([commit](https://github.com/anthropics/claude-plugins-official/commit/bc40d6c17bf879d255bcda60ce11684ea1bdcbb5)).
 - **Layered containment:** no single layer stops prompt injection. Anthropic describes
   three layers: the environment (sandbox, network egress, credentials), the model's own
   robustness, and limits on external content. The environment is the one that holds
@@ -146,6 +153,17 @@ to limit what the agent can do if it is fooled.
   makes auto mode ignore approvals from hooks defined in skills, commands, and agents,
   checks sandboxed Bash like other commands, and applies invalid managed `sandbox` values
   instead of ignoring them (see [coding agents](../tooling/coding-agents.md)).
+  The following week went on: 2.1.346 (2026-12-11) has auto mode check edits to hook
+  scripts and redacts secret headers in `claude mcp get`; 2.1.347 stops `Bash(rm *)`-style
+  allow rules covering commands run through `xargs`, makes shell-syntax read-only
+  commands ask in SDK apps and GitHub Actions, always refuses `rm` on home or system
+  folders, and rejects TLS certificates not marked as CAs; 2.1.348 (2026-12-15) no longer
+  puts piped arguments into a skill's `!` shell lines in `claude -p`, closing an
+  injection path ([2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md),
+  [2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)). On the API side,
+  Managed Agents sandboxes with `limited` network access are refused more calls, such
+  as calls made with another organization's key or token (rolling out from 2026-12-15;
+  [source](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)).
   Pydantic AI kept pace: 2.74.0 (2026-11) fixed four `PlaywrightBrowser` advisories, and
   2.80.0 (2026-12-09) an SSRF in its browser tools (GHSA-7rc6-jpf2-2wcw, high) and a leak
   of server-side MCP App tool arguments to the chat UI (GHSA-h696-j8vf-685g).
@@ -234,7 +252,7 @@ to limit what the agent can do if it is fooled.
 - Enable `sandbox.allowNestedUserNamespaces` (Claude Code 2.1.305, Linux) only if you
   need Chromium or rootless podman inside the sandbox; the changelog warns that it
   weakens the sandbox's file protections.
-- Keep Claude Code current (2.1.345 or later as of 2026-12-13) if you use auto or
+- Keep Claude Code current (2.1.348 or later as of 2026-12-20) if you use auto or
   accept-edits mode, and review any wildcard Bash allow rules; 2.1.323 warns at startup
   about allow rules with `*` in a variable value. Self-hosted runners started with
   `--trust-workspace false` also block repository hooks and skills (2.1.319). For
@@ -258,36 +276,18 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
-- **2026-12-16:** The Claude API now [rejects more calls](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
-  from Managed Agents sandboxes with `limited` network access, such as calls made with
-  another organization's API key or token (rolling out in stages from 2026-12-15).
-  [Claude Code 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md) no
-  longer puts piped arguments into a skill's `!` shell lines in `claude -p`, which closes
-  an injection path. The official security-guidance plugin now warns about GitHub Actions
-  edits only when an outsider-controlled value reaches a script, or a PR's code runs with
-  secrets ([commit](https://github.com/anthropics/claude-plugins-official/commit/bc40d6c17bf879d255bcda60ce11684ea1bdcbb5),
-  2026-12-15). GitHub secret scanning in VS Code Chat (`/security-review`) becomes
-  default on 2027-01-29.
-- **2026-12-15:** npm will [expire all bypass-2FA publish tokens](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)
-  with direct-publishing access on 2027-02-28: move CI to trusted publishing (OIDC) or
-  to staged publishing with 2FA approval. [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
-  (2026-12-14) tightens permissions: `Bash(rm *)`-style allow rules no longer cover
-  commands run via `xargs`, shell-syntax read-only commands need permission in SDK apps
-  and GitHub Actions, `rm` on home or system folders is always refused, and TLS rejects
-  certificates not marked as CAs.
-- **2026-12-14:** [MCP reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
-  (2026-12-11) removes `mcp-server-git`'s protections against hostile repositories:
-  untrusted clones are now your problem. [Claude Code 2.1.346](../../sources/2026/12/2026-12-14-claude-code-2-1-346.md)
-  has auto mode check edits to hook scripts, redacts secret headers in `claude mcp get`,
-  and makes the Linux sandbox use the system `bwrap` and `socat`.
-- **2026-12-11:** Claude Code keeps closing permission and sandbox gaps in nearly every
-  release (2.1.319 to 2.1.345 in five weeks; see Sandbox escapes), and its built-in
+- **2026-12-16:** GitHub secret scanning in VS Code Chat (`/security-review`) becomes
+  default on 2027-01-29. npm's bypass-2FA publish tokens expire on 2027-02-28 (see
+  Supply chain).
+- **2026-12-14:** Claude Code keeps closing permission and sandbox gaps in nearly every
+  release (2.1.319 to 2.1.348 in six weeks; see Sandbox escapes), and its built-in
   client-side auto mode check is ending for sessions without the server-side check (no
   date yet). Update often and re-test unattended setups.
-- **2026-12-07:** The MCP reference servers had three security batches in under four
-  weeks (2026.11.11, v2.6.0, v2.7.0 with five Critical `mcp-server-git` advisories);
-  current pins are `mcp-server-git>=2026.12.5` and `server-filesystem@2.4.2` (see How to
-  use it). Expect more.
+- **2026-12-14:** After three security batches in four weeks, the MCP reference servers'
+  [v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md) (2026-12-11)
+  removed `mcp-server-git`'s protections against hostile repositories on purpose:
+  untrusted clones are now your problem. Current npm pin: `server-filesystem@2.4.3`
+  (see How to use it).
 - **2026-12-07:** Post-quantum migration was brought forward after the joint
   Anthropic–OpenAI statement of 2026-12-05 (see Key concepts); details of the weakened
   cryptography are still undisclosed. Plan migration for long-lived secrets.

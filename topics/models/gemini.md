@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -109,6 +109,15 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     tokens (about $0.19 per hour). `gemini-transcribe-live-1` is the streaming version
     on the Live API ($2.50 / $15.00). Both replace the `gemini-3.5-transcribe` models
     with a model-ID change.
+  - *Nano Banana 3* (`gemini-nano-banana-3`, GA on the paid tier 2026-12-08) is the
+    image model: object-level edits, 3–6 editable layers, transparent PNG, layered SVG,
+    upscaling to 8K, and `minimal`/`medium`/`high` thinking (prices on Google's pricing
+    page, not recorded here).
+  - *Lyria 4* (`lyria-4`, GA on the paid tier 2026-12-15, $0.10 per request) generates
+    48 kHz songs of up to 5 minutes with section and stem editing
+    ([source](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)). Lyria
+    RealTime and the Live Music API shut down on 2026-12-15 with no real-time
+    replacement.
 - **Gemini 4 Argon:** first released to cybersecurity partners in the Fairwind Program on
   2026-09-30, then publicly on 2026-10-13 (paid API tier, Gemini app for Pro and Ultra
   subscribers, Antigravity). On the Gemini API it is a Stable, GA model (model page
@@ -223,14 +232,12 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
   (2026-12-16), with WebRTC and WebSocket transports for the Live Interactions API.
   ADK 2.17 now defaults its classifiers to Gemini Decision 2 (see
   [frameworks](../frameworks/landscape.md)).
-
 - **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
   (`gemini-decision-2`, 2026-12-15) joins Decision 1 on the Decisions API at $0.10 per
-  1M input, with no output charge (see How to use it). [Lyria 4](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)
-  (`lyria-4`, GA on the paid tier at $0.10 per request) generates 48 kHz songs of up to
-  5 minutes and supports section and stem editing. On the same day, Lyria RealTime and
-  the Live Music API shut down as scheduled, and Gemini 4 Argon now routes to Carbon.
-  Gemini CLI 0.74.0 (2026-12-15) is a fix release.
+  1M input, with no output charge (see How to use it). On the same day
+  [Lyria 4](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md) went GA,
+  Lyria RealTime shut down, and Gemini 4 Argon began routing to Carbon (see Key
+  concepts).
 - **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
   (announced 2026-12-11, in effect 2027-01-12). Cache writes on all Gemini 4 models will
   cost 1.25x base input (Carbon and Argon $5.00, Neon $3.75, Hydrogen $1.875 per 1M).
@@ -240,35 +247,23 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 - **2026-12-11:** [Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
   (2026-12-10) replace the 3.5 transcription models, with the batch model 37% cheaper.
   `gemini-omni-1.1-flash` left AI Studio and its API calls now route to Omni 1.2 Flash.
-  The API changelog moved to `aistudio.google.com/docs/changelog`.
-- **2026-12-09:** Nano Banana 3 (`gemini-nano-banana-3`, 2026-12-08) is GA on the paid
-  tier: object-level edits, 3–6 editable layers, transparent PNG, layered SVG, and
-  upscaling to 8K, with `minimal`/`medium`/`high` thinking; prices are on the pricing
-  page, not recorded here. AI Studio adds a Managed Agents dashboard (triggers,
-  workspace files, allowlists, credentials). Lyria RealTime and the Live Music API shut
-  down on 2026-12-15 with no real-time replacement.
-- **2026-12-03:** Gemini 4 reaches the Live API: `gemini-4-live` and
-  `gemini-4-live-translate` (2026-12-02) replace 3.8 Live and 3.5 Live Translate at the
-  same token prices, with adjustable thinking and mid-call tool updates (see Key
-  concepts). The Gemini API changelog has moved from `ai.google.dev` to
-  `aistudio.google.com/docs/changelog` (the old URL redirects).
+  The API changelog moved from `ai.google.dev` to `aistudio.google.com/docs/changelog`
+  (the old URL redirects).
+- **2026-12-09:** AI Studio adds a Managed Agents dashboard (triggers, workspace files,
+  allowlists, credentials). Nano Banana 3 went GA the day before (see Key concepts).
 - **2026-12-02:** DeepMind's Antigravity science tools (2026-12-01) give a rare published
   cost comparison between tiers. On data curation, Gemini 4 Neon reached 0.63 F1 at
   about $0.38 per paper, against 0.65 F1 at about $1.05 for Carbon (prices as of
   2026-12-01, excluding harness costs). For bulk extraction, the cheaper tier loses
   little accuracy.
-- **2026-11-20:** Tool retrieval (preview) defers tool and MCP schemas until needed on
-  Gemini 3.6 and later (see [tool use](../agents/tool-use.md)).
 - **2026-11-19:** Gemini 4 Neon (GA 2026-11-18) is not yet on Gemini Enterprise Agent
   Platform; Carbon (2026-11-10) and Hydrogen (2026-11-12) are GA there. Neon defaults
   to `high` thinking (Carbon and Argon: `medium`), so check output costs when switching.
-- **Coming dates:** Gemini 4 Carbon and Argon go from $2 / $10 to $4 / $20 after
-  2026-11-30. Gemini 2.5 Pro and 2.5 Flash are routed to 3.8 Flash and 3.5
-  Flash-Lite from 2026-12-01, with breaking changes (migrate before then; see Key
-  concepts). Omni 1.1 Flash calls route to Omni 1.2 Flash (in effect from 2026-12-10 per the
-  changelog; first announced for 2026-12-03). Since 2026-12-15, Gemini 4 Argon routes to
-  Carbon and Lyria RealTime is shut down. 3.8 Flash and 3.6 Flash prices double on 2027-01-01. Gemini 4 cache writes cost 1.25x input from
-  2027-01-12.
+- **Coming dates:** 3.8 Flash and 3.6 Flash prices double on 2027-01-01, and Gemini 4
+  cache writes cost 1.25x input from 2027-01-12 (see 2026-12-14). Already in effect:
+  Carbon and Argon at $4 / $20 since 2026-12-01, Gemini 2.5 Pro and 2.5 Flash routed to
+  3.8 Flash and 3.5 Flash-Lite since 2026-12-01, Omni 1.1 Flash routed to 1.2 since
+  2026-12-10, and Argon routed to Carbon since 2026-12-15 (see Key concepts).
 
 ## Open questions
 

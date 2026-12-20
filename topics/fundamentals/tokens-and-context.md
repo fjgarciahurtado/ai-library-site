@@ -2,7 +2,7 @@
 title: "Tokens and context windows"
 tags: [tokens, llm, cost]
 related: [fundamentals/llms, practices/cost-and-caching, agents/memory]
-last_reviewed: 2026-11-15
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -39,20 +39,21 @@ tokens: price, speed, rate limits, and how much fits in the context window.
 - For long-running agents, manage context: clear old tool results, summarise (compaction),
   or move facts to external [memory](../agents/memory.md).
 - Retrieve only the relevant documents instead of including everything; see [RAG](rag.md).
-
 - On the Claude API, server-side compaction and context editing (beta) manage long
   conversations.
 - **Long-context pricing:** a large window does not mean a flat price. Some providers
-  charge more per token once a prompt passes a threshold (OpenAI: 272K input tokens;
-  Claude Haiku 5.5: 100K; Gemini Pro models: 200K).
+  charge more per token once a prompt passes a threshold (OpenAI: 272K input tokens, as
+  of GPT-6.2; Claude Haiku 5.5: 100K; older Gemini Pro models: 200K). Gemini 4 Neon is
+  priced flat across its 1M context
+  ([source](../../sources/2026/11/2026-11-19-gemini-4-neon.md)).
 
-Limits of current frontier models (as of 2026-11-15):
+Limits of current frontier models (as of 2026-12-20):
 
 | Models | Context | Max output |
 |---|---|---|
 | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 1M | 128K (up to 300K on the Batch API with the `output-300k-2026-03-24` beta, except Fable) |
-| OpenAI GPT-6 Astra, 6.1 Sol, 6.1 Terra, Luna | 1.05M | 128K (Terra: at most 922K input) |
-| Google Gemini 4 Carbon and Argon | 1M shared by input and output | 64K by default, up to 1M with long decode |
+| OpenAI GPT-6.3 Astra, 6.2 Sol, 6.1 Terra, Luna | 1.05M | 128K (6.3 Astra, 6.2 Sol, and Terra: at most 922K input) |
+| Google Gemini 4 Carbon and Neon (Argon routes to Carbon since 2026-12-15) | 1M shared by input and output | 64K by default, up to 1M with long decode |
 | Google Gemini 4 Hydrogen | 1M input | up to 1M (per the announcement) |
 | Google Gemini 3.8 Flash | 1,048,576 | 65,536 |
 
@@ -61,7 +62,13 @@ Limits of current frontier models (as of 2026-11-15):
 - **2026-11-15:** Every current Claude model, Haiku 5.5 included, has a 1M context and
   128K output (Haiku 4.5 had 200K); Haiku 5.5 bills prompts above 100K tokens at 5x.
   Gemini 4 models can spend most of their 1M window on output, which no other family
-  offers so far.
+  offers so far (still true on 2026-12-20).
+- **2026-12-20:** Limits held steady through the GPT-6.2 (2026-11-17) and GPT-6.3 Astra
+  (2026-12-11) releases: 1.05M context, 922K input, 128K output
+  ([source](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)). Claude Code now
+  auto-compacts at about 400K tokens by default on most 1M-context models, so a large
+  window is not used in full unless you raise it (see
+  [coding agents](../tooling/coding-agents.md)).
 
 ## Open questions
 
@@ -80,3 +87,6 @@ Limits of current frontier models (as of 2026-11-15):
 - [Introducing Claude Fable 5.2 and Claude Mythos 5.2](../../sources/2026/11/2026-11-10-claude-fable-mythos-5-2.md)
 - [Gemini 4 Carbon is now available](../../sources/2026/11/2026-11-11-gemini-4-carbon-available.md)
 - [Introducing Gemini 4 Hydrogen](../../sources/2026/11/2026-11-13-gemini-4-hydrogen.md)
+- [GPT-6.2 Astra and Sol](../../sources/2026/11/2026-11-18-gpt-6-2-astra-sol.md)
+- [Gemini 4 Neon](../../sources/2026/11/2026-11-19-gemini-4-neon.md)
+- [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)

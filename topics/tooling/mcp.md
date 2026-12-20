@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -38,7 +38,19 @@ the de facto standard, with official SDKs in many languages.
   and the TypeScript Agent SDK 0.3.319 (2026-11-06) move a tool call that the server runs
   as a task to the background at once and report the result when it finishes, so the
   agent keeps working. In the SDK this needs `CLAUDE_AUTO_BACKGROUND_TASKS=1` and
-  streaming input.
+  streaming input. Since Claude Code 2.1.347 (2026-12-14) MCP tasks are on by default
+  (`CLAUDE_CODE_DISABLE_MCP_TASKS=1` opts out;
+  [source](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)).
+- **Events (beta):** a server on protocol 2026-07-28 can offer events, such as a
+  finished build, that a client subscribes to. Claude Code 2.1.349 (2026-12-16) is the
+  first client in the library to support them (`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`);
+  an event starts Claude working without a prompt
+  ([source](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)).
+- **SDK tiers:** official SDKs are graded by conformance and maintenance. Swift became
+  Tier 1 with 1.0.0 (2026-12-17): full 2026-07-28 support, Swift 6.2.3+ / macOS 15 /
+  iOS 18, no Windows yet, and no validation of tool arguments against the schema, so
+  servers must check inputs themselves
+  ([source](../../sources/2026/12/2026-12-18-mcp-swift-sdk-tier-1.md)).
 - **Files (experimental):** the proposed `io.modelcontextprotocol/files` extension
   (blog post 2026-11-10) moves file bytes outside the model. A tool argument marked
   `x-mcp-file` gets only metadata; the server answers `upload_required` with HTTPS upload
@@ -49,6 +61,8 @@ the de facto standard, with official SDKs in many languages.
 - **MCP Apps:** servers can render interactive HTML UIs in a sandboxed iframe. Since VS
   Code 1.145 (2026-11-04), MCP apps can also register tools the model can call, and
   since 1.148 (2026-11-25) they can go fullscreen (editor area or Secondary Side Bar).
+  The GitHub Copilot app renders MCP Apps inline or in a side panel (preview,
+  2026-12-16; [source](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)).
 - **Skills over MCP (SEP-2640):** servers can serve [skills](skills.md) as well as
   tools. Claude Code 2.1.332 (2026-11-25, beta) loads them as `server:skill`, and VS
   Code 1.148's Agent Host Protocol 1.1.0 can represent them, so two clients handle them
@@ -59,7 +73,16 @@ the de facto standard, with official SDKs in many languages.
   Dependabot can update them (see [skills](skills.md)).
 - **Admin allowlists:** in VS Code 1.145 an enterprise `allowedMcpServers` list overrides
   the registry-only restriction (`[]` blocks all; `deniedMcpServers` still wins).
-- **MCP connector:** some APIs (including Claude's) can connect to remote MCP servers directly.
+- **MCP connector:** some APIs (including Claude's) can connect to remote MCP servers
+  directly. Since 2026-12-15 Claude API tracing gives each `initialize`, `tools/list`,
+  and `tools/call` it sends an MCP client span, and the `traceparent` your server
+  receives points to it, so server traces join the Claude request
+  ([source](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)). For
+  servers on a private network, MCP tunnels (research preview, access by request) open
+  an outbound-only tunnel so Managed Agents or the Messages API can reach them; the
+  official `mcp-tunnels` Claude Code plugin sets one up with `/create-docker-mcp-tunnel`
+  ([docs](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md),
+  [plugin](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)).
 - **Hosted connectors:** clients increasingly offer a curated list of hosted servers you
   sign in to once, instead of installing servers yourself. Claude has connectors, and
   since 2026-10-28 GitHub Copilot has "connectors" (GitHub-verified MCP servers, public
@@ -125,7 +148,9 @@ the de facto standard, with official SDKs in many languages.
 - **In agent frameworks:** OpenAI Agents SDK 1.0.0-alpha.4 (2026-12-04) brings MCP
   servers, including stdio servers in sandboxes, to its Codex-based loop, and crewAI
   1.15.48 can sign each MCP HTTP request with an `httpx.Auth` (see
-  [frameworks](../frameworks/landscape.md)).
+  [frameworks](../frameworks/landscape.md)). Google ADK 2.17 (2026-12-16) can export a
+  whole ADK app as an MCP server
+  ([source](../../sources/2026/12/2026-12-17-google-adk-2-17.md)).
 - **Deferred loading:** the Gemini API's tool retrieval (preview, 2026-11-19) accepts
   `defer_loading` on remote MCP servers, so their schemas load only when needed (see
   [tool use](../agents/tool-use.md)). Ollama 0.40.17 (2026-11-21) brings deferred tool
@@ -160,6 +185,14 @@ the de facto standard, with official SDKs in many languages.
   for porting code to Rust (see [coding agents](coding-agents.md)). Scrapling (about
   101,000 stars) and Context7 (about 64,500) were rising in GitHub trends on 2026-11-11
   (see How to use it).
+- **Notable new servers (December 2026):**
+  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) turns a
+  spare Android phone into a remote MCP server over Tailscale (early release; public by
+  default, so lock it down). The GitHub MCP server adds
+  [`list_code_quality_findings`](../../sources/2026/12/2026-12-18-github-mcp-code-quality-findings.md)
+  (enable the `code_quality` toolset; Team and Enterprise Cloud) and, from v2.3.0, can
+  publish [PR artifacts](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
+  with the `pull_request_artifacts` flag.
 
 ## How to use it
 
@@ -239,60 +272,22 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
-- **2026-12-18:** The [MCP Swift SDK reached Tier 1](../../sources/2026/12/2026-12-18-mcp-swift-sdk-tier-1.md)
-  with 1.0.0 (2026-12-17): full 2026-07-28 support, all counted conformance tests
-  passing, Swift 6.2.3+ / macOS 15 / iOS 18, no Windows yet; it does not validate tool
-  arguments against the schema. [Claude Code 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
-  adds permission rules on a single MCP tool parameter and `OTEL_LOG_TOOL_NAMES` for MCP
-  server names in telemetry. The GitHub MCP server adds
-  [`list_code_quality_findings`](../../sources/2026/12/2026-12-18-github-mcp-code-quality-findings.md)
-  (enable the `code_quality` toolset; Team and Enterprise Cloud).
-- **2026-12-17:** Claude Code 2.1.349 adds
-  [MCP event subscriptions](../../sources/2026/12/2026-12-17-claude-code-2-1-349.md)
-  (beta, `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`): a server on protocol 2026-07-28 can
-  offer events, such as a finished build, that start Claude working. It also prompts
-  for sign-in when a server asks for auth mid-call. The
-  [GitHub Copilot app renders MCP Apps](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)
-  inline or in a side panel (preview).
-  [ADK 2.17](../../sources/2026/12/2026-12-17-google-adk-2-17.md) exports a whole ADK
-  app as an MCP server. New server:
-  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) turns a
-  spare Android phone into a remote MCP server (early release; public by default).
-- **2026-12-16:** Claude API tracing now covers
-  [MCP calls](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
-  (2026-12-15): each `initialize`, `tools/list`, and `tools/call` the API sends to your
-  server gets an MCP client span, and the `traceparent` your server receives points to
-  it, so server traces join the Claude request. GitHub's
-  [PR artifacts](../../sources/2026/12/2026-12-16-github-pr-artifacts-preview.md)
-  (preview) can be published through the GitHub MCP Server v2.3.0+ with the
-  `pull_request_artifacts` flag. Gap fill: MCP tunnels are still a research preview per
-  the [docs](../../sources/2026/12/2026-12-16-claude-mcp-tunnels-docs.md).
-- **2026-12-15:** Anthropic's [MCP tunnels plugin](../../sources/2026/12/2026-12-15-mcp-tunnels-plugin.md)
-  (`/create-docker-mcp-tunnel`) sets up an outbound-only tunnel so Managed Agents or the
-  Messages API can reach a private MCP server. Its README dropped the "preview" label on
-  2026-12-14, but the docs still say research preview (checked 2026-12-16; see Open
-  questions). [Claude Code 2.1.347](../../sources/2026/12/2026-12-15-claude-code-2-1-347.md)
-  turns on MCP tasks (long-running tool calls) by default (`CLAUDE_CODE_DISABLE_MCP_TASKS=1`
-  to opt out) and extends MCP-served skills (beta) to Bedrock, Vertex, and Foundry.
-- **2026-12-14:** [Reference servers v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md)
-  (2026-12-11) reverse course on `mcp-server-git`: the hardening against hostile
-  repositories is gone, and the server now trusts the repository (see How to use it).
-  The fetch server gets a concurrency cap and a 60-second deadline per page. The
-  conformance suite was dropped from the repo's CI.
+- **2026-12-17:** New client features are arriving behind flags: MCP events (Claude Code
+  beta), MCP Apps in the Copilot app (preview), and MCP-served skills, which Claude Code
+  2.1.347 extended to Bedrock, Vertex, and Foundry (still beta; VS Code 1.148 is the
+  only other client). See Key concepts.
+- **2026-12-16:** MCP tunnels remain a research preview with no GA date, although the
+  plugin README dropped its "preview" label on 2026-12-14 (see Open questions).
+- **2026-12-14:** The reference servers keep changing course on `mcp-server-git`: three
+  security batches in under four weeks (v2.7.0 fixed 32 advisories, 5 Critical), then
+  [v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md) (2026-12-11)
+  removed the hostile-repository hardening and dropped the conformance suite from CI.
+  Pin versions and re-read release notes (see How to use it).
 - **2026-12-09:** The TypeScript Claude Agent SDK 0.3.340 deprecates its MCP SDK v1 peer
   dependency and will switch to `@modelcontextprotocol/server` `^2.3.0` no sooner than
-  2026-12-15 (see Open questions).
-- **2026-12-07:** Third reference-server security batch in under four weeks: v2.7.0
-  (2026-12-05) fixes 32 advisories, 5 Critical, all Critical ones in `mcp-server-git`
-  (after six in 2026.11.11 and eight in v2.6.0 on 2026-11-27). Upgrade and pin (see How
-  to use it).
-- **2026-12-04:** Hosted connectors are growing fast: GitHub Copilot has announced 51
-  GitHub-verified MCP connectors in total (26 at launch, 8 on 2026-11-18, 17 on
-  2026-12-03), all still in public preview (see Hosted connectors).
-- **2026-11-27:** Skills over MCP (SEP-2640) is new: Claude Code supports it as a beta
-  and VS Code 1.148 is the second client (see Key concepts).
-- **2026-11-24:** Deferred or lazy loading of MCP tools is spreading across vendors:
-  Gemini API (preview), Ollama 0.40.17, and Codex CLI 0.172.0 (see Deferred loading).
+  2026-12-15; no source in the library records the switch yet (see Open questions).
+- **2026-12-04:** GitHub Copilot has 51 GitHub-verified MCP connectors (26 at launch, 8 on
+  2026-11-18, 17 on 2026-12-03), all still in public preview (see Hosted connectors).
 - **2026-11-13:** The file upload and download extension is a draft (2026-11-10; see Key
   concepts); the maintainers aim to stabilise it by the end of 2026. The next spec
   version is `2027-03-30` under the six-month cycle (SEP-3398).

@@ -1,6 +1,6 @@
 ---
 title: "MCP tunnels (Claude Platform docs)"
-url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels
+url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview
 archived:
 type: docs
 author: Anthropic

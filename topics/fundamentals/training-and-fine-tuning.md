@@ -2,7 +2,7 @@
 title: "Training and fine-tuning"
 tags: [training, fine-tuning, llm]
 related: [fundamentals/llms, fundamentals/reasoning-models, models/open-weight]
-last_reviewed: 2026-11-15
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -51,20 +51,24 @@ scam detector (fine-tuned Gemma, announced 2026-10-14) is an example.
 
 ## Current state
 
+- **2026-12-20:** Most capability gains now come from post-training, especially RL on
+  verifiable tasks and agentic environments, rather than from pre-training scale alone.
+  Open labs ship post-training-only updates: GLM-5.3 (August 2026) is on the same base
+  as GLM-5.2 with all gains from post-training, and DeepSeek-V4.1-Flash-1017
+  (2026-10-17) added RL "from self-feedback" on end-to-end project building, raising its
+  Terminal-Bench 4.0 score from 31.2 to 42.3 (DeepSeek's figures). Frontier labs follow
+  the same pattern: Anthropic said on 2026-12-10 that pretraining of its next frontier
+  model is delayed until January 2027 or later, while post-training of existing base
+  models continues ([source](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)).
 - **2026-10-14:** Google DeepMind and Singapore's government fine-tuned a lightweight
   Gemma model on anonymised local scam conversations for on-device scam detection. No
   accuracy figures, model size, or fine-tuning method were published; rollout into apps
-  will be phased.
+  will be phased (no update found in the library as of 2026-12-20).
 - **2026-10-13:** Managed fine-tuning is spreading beyond language models: Physical
   Intelligence opened a waitlisted API beta to fine-tune its robot foundation models on
   customers' own demonstration data and serve them through hosted inference (no prices
-  published).
-- **2026-11-15:** Most capability gains now come from post-training, especially RL on
-  verifiable tasks and agentic environments, rather than from pre-training scale alone.
-  Open labs now ship post-training-only updates: GLM-5.3 (August 2026) is on the same
-  base as GLM-5.2 with all gains from post-training, and DeepSeek-V4.1-Flash-1017
-  (2026-10-17) added RL "from self-feedback" on end-to-end project building, raising its
-  Terminal-Bench 4.0 score from 31.2 to 42.3 (DeepSeek's figures).
+  published; the announcement page rate-limited automated checks on 2026-12-20, so its
+  current status was not re-verified).
 
 ## Open questions
 
@@ -79,3 +83,4 @@ scam detector (fine-tuned Gemma, announced 2026-10-14) is an example.
 - [gpt-oss model card](../../sources/2026/10/2026-10-19-gpt-oss-model-card.md)
 - [DeepSeek-V4.1-Flash-1017](../../sources/2026/10/2026-10-19-deepseek-v4-1-flash-1017.md)
 - [GLM-5.3 model card](../../sources/2026/10/2026-10-28-glm-5-3-model-card.md)
+- [Anthropic risk report updates](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)

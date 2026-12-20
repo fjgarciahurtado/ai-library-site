@@ -2,7 +2,7 @@
 title: "Large language models"
 tags: [llm, training]
 related: [fundamentals/transformers, fundamentals/tokens-and-context, fundamentals/training-and-fine-tuning, fundamentals/reasoning-models]
-last_reviewed: 2026-11-15
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -45,18 +45,24 @@ can "think" before answering (see [reasoning models](reasoning-models.md)).
 
 ## Current state
 
-- **2026-11-15:** Frontier families are Claude (Anthropic; Fable 5.2, Opus 5.5, Sonnet
-  5.5, Haiku 5.5), GPT-6 (OpenAI; Astra, 6.1 Sol, 6.1 Terra, Luna), and Gemini (Google;
-  Gemini 4 Carbon, Argon, and Hydrogen). About 1M-token context windows are standard at
+- **2026-12-20:** Frontier families are Claude (Anthropic; Fable 5.2, Opus 5.5, Sonnet
+  5.5, Haiku 5.5), GPT-6 (OpenAI; [6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+  since 2026-12-11, [6.2 Sol](../../sources/2026/11/2026-11-18-gpt-6-2-astra-sol.md),
+  6.1 Terra, Luna), and Gemini (Google; Gemini 4 Carbon, Neon, and Hydrogen; Argon
+  routes to Carbon since 2026-12-15). About 1M-token context windows are standard at
   the top: 1M on all current Claude models, 1.05M on GPT-6, and 1M shared input and
   output on Gemini 4. Leading open-weight families include Qwen, DeepSeek, Llama,
-  Mistral, Gemma, Kimi, and GLM. See [Claude](../models/claude.md),
-  [GPT](../models/gpt.md), [Gemini](../models/gemini.md), and
-  [open-weight models](../models/open-weight.md).
-- **2026-11-15:** Knowledge cutoffs of current frontier models fall in April to June
-  2026 (Claude 5.5-generation and Fable 5.2: June 2026; GPT-6 Astra and 6.1 Sol:
-  2026-04-30; GPT-6.1 Terra: 2026-06-01), so tools such as web search matter for
-  anything newer.
+  Mistral (Mistral 5 Nano and Flash in preview since 2026-12-17), Gemma, Kimi, and GLM.
+  See [Claude](../models/claude.md), [GPT](../models/gpt.md),
+  [Gemini](../models/gemini.md), and [open-weight models](../models/open-weight.md).
+- **2026-12-20:** Knowledge cutoffs of current frontier models fall in April to June
+  2026 (Claude 5.5-generation and Fable 5.2: June 2026; GPT-6.3 and 6.2 Astra:
+  2026-05-18; GPT-6.2 Sol and 6.1 Terra: 2026-06-01; the original GPT-6 Astra:
+  2026-04-30), so tools such as web search matter for anything newer.
+- **2026-12-13:** Pretraining is not the only path to new models: Anthropic says
+  pretraining of its next frontier model is delayed until January 2027 or later while
+  post-training of existing base models continues
+  ([source](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)).
 
 ## Open questions
 
@@ -76,3 +82,6 @@ can "think" before answering (see [reasoning models](reasoning-models.md)).
 - [Introducing Claude Fable 5.2 and Claude Mythos 5.2](../../sources/2026/11/2026-11-10-claude-fable-mythos-5-2.md)
 - [Gemini 4 Carbon is now available](../../sources/2026/11/2026-11-11-gemini-4-carbon-available.md)
 - [Introducing Gemini 4 Hydrogen](../../sources/2026/11/2026-11-13-gemini-4-hydrogen.md)
+- [GPT-6.2 Astra and Sol](../../sources/2026/11/2026-11-18-gpt-6-2-astra-sol.md)
+- [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+- [Anthropic risk report updates](../../sources/2026/12/2026-12-13-anthropic-risk-report-updates.md)

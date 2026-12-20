@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -171,7 +171,6 @@ legacy, costs $1 / $5.
   cost once cache reads are priced in, because most of the saving is the smaller tool
   list that would have been cached anyway. Runs were often slower. Treat larger claims
   (up to 71%) as single anecdotes.
-
 - **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
   (2026-12-15) keeps decision-model pricing at $0.10 per 1M input with no output charge,
   the same as Decision 1 and OpenAI's Decisions API.
@@ -186,8 +185,8 @@ legacy, costs $1 / $5.
   sessions over 20k tokens to renew the cache (billed as cache reads, cheaper than a new
   cache write). Moonshot's docs show Kimi K3.1 Pro batch inference at 60% of the standard
   price and K2-series models retiring by the end of December 2026.
-- **2026-11-19:** Gemini 4 Neon ($3 / $15) costs more than Carbon and Argon until their
-  rise to $4 / $20 after 2026-11-30, then less. The Gemini API can now slice documents,
+- **2026-11-19:** Since Carbon and Argon rose to $4 / $20 on 2026-12-01, Gemini 4 Neon
+  ($3 / $15) is the cheaper of the two tiers. The Gemini API can now slice documents,
   spreadsheets, video, and audio (page ranges, tabs, cell ranges, time intervals) so you
   pay only for the part you send.
 - **2026-11-18:** OpenAI's background completion windows (Responses API, beta) cut token
@@ -199,11 +198,12 @@ legacy, costs $1 / $5.
   about 24% less quota than Carbon alone (vendor figure). Anthropic likewise says Fable
   5.2 at `high` effort matches Opus 5.5's best FrontierCode score for about half the
   cost per task (2026-11-09, vendor figure); worth testing before defaulting to Opus.
-- **Coming dates:** fast mode on Claude Opus 4.8 stops working on 2026-11-30 (fast
-  requests return an error, no fallback; move them to Opus 5.5 fast mode). Gemini 4
-  Carbon and Argon go from $2 / $10 to $4 / $20 after 2026-11-30. Gemini 2.5 Pro and 2.5
-  Flash are routed to and billed as newer models from 2026-12-01 (see the table).
-  GitHub Copilot Fusion's 30% discount has no end date yet.
+- **Coming dates:** Gemini 3.8 Flash and 3.6 Flash prices double on 2027-01-01 (see
+  [Gemini](../models/gemini.md)); Gemini 4 cache writes cost 1.25x input from
+  2027-01-12. GitHub Copilot Fusion's 30% discount has no end date yet. Already in
+  effect: Opus 4.8 fast mode stopped on 2026-11-30 (use Opus 5.5 fast mode), Gemini 4
+  Carbon and Argon cost $4 / $20 since 2026-12-01, and Gemini 2.5 Pro and 2.5 Flash are
+  routed to and billed as newer models since 2026-12-01 (see the table).
 
 ## Open questions
 

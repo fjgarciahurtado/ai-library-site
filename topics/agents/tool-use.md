@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-20
 ---
 
 ## Overview
@@ -44,7 +44,28 @@ how LLMs act in the world and the core of every agent.
   them and handles safety confirmations. Computer use has also reached small models:
   Claude Haiku 5.5 (2026-10-07) and Gemini 3.5 Flash-Lite support it. Gemini's Computer
   Use offers per-action `safety_decision` confirmations and opt-in prompt injection
-  detection (see [Gemini](../models/gemini.md)).
+  detection (see [Gemini](../models/gemini.md)). In December 2026 computer use spread to
+  three new places. In the cloud: Copilot cloud sessions (2026-12-15) use a browser and
+  desktop apps inside GitHub's sandbox and return screenshots and videos for review
+  ([source](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)). On your
+  own machine: OpenAI's Skydive (2026-12-14) works from a live video feed rather than
+  screenshots, which OpenAI says is over 10× faster than its earlier computer use; it
+  runs in the ChatGPT macOS app for Pro (outside the EEA, UK, and Switzerland) and
+  Business Premium, pauses before sending or deleting, yields when you move the mouse,
+  and has no API ([source](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)).
+  Locally and open: [localdive](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
+  is a voice-driven, Ollama-based take on the same idea with an MCP server,
+  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) lets an
+  agent tap, type, and read notifications on an Android phone over remote MCP, and
+  Ollama 0.40.24 runs Ai2's MolmoWeb2 browser-agent models (2B–27B) locally, driving
+  Chrome through Ai2's extension
+  ([source](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)). Tools that
+  control real devices belong on a dedicated machine or phone.
+- **Decision models:** for a classification or gate step, ask a structured question and
+  get per-option probabilities back instead of parsing generated text. OpenAI and Google
+  offer Decisions APIs, and Copilot added decision models (`gpt-6-luna-decisions`,
+  `microsoft-decision-1-1`) to its CLI and SDK in preview on 2026-12-12
+  ([source](../../sources/2026/12/2026-12-14-copilot-decision-models.md)).
 - **Rich tool results:** results need not be text. Since 2026-11-05 Gemini function
   responses can carry Office and OpenDocument files, audio, and video (see
   [Gemini](../models/gemini.md)).
@@ -97,37 +118,14 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
-- **2026-12-18:** [Ollama 0.40.24](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
-  (pre-release) runs Ai2's MolmoWeb2 browser-agent models locally in 2B–27B sizes
-  (`ollama pull molmoweb2:9b`), driving Chrome through Ai2's extension, and improves tool
-  calling through its OpenAI-compatible API.
-- **2026-12-17:** Open computer-use tools for MCP clients:
-  [localdive](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
-  is a local, voice-driven take on Skydive for macOS, Windows, and Linux (Ollama models,
-  plus an MCP server), and
-  [droidpod](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md) lets an
-  agent tap, type, and read notifications on an Android phone over remote MCP. Both
-  control real devices, so use a dedicated machine or phone. Outside tests put Claude
-  Code's Code Mode savings at about 17–37% of input tokens
-  ([source](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)).
-- **2026-12-16:** [Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
-  can use computer use (2026-12-15): desktop apps and a browser inside GitHub's sandbox,
-  with screenshots and videos returned for review. Unlike Skydive, it runs in the cloud
-  rather than on your own machine. [VS Code 1.151](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
-  exposes Copilot programmatic tool calling as a preview setting.
-- **2026-12-15:** OpenAI's [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
-  (2026-12-14) is computer use from a live video feed rather than screenshots, which
-  OpenAI says is over 10× faster than ChatGPT's earlier computer use. It runs in the
-  ChatGPT macOS app for Pro (outside the EEA, UK, and Switzerland) and Business Premium,
-  pauses before sending or deleting, and yields when you move the mouse. No API yet.
-- **2026-12-14:** [Copilot decision models](../../sources/2026/12/2026-12-14-copilot-decision-models.md)
-  (preview, 2026-12-12) put decision-style models (`gpt-6-luna-decisions`,
-  `microsoft-decision-1-1`) into the Copilot CLI and SDK. OpenAI and Google already offer
-  Decisions APIs. For a classification or gate step, ask a structured question and
-  get probabilities back, instead of generating text and parsing it.
-- **2026-12-11:** Code-calling tools are spreading but still previews: Copilot
-  programmatic tool calling (2026-12-10) and Claude Code's experimental Code Mode. Async
-  tools on Managed Agents are beta; on the Messages API they are new (2026-12-09).
+- **2026-12-17:** Computer use is moving fast and mostly in preview or early release:
+  Copilot cloud sessions, Skydive (no API), localdive, droidpod, and MolmoWeb2 on Ollama
+  0.40.24 (pre-release) all arrived in one week (see Hosted computer use).
+- **2026-12-17:** Code-calling tools are still previews: Copilot programmatic tool
+  calling (a VS Code 1.151 setting since 2026-12-15) and Claude Code's experimental Code
+  Mode, where outside tests put savings at about 35–37% of raw input tokens but only
+  about 17% of cost ([source](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)).
+  Async tools on Managed Agents are beta; on the Messages API they are new (2026-12-09).
 - **2026-11-20:** Deferred tool loading is in preview or alpha at two of the three
   vendors (Gemini tool retrieval, OpenAI Agents SDK `ToolSearch`); expect GA and API
   changes.
