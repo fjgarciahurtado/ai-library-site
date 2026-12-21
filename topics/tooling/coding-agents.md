@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 ## Overview
@@ -537,6 +537,17 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-21:** [Claude Code 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
+  (2026-12-18) makes MCP-served skills GA, adds `ctrl+x d` (deny a blocked site or
+  command and move on), `earlier_results` in `claude -p --output-format json`, and
+  Opus 4.1 retirement warnings (Bedrock retires it on 2027-01-08). Check after
+  upgrading: behind a proxy using `ANTHROPIC_AUTH_TOKEN` with a custom
+  `ANTHROPIC_BASE_URL`, `x-api-key` is only sent if `ANTHROPIC_API_KEY`, `apiKeyHelper`,
+  or a custom header sets it (fix 401s that way); user-level `disableAllHooks` and
+  `disableSkillShellExecution` now override project settings. Pydantic AI 2.83 can now
+  drive Claude Code as a model backend (`claude-agent:` prefix; see
+  [frameworks](../frameworks/landscape.md)). Codex shipped only 0.180.0 alphas without
+  notes over the weekend.
 - **2026-12-18:** Week to 2026-12-18: Claude Code 2.1.346 to
   [2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md), Codex 0.178.0 and
   0.179.0, Gemini CLI 0.74.0–0.74.1, and VS Code 1.151 shipped; their durable changes are
@@ -591,6 +602,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
 - [Customize GitHub Copilot in the cloud with dotfiles](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
 - [Clipy: screen recordings that coding agents can read](../../sources/2026/12/2026-12-18-clipy-screen-recorder-for-agents.md)

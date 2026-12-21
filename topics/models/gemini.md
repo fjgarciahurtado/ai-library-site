@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 ## Overview
@@ -11,9 +11,10 @@ Gemini is Google DeepMind's model family, used in the Gemini app, Google product
 through the Gemini API and Vertex AI. Gemini is natively multimodal (text, images, audio,
 video) and known for long context. Its most capable model is Gemini 4 Carbon (GA since
 2026-11-10). Gemini 4 Neon (GA 2026-11-18) sits below it for frequent complex work,
-Gemini 4 Argon (public since 2026-10-13) remains available, and Gemini 4 Hydrogen (GA
-2026-11-12) is the cheap, fast model that Google now calls the default for everyday
-coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-weight Gemma models (see
+Gemini 4 Argon (public since 2026-10-13) remains available, and Gemini Helium (GA
+2026-12-18) is the cheap, fast model, succeeding Gemini 4 Hydrogen (GA 2026-11-12),
+which Google had called the default for everyday coding and agent work (Neon guide,
+2026-11-18). Google also publishes the open-weight Gemma models (see
 [open-weight models](open-weight.md)).
 
 ## Key concepts
@@ -66,8 +67,15 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
     (`gemini-live-duplex-1`, v1beta) is full-duplex with barge-in and live 1 FPS camera
     or screen video, but not for always-on use. Prices were not given in the changelog
     ([source](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)).
-  - *Gemini 4 Hydrogen* (`gemini-4-hydrogen`, GA 2026-11-12) is the lowest-cost Gemini 4
-    model, built for fast execution: 1M input and up to 1M output tokens, thinking
+  - *Gemini Helium* (`gemini-helium`, GA 2026-12-18) succeeds Hydrogen at the same
+    standard price ($1.50 / $7.50 per 1M, $0.075 cached; Batch and Flex half that),
+    with stronger agentic coding and multimodal reasoning. 1M-token unified context,
+    65,536 output tokens per request by default, thinking levels `minimal` to `xhigh`
+    (default `high`), computer use and tool retrieval (preview); no Live API and only
+    implicit caching. Free tier included. Launched with four robotics plugins for
+    Antigravity ([source](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)).
+  - *Gemini 4 Hydrogen* (`gemini-4-hydrogen`, GA 2026-11-12; superseded by Helium on
+    2026-12-18, no deprecation date seen) was the lowest-cost Gemini 4 model, built for fast execution: 1M input and up to 1M output tokens, thinking
     levels low/medium/high (default) plus a new `xhigh`, free tier included. Google
     positions it as the upgrade from 3.8 Flash (about 2.5x faster, Terminal-Bench 4.1 57%
     vs 18.2%, over 5x fewer fabricated claims) and as a worker or verifier under Carbon;
@@ -228,6 +236,12 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Current state
 
+- **2026-12-21:** [Gemini Helium](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
+  (`gemini-helium`) is GA since 2026-12-18 on free and paid tiers, replacing Hydrogen
+  as the low-cost model at the same price. Antigravity gets a "Robotics & Hardware
+  Engineering" plugin shelf (planning and control, MuJoCo simulation, CAD, human-robot
+  interaction). Google's figures (not independently checked): up to 55% faster and 58%
+  fewer tokens than Hydrogen on robotics control tasks.
 - **2026-12-17:** [gemini-live-1 is GA and gemini-live-duplex-1 is out](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
   (2026-12-16), with WebRTC and WebSocket transports for the Live Interactions API.
   ADK 2.17 now defaults its classifiers to Gemini Decision 2 (see
@@ -298,6 +312,7 @@ coding and agent work (Neon guide, 2026-11-18). Google also publishes the open-w
 
 ## Sources
 
+- [Gemini Helium generally available, with robotics plugins for Antigravity](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
 - [Gemini API changelog: gemini-live-1 GA and gemini-live-duplex-1 (2026-12-16)](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
 - [Lyria 4: evolving music generation into co-production](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md)

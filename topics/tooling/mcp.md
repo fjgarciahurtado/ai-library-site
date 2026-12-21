@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 ## Overview
@@ -64,9 +64,18 @@ the de facto standard, with official SDKs in many languages.
   The GitHub Copilot app renders MCP Apps inline or in a side panel (preview,
   2026-12-16; [source](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)).
 - **Skills over MCP (SEP-2640):** servers can serve [skills](skills.md) as well as
-  tools. Claude Code 2.1.332 (2026-11-25, beta) loads them as `server:skill`, and VS
-  Code 1.148's Agent Host Protocol 1.1.0 can represent them, so two clients handle them
-  so far.
+  tools. Claude Code loads them as `server:skill` (beta in 2.1.332, 2026-11-25; GA in
+  [2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md), 2026-12-18), and
+  VS Code 1.148's Agent Host Protocol 1.1.0 can represent them. Microsoft Agent
+  Framework .NET 1.29 uses the MCP skills extension for skill discovery.
+- **Images from tools via the Claude API:** with the beta header
+  `mcp-client-2026-11-21`, the API's MCP connector passes images that a remote MCP tool
+  returns to Claude and includes them in the `mcp_tool_result` block (2026-12-18;
+  [source](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)).
+- **Approval and session controls in SDKs:** OpenAI Agents SDK 0.28 (2026-12-18) adds
+  `mcp_config={"tool_needs_approval": True}` to require approval for every MCP call and
+  `renew_expired_session=True` on Streamable HTTP servers
+  ([source](../../sources/2026/12/2026-12-21-openai-agents-sdk-0-28.md)).
 - **Declaring servers as dependencies:** Microsoft's APM lists MCP servers by registry
   ID (for example `io.github.github/github-mcp-server`) in `apm.yml` next to skills,
   installs them into each supported agent, and checks them against an `apm-policy.yml`;
@@ -272,10 +281,15 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-21:** MCP-served skills are GA in Claude Code 2.1.353 (2026-12-18), and the
+  Claude API's MCP connector now passes tool images to Claude (beta header
+  `mcp-client-2026-11-21`). In 2.1.353, `mcp_tool` hooks may block when a server
+  connection drops; set `"onFailure": "continue"` to keep the old behaviour. See Key
+  concepts.
 - **2026-12-17:** New client features are arriving behind flags: MCP events (Claude Code
   beta), MCP Apps in the Copilot app (preview), and MCP-served skills, which Claude Code
-  2.1.347 extended to Bedrock, Vertex, and Foundry (still beta; VS Code 1.148 is the
-  only other client). See Key concepts.
+  2.1.347 extended to Bedrock, Vertex, and Foundry (beta then; GA since 2.1.353). See
+  Key concepts.
 - **2026-12-16:** MCP tunnels remain a research preview with no GA date, although the
   plugin README dropped its "preview" label on 2026-12-14 (see Open questions).
 - **2026-12-14:** The reference servers keep changing course on `mcp-server-git`: three
@@ -315,6 +329,9 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
+- [Claude Platform release notes: MCP tool images beta, TLS P-384, plugin update scanning (2026-12-18)](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)
+- [OpenAI Agents SDK (Python) v0.28.0](../../sources/2026/12/2026-12-21-openai-agents-sdk-0-28.md)
 - [The Official Swift SDK for MCP Reaches Tier 1](../../sources/2026/12/2026-12-18-mcp-swift-sdk-tier-1.md)
 - [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
 - [List GitHub Code Quality findings with the GitHub MCP server](../../sources/2026/12/2026-12-18-github-mcp-code-quality-findings.md)

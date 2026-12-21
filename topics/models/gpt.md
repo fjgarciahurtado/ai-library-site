@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 ## Overview
@@ -40,7 +40,10 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 - **Surfaces:** ChatGPT, Codex (coding agent), and the API (Responses API, Agents API,
   Agents SDK, and the Decisions API for typed classification answers).
 - **Voice:** GPT-Live (`gpt-live-1`; `gpt-live-1.1` since 2026-11-19, with better
-  multilingual pronunciation and transcription) integrates natively with the Decisions API (since
+  multilingual pronunciation and transcription; GPT-Live-1.2 since 2026-12-18 adds
+  full-duplex live video from a camera or shared screen, a `speech_eagerness`
+  parameter, and 40 API voices, with no price stated in the announcement;
+  [source](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)) integrates natively with the Decisions API (since
   2026-10-15): it can delegate to Decisions directly, or Decisions calls can fire on
   transcript deltas, so a voice app can classify and act while the user is still
   speaking (no pricing or latency figures given). Since 2026-10-16 prompt-to-voice lets
@@ -127,6 +130,11 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-21:** [GPT-Live-1.2](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)
+  (2026-12-18) listens, speaks, and watches live video at once. It is the default voice
+  model in ChatGPT paid plans and Codex voice (GPT-Live-1.2 Quip for Free and Go), and
+  is in the API with `speech_eagerness`. Pricing and the API model ID were not in the
+  post; see the [Live guide](https://developers.openai.com/api/docs/guides/live).
 - **2026-12-15:** [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
   (2026-12-14) adds real-time Mac control to the ChatGPT desktop app for Pro and
   Business Premium users, drawing on ChatGPT and Codex allowances (about 5–25 hours a
@@ -207,6 +215,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [Introducing GPT-Live-1.2 with full-duplex video](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)
 - [Meet Skydive: ChatGPT operates your Mac in real time](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
 - [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
 - [Reasoning models (OpenAI API guide)](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)

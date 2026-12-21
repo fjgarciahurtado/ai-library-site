@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 ## Overview
@@ -40,10 +40,14 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   `required`, `auto_install`, `available`, or `not_available` per organization or group.
   Without the beta header, `content_scan.reason` values use underscores instead of
   hyphens ([source](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)).
-- **Skills served by MCP servers:** since Claude Code 2.1.332 (2026-11-25, beta) an MCP
-  server can serve skills, shown as `server:skill`, so a team ships skills with its
-  tools from one server (SEP-2640). VS Code 1.148 (2026-11-25) lets extensions show them
-  too, making it the second client. The `PreSkillShellCommand` hook (2.1.332) fires
+- **Skills served by MCP servers:** an MCP server can serve skills, shown as
+  `server:skill`, so a team ships skills with its tools from one server (SEP-2640).
+  Claude Code added this as a beta in 2.1.332 (2026-11-25) and made it generally
+  available in [2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
+  (2026-12-18); nothing needs enabling beyond connecting the server. VS Code 1.148
+  (2026-11-25) lets extensions show them too, and Microsoft Agent Framework .NET 1.29
+  (2026-12-07) replaced its archive-based skill discovery with the MCP skills extension
+  ([source](../../sources/2026/12/2026-12-21-microsoft-agent-framework-dotnet-1-29.md)). The `PreSkillShellCommand` hook (2.1.332) fires
   before a skill runs a shell command, a control point for third-party skills.
 - **Skills in unattended runs:** since Claude Code 2.1.325 (2026-11-13) scheduled tasks
   and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add
@@ -250,6 +254,13 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-21:** Skills served over MCP are GA in Claude Code 2.1.353 (2026-12-18),
+  the first client to drop the beta label (see Skills served by MCP servers). New skill
+  pack worth a look:
+  [Iris](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md), 17
+  scientific-figure skills for Claude Code and Codex (`/plugin marketplace add
+  JLSteenwyk/iris`, then `/plugin install iris@iris`); young, single author. Skipped
+  from the trends list: repos that only wrap commercial desktop software or are demos.
 - **2026-12-18:** Skills are becoming portable across a user's environments: Copilot
   syncs personal skills to cloud sessions, and Claude Enterprise admins can push
   required plugins from CI through the now-GA Plugins API (see Discovery in Copilot and
@@ -260,8 +271,8 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   (about 78k) were all added this week (see Key concepts). Young repos skipped as too
   thin to recommend yet: inkworks-skill, generate-icons, SeniorMode, and unprompted.
 - **2026-12-14:** Skills served over MCP (SEP-2640) work in two clients, Claude Code
-  (beta since 2.1.332; on Bedrock, Vertex, and Foundry since 2.1.347) and VS Code 1.148
-  (see Skills served by MCP servers).
+  (beta since 2.1.332, GA since 2.1.353; on Bedrock, Vertex, and Foundry since 2.1.347)
+  and VS Code 1.148 (see Skills served by MCP servers).
 - **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server
   for several agents is becoming the norm: diagram-design (about 70,400 stars on
   2026-11-23) ships for Claude Code, Codex, Copilot, Droid, and Pi, and open-artifact
@@ -291,6 +302,8 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
+- [Iris: scientific visualization skills for Claude Code and Codex](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md)
 - [project-blueprint: portable skill that plans a project before coding](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)
 - [Customize GitHub Copilot in the cloud with dotfiles](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)
 - [Claude Plugins API leaves beta (Claude Enterprise)](../../sources/2026/12/2026-12-15-claude-plugins-api-ga.md)
