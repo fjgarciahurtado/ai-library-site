@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -19,7 +19,11 @@ how LLMs act in the world and the core of every agent.
 - **Loop:** request, then `tool_use` response, run the tool, send `tool_result`, repeat
   until the model gives a final answer.
 - **Parallel tool calls:** several calls in one turn; return all results together.
-- **Strict mode:** guarantees arguments match the schema exactly.
+- **Strict mode:** constrains arguments to match the schema exactly. It is not an
+  absolute guarantee: on Claude models after 5.5 a strict tool call or structured output
+  can end with `stop_reason: "schema_enforcement_failed"` (2026-12-21), which the caller
+  must handle, for example by retrying or falling back
+  ([source](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)).
 - **Server tools:** tools the provider runs for you (web search, web fetch, code execution).
 - **Tool search / deferred loading:** with many tools, load definitions only when needed
   to save context. Now offered by Anthropic (tool search), OpenAI's Agents SDK
@@ -118,6 +122,9 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-22:** Claude Opus 5.6 and Sonnet 5.6 (2026-12-21) introduce the
+  `schema_enforcement_failed` stop reason for strict tools and structured outputs; add a
+  handler before switching models (see Strict mode).
 - **2026-12-17:** Computer use is moving fast and mostly in preview or early release:
   Copilot cloud sessions, Skydive (no API), localdive, droidpod, and MolmoWeb2 on Ollama
   0.40.24 (pre-release) all arrived in one week (see Hosted computer use).
@@ -144,6 +151,7 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [Claude Platform release notes: Opus and Sonnet 5.6, thinking titles beta, schema_enforcement_failed (2026-12-21)](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)
 - [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
 - [localdive: local voice-driven computer use with an MCP server](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
 - [droidpod: turn a spare Android phone into a remote MCP server](../../sources/2026/12/2026-12-17-droidpod-android-mcp-server.md)

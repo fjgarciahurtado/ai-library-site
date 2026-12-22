@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -537,6 +537,17 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-22:** [Claude Code 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
+  (2026-12-21) makes Opus 5.6 and Sonnet 5.6 the defaults on most plans (see
+  [Claude](../models/claude.md)). Check after upgrading: effort starts at `medium` and
+  saved effort and auto-compact settings do not carry over (Shift+Up/Down now changes
+  effort); Sonnet 5.6 errors if `CLAUDE_CODE_EXTRA_BODY` disables thinking; the default
+  Opus needs data retention unless your org has ZDR for it (pin with
+  `ANTHROPIC_DEFAULT_OPUS_MODEL`); Enterprise orgs stay on Opus 5.5 until an admin
+  enables 5.6. Also new: `sandbox.filesystem.ask`, file transfer with connectors, an
+  8,000-character `/goal`, horizontal scrolling in fullscreen, and corrected `/usage`
+  totals (were 2–3x too high). Copilot also offers both 5.6 models (Opus 5.6 needs an
+  admin policy outside ZDR orgs; GitHub changelog, 2026-12-21, no note added).
 - **2026-12-21:** [Claude Code 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
   (2026-12-18) makes MCP-served skills GA, adds `ctrl+x d` (deny a blocked site or
   command and move on), `earlier_results` in `claude -p --output-format json`, and
@@ -602,6 +613,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Claude Code release 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)
 - [Customize GitHub Copilot in the cloud with dotfiles](../../sources/2026/12/2026-12-18-copilot-cloud-dotfiles-customizations.md)

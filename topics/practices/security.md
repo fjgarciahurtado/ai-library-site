@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -60,7 +60,12 @@ to limit what the agent can do if it is fooled.
   2026. Google released Gemini 4 Argon first only to cybersecurity partners; its Fairwind
   Program, which gives vetted defenders Argon without cyber guardrails, is expanding to
   hundreds more partners (2026-10-13). OpenAI's `gpt-6-cyber` (2026-11-05) is API-only
-  for organisations approved for its Daybreak Red programme. Claude Fable 5.2
+  for organisations approved for its Daybreak Red programme; its successor
+  `gpt-6.2-cyber` (2026-12-21) adds binary reverse engineering under the same approval,
+  and Daybreak customers now get lower-refusal versions of general GPT models
+  ([source](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)). Claude Opus 5.6 and
+  Sonnet 5.6 (2026-12-21) route blocked cyber and cryptanalysis requests to 5.5 models
+  (see [Claude](../models/claude.md)). Claude Fable 5.2
   (2026-11-09) blocks high-risk cyber requests (they are routed to Opus 4.8), while
   Mythos 5.2 is available through the Cyber Verification Program and powers Claude
   Security.
@@ -276,6 +281,10 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-22:** OpenAI's [GPT-6.2 Cyber](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
+  (2026-12-21) claims 82.7% arbitrary code execution on ExploitBench Plus and a smaller
+  drop against hardened targets than GPT-6 Cyber (vendor figures, not independently
+  checked). Access stays gated to Daybreak Red, with wider access planned for 2027.
 - **2026-12-16:** GitHub secret scanning in VS Code Chat (`/security-review`) becomes
   default on 2027-01-29. npm's bypass-2FA publish tokens expire on 2027-02-28 (see
   Supply chain).
@@ -314,6 +323,7 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
 - [Claude Platform release notes: API tracing for MCP and more, limited sandboxes (2026-12-15/16)](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
 - [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)
 - [npm to end direct publishing with bypass-2FA tokens on 2027-02-28](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)

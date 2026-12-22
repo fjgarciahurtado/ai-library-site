@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -133,6 +133,8 @@ on the date shown; prices change often, so recheck before relying on them.
 | Model | Price | Notes | Checked |
 |---|---|---|---|
 | Claude Fable 5.2 | $8 / $0.20 / $40 | Fast mode $16 / $80. Fable 5.1 (still Active) stays $10 / $0.25 / $50 | 2026-11-10 |
+| Claude Opus 5.6 | $4 / $0.20 / $20 | Same as Opus 5.5; Batch 50%; fast mode $8 / $40 on Google Cloud only at launch | 2026-12-22 |
+| Claude Sonnet 5.6 | $2 / $0.10 / $10 | Same as Sonnet 5.5, but Anthropic says about 10% more per task at default effort in Claude Code (more tool calls); cheaper than 5.5 at `low` | 2026-12-22 |
 | Claude Opus 5.5 | $4 / $0.20 / $20 | Fast mode $8 / $40 (GA since 2026-10-15) | 2026-10-20 |
 | Claude Sonnet 5.5 | $2 / $0.10 / $10 | Cache reads cut from $0.20, around 2026-10-07 per Simon Willison (the docs give no date) | 2026-10-08 |
 | Claude Haiku 5.5 | $0.10 / $0.01 / $0.50 | Prompts ≤100K; 5x above. Batch halves both tiers | 2026-10-08 |
@@ -165,6 +167,11 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-22:** [Claude Opus 5.6 and Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
+  (2026-12-21) keep 5.5 prices, but per-task cost can move: default effort is `medium`,
+  and Anthropic puts Sonnet 5.6 at about 10% more than 5.5 at default effort in Claude
+  Code. Re-measure cost per task rather than per token when switching. Eligible paid
+  Claude plans get up to 2x usage until 2027-01-03.
 - **2026-12-17:** Outside tests of Claude Code's experimental
   [Code Mode](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md) (November
   2026, v2.1.323) found about 35–37% fewer raw input tokens but only about 17% lower
@@ -223,6 +230,7 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
 - [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
 - [Gemini API changelog: Gemini 4 prompt caching price changes from 2027-01-12](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)

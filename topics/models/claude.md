@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -17,13 +17,17 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 - **Tiers:** Fable (most capable), Opus (default flagship), Sonnet (balanced, cheaper),
   Haiku (smallest, fastest). Mythos models run only in restricted programmes.
-- **Model IDs:** short aliases such as `claude-opus-5-5`; no date suffix on current models.
+- **Model IDs:** short aliases such as `claude-opus-5-6`; no date suffix on current models.
 - **Adaptive thinking and effort:** thinking is on by default; `output_config.effort`
-  controls depth (`low` to `max`). On Fable 5.2, Fable 5.1, and Opus 5.5 thinking is always on and
-  cannot be disabled. Haiku 5.5 accepts `thinking: {type: "disabled"}` at effort `high`
+  controls depth (`low` to `max`). On Fable 5.2, Fable 5.1, Opus 5.5, Opus 5.6, and Sonnet
+  5.6 thinking is always on and cannot be disabled (requests that turn it off return an
+  error). Haiku 5.5 accepts `thinking: {type: "disabled"}` at effort `high`
   or below, and Sonnet 5.5 turns off up-front thinking with `{type: "between_tools"}`
   (also at `high` or below). Default effort is `high` on Fable 5.2, Fable 5.1, and Sonnet 5.5, `medium` on
-  Opus 5.5 and Haiku 5.5. Thinking blocks are tied to the model and conversation that produced them
+  Opus 5.5, Opus 5.6, Sonnet 5.6, and Haiku 5.5. Since 2026-12-21 a streaming request can
+  show short "thinking titles" instead of the summary (beta: `thinking.display: "titles"`
+  with header `thinking-display-titles-2026-12-01`, Claude 4 and later); on 5.6 models
+  the thinking summary arrives only after reasoning ends. Thinking blocks are tied to the model and conversation that produced them
   ("preserved thinking"). Since 2026-11-09, preserved thinking applies to all API
   accounts: 5.2 thinking blocks work only in the account that produced them, and sending
   one back after editing `system`, `tools`, or an earlier message returns 400 (the
@@ -48,7 +52,10 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   gateways for the new Bearer key header before upgrading.
 - **Prompt caching:** reuse of stable prompt prefixes at a large discount.
 - **Batch API:** asynchronous processing at about half price.
-- **Structured outputs:** JSON responses guaranteed to match a schema.
+- **Structured outputs:** JSON responses constrained to a schema. On models after Claude
+  5.5, structured outputs and strict tools can end with the stop reason
+  `schema_enforcement_failed` (output never matched the schema; 2026-12-21), so callers
+  must handle it.
 - **Serving stack:** since November 2026 the Messages API runs on a Rust rewrite largely
   written by Claude agents, with about 70% less CPU and about 20% lower median time to
   first token (Anthropic's figures; see [coding agents](../tooling/coding-agents.md)).
@@ -120,10 +127,24 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 | Need | Model | Price per 1M tokens (input / output) |
 |---|---|---|
 | Hardest reasoning, long-horizon agents | Claude Fable 5.2 (`claude-fable-5-2`) | $8 / $40 |
-| Default for most demanding work | Claude Opus 5.5 (`claude-opus-5-5`) | $4 / $20 |
-| Everyday coding, agents, high volume | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 |
+| Default for most demanding work | Claude Opus 5.6 (`claude-opus-5-6`) | $4 / $20 |
+| Everyday coding, agents, high volume | Claude Sonnet 5.6 (`claude-sonnet-5-6`) | $2 / $10 |
 | Classification, extraction, routing, high volume | Claude Haiku 5.5 (`claude-haiku-5-5`) | $0.10 / $0.50 (prompts ≤100K tokens); $0.50 / $2.50 above |
 
+- Opus 5.6 and Sonnet 5.6 (2026-12-21) replace Opus 5.5 and Sonnet 5.5 at the same
+  prices ([announcement](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)).
+  Both have 1M context, 128K output, an October 2026 knowledge cutoff, default effort
+  `medium`, and retirement not sooner than 2027-12-21; the 5.5 models stay Active (not
+  before 2027-09-22 / 2027-09-28). Anthropic reports FrontierCode 2.0 57.6% (Opus 5.6)
+  and 52.1% (Sonnet 5.6) versus 47.3% for Opus 5.5 (vendor figures). Opus 5.6 requires
+  30-day retention unless the org is ZDR-eligible; fast mode for Opus 5.6 is on Google
+  Cloud only at launch ($8 / $40), with the Claude Platform "coming soon". Before
+  switching, follow the migration checklists: code that edits system prompts, tools, or
+  earlier messages can break, Sonnet 5.6 rejects disabled thinking, and
+  `schema_enforcement_failed` must be handled
+  ([release notes](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)).
+  Classifiers reroute a small share of biology, cyber, cryptanalysis, and (Opus 5.6
+  only) LLM-pretraining requests to older models.
 - Fable 5.2 (2026-11-09) replaces Fable 5.1 ($10 / $50, still Active) as the top
   general-access model; Mythos 5.2 (`claude-mythos-5-2`) is the same model with fewer
   safeguards, for verified organizations only. Anthropic reports 49.1% on FrontierCode
@@ -133,9 +154,10 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   `computer_toolset_20260801` (the older `computer_20251124` returns 400 except on
   Bedrock), and the prefix check above applies. Every model accepts Fable 5.2 as an
   advisor (advisor tool, beta). Fast mode costs $16 / $80.
-- All four current models have 1M context, 128K output, and a June 2026 knowledge
-  cutoff, Fable 5.2 included (reliable knowledge and training data cutoff both June
-  2026, per the models overview checked 2026-11-11). Haiku 4.5 (200K context, 64K output, $1 / $5) is superseded but still listed
+- All current models have 1M context and 128K output. Fable 5.2 and Haiku 5.5 have a
+  June 2026 knowledge cutoff (models overview checked 2026-11-11); Opus 5.6 and Sonnet
+  5.6 have October 2026 (checked 2026-12-22). The overview now recommends Opus 5.6 for
+  most workloads and Fable 5.2 for the hardest reasoning. Haiku 4.5 (200K context, 64K output, $1 / $5) is superseded but still listed
   as Active, with retirement "not sooner than 2026-10-15". That date has passed, but
   there was still no deprecation notice on 2026-10-22. Anthropic gives at least 60 days'
   notice, and there was still none on 2026-12-01, so it cannot retire before the end of
@@ -218,6 +240,17 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-22:** Opus 5.6 and Sonnet 5.6 launched on 2026-12-21
+  ([source](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md); see How to use
+  it), with `schema_enforcement_failed` and the thinking-titles beta in the platform notes
+  ([source](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)).
+  Claude Code 2.1.354 makes them the defaults
+  ([source](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)). Eligible paid plans
+  get up to 2x usage until 2027-01-03. Anthropic also reported its
+  [14-day "speed limit" pilot](../../sources/2026/12/2026-12-22-anthropic-self-improvement-speed-limit.md):
+  a new internal model ("Model 8") was barred from capabilities research for 14 days
+  after training, cutting that use to 0.3% from about 12% for its predecessor.
+
 - **2026-12-21:** Platform notes for 2026-12-18
   ([source](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)): the MCP
   connector passes tool images to Claude (beta header `mcp-client-2026-11-21`); API,
@@ -275,7 +308,9 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   2026-11-23. With at least 60 days' notice, it cannot retire before 2027-02-05. The page
   gives no reason for the delay. Anyone moving off it should follow the Haiku 5.5
   migration guide: `budget_tokens`, sampling parameters, and assistant prefill can
-  return 400 errors on Haiku 5.5.
+  return 400 errors on Haiku 5.5. Rechecked 2026-12-22 after the 5.6 launch: still Active
+  with the same past date, and no deprecations dated December 2026 (latest is Opus 4.5
+  on 2026-11-23).
 - Text watermark: answered 2026-11-10 (model list in Key concepts; no public text
   detector, detection API in private preview). Still open: when detection opens up, and
   why Opus 4.6 and the 4.5 models are unmarked on cloud partners.
@@ -286,6 +321,10 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
+- [Claude Platform release notes: Opus and Sonnet 5.6, thinking titles beta, schema_enforcement_failed (2026-12-21)](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)
+- [Claude Code release 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
+- [Piloting a speed limit on AI self-improvement](../../sources/2026/12/2026-12-22-anthropic-self-improvement-speed-limit.md)
 - [Claude Platform release notes: MCP tool images beta, TLS P-384, plugin update scanning (2026-12-18)](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)
 - [Introducing Claude Conjectures](../../sources/2026/12/2026-12-18-claude-conjectures.md)
 - [Claude Platform release notes: Rust SDK, Sign in with Claude, OpenTelemetry GA (2026-12-16)](../../sources/2026/12/2026-12-17-claude-rust-sdk-sign-in.md)

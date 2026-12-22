@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -248,12 +248,26 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   Claude Code marketplace, and install `open-artifact@open-artifact`. Or copy the
   `open-artifact` skill folder into any agent's skills folder. It runs locally with no
   account or upload.
+- For terser, action-first agent replies everywhere, try
+  [i-have-adhd](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md) (MIT): one
+  skill with 10 output rules (next action first, numbered steps, no preamble), packaged
+  for Claude Code (`claude plugin marketplace add ayghri/i-have-adhd`, then
+  `claude plugin install i-have-adhd@i-have-adhd`), Codex, Cursor, Gemini CLI, Copilot,
+  and others.
 - Review third-party skills before installing: they can contain instructions and code.
 - To share skills across a team and several agents, pin them in an APM `apm.yml`, commit
   the lockfile, and let Dependabot propose updates you review like any dependency.
 
 ## Current state
 
+- **2026-12-22:** No changes in the Anthropic or OpenAI skills repos since 2026-12-18.
+  From the trends list:
+  [i-have-adhd](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md), an
+  output-style skill (see How to use it); its very high star count for a narrow skill is
+  unverified. Skipped: marketingskills (53 marketing skills, well maintained but heavy
+  on paid partner placements), donewell (promising Claude Code checks plugin, but
+  11 stars and an installer that rewrites global settings), and 3D-tool and
+  commercial-software wrappers.
 - **2026-12-21:** Skills served over MCP are GA in Claude Code 2.1.353 (2026-12-18),
   the first client to drop the beta label (see Skills served by MCP servers). New skill
   pack worth a look:
@@ -302,6 +316,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [i-have-adhd: action-first output skill for coding agents](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Iris: scientific visualization skills for Claude Code and Codex](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md)
 - [project-blueprint: portable skill that plans a project before coding](../../sources/2026/12/2026-12-18-project-blueprint-planning-skill.md)

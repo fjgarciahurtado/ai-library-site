@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 ## Overview
@@ -32,7 +32,12 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   investigating vulnerabilities, reproducing them in authorized test environments, and
   verifying fixes. Access needs Daybreak Red approval; 1.05M context (922K input), 128K
   output; $20 input, $2 cached, $100 output per 1M tokens; Chat Completions and
-  Responses only (see [security](../practices/security.md)). Images 2.6 (2026-11-04) adds
+  Responses only (see [security](../practices/security.md)). Its successor `gpt-6.2-cyber`
+  (2026-12-21) adds binary reverse engineering, again for approved Daybreak Red
+  organisations (also via Amazon Bedrock), with the same limits but at $40 input, $2
+  cached, $200 output per 1M tokens (2x above 272K input; output $300), Responses API
+  only; set `access_programs.cyber: "daybreak_red"`
+  ([source](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)). Images 2.6 (2026-11-04) adds
   `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`, with adjustable complexity, SVG
   output, and animated GIFs; markup-guided editing works on GPT Image 2.5 and 2.6. They
   are also in ChatGPT and Codex.
@@ -130,6 +135,13 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Current state
 
+- **2026-12-22:** [GPT-6.2 Cyber](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
+  (2026-12-21) is OpenAI's most expensive API model so far, for approved Daybreak Red
+  security work; OpenAI reports 82.7% arbitrary code execution on ExploitBench Plus
+  (vendor figure). Daybreak customers also get lower-refusal GPT-6.3 Astra (Red) or
+  GPT-6 Astra and GPT-6.1 Sol (Blue, testing). Wider access is planned "in the new
+  year". The same day OpenAI posted GPT-Ada research and Copilot private-preview items
+  and an "OpenAI Voyager" access programme, with no API details (not added).
 - **2026-12-21:** [GPT-Live-1.2](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)
   (2026-12-18) listens, speaks, and watches live video at once. It is the default voice
   model in ChatGPT paid plans and Codex voice (GPT-Live-1.2 Quip for Free and Go), and
@@ -215,6 +227,7 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 
 ## Sources
 
+- [Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
 - [Introducing GPT-Live-1.2 with full-duplex video](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)
 - [Meet Skydive: ChatGPT operates your Mac in real time](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
 - [Introducing GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
