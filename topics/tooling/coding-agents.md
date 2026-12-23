@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -537,6 +537,16 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-23:** [Skills from MCP servers are GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+  in Claude Code (since 2026-12-18; on for Pro, Max, and Ultra, invoked as
+  `/<server>:<skill>`). Team and Enterprise flip to on by default on 2027-01-21 unless
+  admins set `Skills over MCP` to "Keep disabled" and `disableDirectMcpSkills: true`.
+  [Claude projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
+  (beta, 2026-12-22, Pro/Max/Ultra; switch in Project settings > General). Claude Code
+  2.1.355–2.1.357 were bug-fix-only releases.
+  [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md) adds `--effort`
+  to `codex exec` and `codex review`, more `exec` flags, follows long-running MCP tasks,
+  and makes automatic approval review the default for eligible `workspace-write` sessions.
 - **2026-12-22:** [Claude Code 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
   (2026-12-21) makes Opus 5.6 and Sonnet 5.6 the defaults on most plans (see
   [Claude](../models/claude.md)). Check after upgrading: effort starts at `medium` and
@@ -613,6 +623,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+- [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
+- [OpenAI Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md)
 - [Claude Code release 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Claude Code release 2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)

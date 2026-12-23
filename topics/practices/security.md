@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -281,6 +281,14 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-23:** Google DeepMind reports on a
+  [real-time security oversight agent](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
+  that vets agent actions before they run, now in Antigravity Auto mode and Gemini app
+  code execution: 4x fewer attacks than a purely AI monitor, nearly 3x fewer successful
+  prompt injections, about 99% of live actions uninterrupted (vendor figures).
+  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md) is a
+  skill that audits installed skills for hidden ads and referral links, a supply-chain
+  risk of text-based skills.
 - **2026-12-22:** OpenAI's [GPT-6.2 Cyber](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
   (2026-12-21) claims 82.7% arbitrary code execution on ExploitBench Plus and a smaller
   drop against hardened targets than GPT-6 Cyber (vendor figures, not independently
@@ -323,6 +331,8 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Bringing real-time security oversight to AI agents](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
+- [SkillBlock: find hidden ads and referral links in third-party skills](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)
 - [Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
 - [Claude Platform release notes: API tracing for MCP and more, limited sandboxes (2026-12-15/16)](../../sources/2026/12/2026-12-16-claude-api-tracing-mcp-sandboxes.md)
 - [Claude Code release 2.1.348](../../sources/2026/12/2026-12-16-claude-code-2-1-348.md)

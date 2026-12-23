@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -240,6 +240,13 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Current state
 
+- **2026-12-23:** [Resumable Messages beta](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
+  (2026-12-22, header `resumption-2026-10-08`): a response cut off by `max_tokens`, the
+  server timeout, or `pause_turn` can return a token so the client resumes instead of
+  regenerating. Enterprise usage and cost reports may now carry `null` model/product
+  fields and in-month costs. The official
+  [`claude-api` skill](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
+  now defaults to Opus 5.6.
 - **2026-12-22:** Opus 5.6 and Sonnet 5.6 launched on 2026-12-21
   ([source](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md); see How to use
   it), with `schema_enforcement_failed` and the thinking-titles beta in the platform notes
@@ -321,6 +328,8 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
 
 ## Sources
 
+- [Claude Platform release notes: Resumable Messages beta, usage report nulls, Claude Tag API (2026-12-22)](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
+- [anthropics/skills: claude-api skill updated for Opus and Sonnet 5.6](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
 - [Claude Platform release notes: Opus and Sonnet 5.6, thinking titles beta, schema_enforcement_failed (2026-12-21)](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)
 - [Claude Code release 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)

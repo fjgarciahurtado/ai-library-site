@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -60,6 +60,10 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Current state
 
+- **2026-12-23:** Claude [projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
+  (beta, 2026-12-22): separate long-lived contexts pass decisions or questions, with a
+  per-link permission prompt ("Allow once" / "Always allow"). It is a consumer-facing
+  version of the hand-off pattern between agents that keep their own context.
 - **2026-12-11:** Google's open-source
   [AX (Agent Executor)](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
   (2026-12-10, 0.4.0 developer preview) declares agent tasks in YAML (Workspace,
@@ -98,6 +102,7 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Sources
 
+- [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
 - [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)
 - [ReAct](../../sources/2026/10/2026-10-04-react-reasoning-and-acting.md)

@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -260,6 +260,17 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-23:** Anthropic [updated the `claude-api` skill](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
+  for Opus and Sonnet 5.6 (new Rust, C#, Ruby, Terraform, and async-tools guides);
+  update the `anthropics/skills` marketplace to get it. Skills served by MCP servers
+  [are GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md), with a
+  2027-01-21 default change for Team and Enterprise; `/skill-doctor` shows what each
+  loaded skill costs in context. From the trends list:
+  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md), a skill
+  that audits your other skills for hidden ads and referral links (young; stars
+  unverified). Skipped: blender-anything (clear, but niche and stars far ahead of its
+  14 commits), kestrel (iPhone-control MCP server, honest early alpha, macOS-only niche),
+  agentic-awesome-skills (bulk catalogue), and a lookalike `rea` repo.
 - **2026-12-22:** No changes in the Anthropic or OpenAI skills repos since 2026-12-18.
   From the trends list:
   [i-have-adhd](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md), an
@@ -316,6 +327,9 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [anthropics/skills: claude-api skill updated for Opus and Sonnet 5.6](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
+- [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+- [SkillBlock: find hidden ads and referral links in third-party skills](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)
 - [i-have-adhd: action-first output skill for coding agents](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Iris: scientific visualization skills for Claude Code and Codex](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md)

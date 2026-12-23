@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -65,8 +65,12 @@ the de facto standard, with official SDKs in many languages.
   2026-12-16; [source](../../sources/2026/12/2026-12-17-mcp-apps-github-copilot-app.md)).
 - **Skills over MCP (SEP-2640):** servers can serve [skills](skills.md) as well as
   tools. Claude Code loads them as `server:skill` (beta in 2.1.332, 2026-11-25; GA in
-  [2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md), 2026-12-18), and
-  VS Code 1.148's Agent Host Protocol 1.1.0 can represent them. Microsoft Agent
+  [2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md), 2026-12-18). It is
+  on for Pro, Max, and Ultra; Team and Enterprise turn on by default on 2027-01-21 unless
+  admins set `Skills over MCP` (Organization settings > Connectors) to "Keep disabled"
+  and `disableDirectMcpSkills: true` in managed settings
+  ([changelog](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md); needs
+  2.1.331+, or 2.1.347+ for claude.ai connector skills). VS Code 1.148's Agent Host Protocol 1.1.0 can represent them. Microsoft Agent
   Framework .NET 1.29 uses the MCP skills extension for skill discovery.
 - **Images from tools via the Claude API:** with the beta header
   `mcp-client-2026-11-21`, the API's MCP connector passes images that a remote MCP tool
@@ -281,6 +285,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-23:** Anthropic's [changelog entry for MCP skills GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+  sets a deadline: Team and Enterprise members get MCP skills on by default from
+  2027-01-21 unless admins change two settings (see Key concepts).
+  [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md) now follows
+  long-running MCP tasks to completion with live progress.
 - **2026-12-21:** MCP-served skills are GA in Claude Code 2.1.353 (2026-12-18), and the
   Claude API's MCP connector now passes tool images to Claude (beta header
   `mcp-client-2026-11-21`). In 2.1.353, `mcp_tool` hooks may block when a server
@@ -329,6 +338,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Claude Platform release notes: MCP tool images beta, TLS P-384, plugin update scanning (2026-12-18)](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)
 - [OpenAI Agents SDK (Python) v0.28.0](../../sources/2026/12/2026-12-21-openai-agents-sdk-0-28.md)

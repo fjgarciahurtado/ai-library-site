@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -167,6 +167,11 @@ legacy, costs $1 / $5.
 
 ## Current state
 
+- **2026-12-23:** Claude's [Resumable Messages beta](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
+  avoids paying twice for long outputs cut off at `max_tokens` or a timeout. The same
+  notes warn that Enterprise cost reports now include in-month costs and `null` fields
+  from 2026-11-01: re-request November and December 2026 and replace saved rows (these
+  are not new charges).
 - **2026-12-22:** [Claude Opus 5.6 and Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
   (2026-12-21) keep 5.5 prices, but per-task cost can move: default effort is `medium`,
   and Anthropic puts Sonnet 5.6 at about 10% more than 5.5 at default effort in Claude
@@ -230,6 +235,7 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Claude Platform release notes: Resumable Messages beta, usage report nulls, Claude Tag API (2026-12-22)](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
 - [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)

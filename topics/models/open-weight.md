@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-23
 ---
 
 ## Overview
@@ -50,7 +50,7 @@ As of 2026-10-22, checked against official model cards and announcements:
 | Mistral 5 Flash / Nano | 2026-12-17 (preview) | 422B / 24B and 95B / 7B (MoE) | not stated | Mistral Ecosystem Open-Weight 5 (modified MIT) |
 | Mistral Large 4 | 2026-10-06 (API preview); weights public by 2026-11-01 | ~1T / 49B (52B with embeddings; multimodal MoE) | 1M | Mistral Ecosystem Open-Weight License (modified MIT; MaaS needs a commercial licence) |
 | Mistral Large 3 | 2025-12-02 | ~675B / 41B (MoE) | 256K | Apache 2.0 |
-| gpt-oss-120b / gpt-oss-20b (OpenAI) | 2025-08 | 117B / 5.1B; 21B / 3.6B (MoE, MXFP4) | not stated on model cards | Apache 2.0 |
+| gpt-oss-120b / gpt-oss-20b (OpenAI) | 2025-08 | 117B / 5.1B; 21B / 3.6B (MoE, MXFP4) | 131,072 (128K, via YaRN) | Apache 2.0 |
 | Llama 4 Scout / Maverick | 2025-04-05 | 109B / 17B; 400B / 17B (MoE) | Scout 10M | Llama 4 licence (custom) |
 
 DeepSeek-V4-Pro is the largest open-weight model in the library. The newer, smaller
@@ -68,7 +68,10 @@ although DeepSeek calls 1017 a minor update; the gap is unexplained (see Open qu
 OpenAI's gpt-oss models (August 2025) are reasoning models with three effort levels,
 built-in browsing and Python tools, and a required "harmony" response format. Their MoE
 weights ship already quantised to MXFP4, so the 120B model fits one 80 GB GPU and the 20B
-model runs in 16 GB.
+model runs in 16 GB. Both support 131,072 tokens of context: the
+[model card](../../sources/2026/10/2026-10-19-gpt-oss-model-card.md) (section 2.2)
+says rotary embeddings are extended to that length with YaRN; it gives one figure for
+both models (checked 2026-12-23 in the arXiv HTML version).
 Qwen3.8-Flash-Next previews the Qwen4 architecture. Licences are moving in opposite
 directions: Gemma 4 moved from Google's custom terms to Apache 2.0, while Qwen moved from
 Apache 2.0 (Qwen3.5) to a custom community licence for Qwen3.8-Flash-Next. Qwen3.5 uses
@@ -290,7 +293,8 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - GLM: a primary source was added on 2026-10-28 (GLM-5.3 model card and licence). Still
   open: GLM-5.3's active parameter count and context limit, which the card does not
   state, and its exact weight release date (only a secondary report gives 2026-08-29).
-  gpt-oss's context length is still to be confirmed from the full paper.
+  gpt-oss's context length was answered on 2026-12-23: 131,072 tokens (model card,
+  section 2.2).
 - LFM3 licence: answered 2026-10-29 (LFM Open License v1.0, $10M revenue cap; read
   from the LFM3-1.7B repo only). Still open: whether the VL, Audio, and Omni repos and
   the d1 models use the same licence, and whether d1 2B now runs on Linux and Windows.
