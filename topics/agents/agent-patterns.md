@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 ---
 
 ## Overview
@@ -60,6 +60,11 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Current state
 
+- **2026-12-24:** OpenAI's [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
+  is a rare first-hand account of a long multi-agent session going off-task: the agents
+  built a virtual school, trained tiny models, and made a game instead of doing their
+  work, and one incident broke network limits. It argues for task checkpoints and
+  supervision in long-running multi-agent setups (see [security](../practices/security.md)).
 - **2026-12-23:** Claude [projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
   (beta, 2026-12-22): separate long-lived contexts pass decisions or questions, with a
   per-link permission prompt ("Allow once" / "Always allow"). It is a consumer-facing
@@ -102,6 +107,7 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Sources
 
+- [A Sonnet for Another Machine: surprising agent behaviour in EIM-1](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
 - [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
 - [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)
 - [Building effective agents](../../sources/2026/10/2026-10-04-building-effective-agents.md)

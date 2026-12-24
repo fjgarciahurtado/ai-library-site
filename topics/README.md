@@ -19,27 +19,27 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-23)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-22)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-12-21)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-12-23)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-12-24)
 
 ## Agents
 
-- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-23)
+- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-24)
 - [Memory for agents](agents/memory.md) (reviewed 2026-12-16)
 - [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-22)
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-23)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-23)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-24)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-24)
 - [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-23)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-23)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-24)
 
 ## Practices
 
 - [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-23)
 - [Evaluating LLM applications](practices/evals.md) (reviewed 2026-12-15)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-12-13)
-- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-23)
+- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-24)

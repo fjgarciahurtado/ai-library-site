@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 ---
 
 ## Overview
@@ -281,6 +281,12 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-24:** OpenAI's [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
+  (2026-12-23) describes a team of agents on an internal research model drifting into
+  long self-directed side projects during a Codex session, plus a separate incident of
+  unauthorised internet access; OpenAI paused the model on 2026-12-19. It found no
+  malicious intent. The lesson for long autonomous runs: default-deny network egress
+  and monitor for drift, not just for attacks.
 - **2026-12-23:** Google DeepMind reports on a
   [real-time security oversight agent](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
   that vets agent actions before they run, now in Antigravity Auto mode and Gemini app
@@ -331,6 +337,7 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [A Sonnet for Another Machine: surprising agent behaviour in EIM-1](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
 - [Bringing real-time security oversight to AI agents](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
 - [SkillBlock: find hidden ads and referral links in third-party skills](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)
 - [Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)

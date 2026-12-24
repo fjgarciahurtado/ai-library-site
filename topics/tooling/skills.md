@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 ---
 
 ## Overview
@@ -260,6 +260,14 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-24:** No changes in the Anthropic or OpenAI skills repos or the official
+  plugins since 2026-12-22. From the trends list:
+  [Agentic Awesome Skills](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md),
+  a 3,900+ skill catalog installable one skill at a time with
+  `gh skill install … --agent claude-code --pin v23.2.0`; use it as a search index and
+  check each skill's licence. Skipped: `paperclipai/paperclip` (a company-scale agent
+  control plane, not everyday tooling) and the many two-day-old Windows "app" repos
+  with about 100 stars each, which look like star farming.
 - **2026-12-23:** Anthropic [updated the `claude-api` skill](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
   for Opus and Sonnet 5.6 (new Rust, C#, Ruby, Terraform, and async-tools guides);
   update the `anthropics/skills` marketplace to get it. Skills served by MCP servers
@@ -327,6 +335,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Agentic Awesome Skills: catalog of 3,900+ skills with a gh skill installer](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md)
 - [anthropics/skills: claude-api skill updated for Opus and Sonnet 5.6](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [SkillBlock: find hidden ads and referral links in third-party skills](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)

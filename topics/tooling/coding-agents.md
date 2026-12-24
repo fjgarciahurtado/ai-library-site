@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 ---
 
 ## Overview
@@ -503,6 +503,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   [source](../../sources/2026/12/2026-12-11-copilot-programmatic-tool-calling.md)).
 - To run Claude Code on local models, use `ollama launch claude`. From Ollama 0.40.17 it
   supports deferred tool loading, so MCP tools no longer fill a small model's context.
+  From 0.40.26 (pre-release on 2026-12-24) Ollama also has its own experimental agent,
+  `ollama run -x <model>`, with Ask/Auto/Full permission modes and an auto-mode reviewer
+  model ([source](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)).
   Codex CLI does the same for optional stdio MCP servers since 0.172.0: they start on
   their first tool call.
 - If Claude Code fails behind a proxy or gateway, run `claude doctor` (2.1.331 or later
@@ -537,6 +540,12 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-24:** [Ollama 0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
+  adds a native terminal coding agent: `ollama run -x gemma4` (interactive) or
+  `ollama run -x gemma4 --auto "fix the failing tests"` (headless, reviewer-checked;
+  `--yolo` skips approval). Tools: read, edit, write, shell, and web when signed in.
+  Experimental and pre-release. Claude Code 2.1.358 only widens Windows auto-mode
+  checks of `rm` in Git Bash; Codex 0.181.0 is still in alpha with no notes.
 - **2026-12-23:** [Skills from MCP servers are GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
   in Claude Code (since 2026-12-18; on for Pro, Max, and Ultra, invoked as
   `/<server>:<skill>`). Team and Enterprise flip to on by default on 2027-01-21 unless
@@ -623,6 +632,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
 - [OpenAI Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md)

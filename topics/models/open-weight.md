@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 ---
 
 ## Overview
@@ -214,6 +214,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-24:** [Ollama 0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
+  turns `ollama run -x` into a local coding agent. Its auto-mode reviewer runs on the
+  same local model only if it has at least 128K context allocated, so small-context
+  local setups need a separate `--review-model`. Pre-release.
 - **2026-12-18:** [Mistral 5 Nano and Flash](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
   (preview, 2026-12-17): open-weight MoE models built with NVIDIA, Flash 422B / 24B
   active and Nano 95B / 7B active, under the new Mistral Ecosystem Open-Weight 5 licence
@@ -304,6 +308,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Mistral 5: Nano and Flash (preview)](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
 - [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
 - [Amazon Ergo model card](../../sources/2026/12/2026-12-11-amazon-ergo-model-card.md)
