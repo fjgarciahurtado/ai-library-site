@@ -29,8 +29,8 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-24)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-24)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-25)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-25)
 - [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-23)
 
 ## Frameworks

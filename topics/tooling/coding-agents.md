@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 ## Overview
@@ -346,7 +346,9 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   cloud routines load your claude.ai plugins (2.1.314); since 2.1.318 (2026-11-04) cloud
   sessions can start with no repository. Shared Copilot Automations were still rolling
   out as of 2026-10-28. Copilot for JetBrains has scheduled Automation too (preview,
-  2026-11-30), and its use of the IDE's built-in MCP server is GA (IDEs 2026.1+).
+  2026-11-30), with cron triggers and a stop button for active runs since 2026-12-24
+  ([source](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)),
+  and its use of the IDE's built-in MCP server is GA (IDEs 2026.1+).
 - **Long-lived sessions:** sessions increasingly run on a host rather than in the editor
   window. Claude Code has background sessions and Remote Control (which takes
   `--settings <file>` since 2.1.321); VS Code's Agent Host
@@ -540,6 +542,13 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-25:** [Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)
+  (2026-12-24) adds cron-scheduled Automations (preview), Continue in Chat, answers to
+  MCP elicitation, and "No proxy for" host exclusions. Assisted approvals are now GA
+  there. Remote sessions can be started from other Copilot clients, and "Allow creating
+  new sessions" is on by default, so check it before you turn on remote access. Holiday
+  lull otherwise: no Claude Code release after 2.1.358, Codex is still on 0.181.0
+  alphas, and Gemini CLI has had no release since 2026-12-17.
 - **2026-12-24:** [Ollama 0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
   adds a native terminal coding agent: `ollama run -x gemma4` (interactive) or
   `ollama run -x gemma4 --auto "fix the failing tests"` (headless, reviewer-checked;
@@ -632,6 +641,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Automations cron trigger and more in Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)
 - [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)

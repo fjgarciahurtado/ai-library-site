@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 ## Overview
@@ -260,6 +260,14 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-25:** No changes in the Anthropic or OpenAI skills repos or the official
+  plugins since 2026-12-22. The agentskills spec is unchanged since 2026-11-04 (see
+  Open questions). From the trends list, nothing was added:
+  marketingskills and paperclip were skipped again for the reasons given on 2026-12-22
+  and 2026-12-24. paywall-expert (1,132 stars in one day) and pretrain-index were
+  skipped as unverified star spikes. The repeated two- to three-day-old Windows "app",
+  "CLI", and audio-plugin repos with about 230 stars each look like star farming and
+  possibly malware lures. Do not install them.
 - **2026-12-24:** No changes in the Anthropic or OpenAI skills repos or the official
   plugins since 2026-12-22. From the trends list:
   [Agentic Awesome Skills](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md),
@@ -328,7 +336,11 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   in the repo rather than on the site. The specification page has no security section
   (network access appears only in the optional `compatibility` field) and no spec
   version; the site's nine pages are unchanged. The repo has about 60 open issues and
-  75 open PRs, so proposals are queued but none merged since the donation.
+  75 open PRs, so proposals are queued but none merged since the donation. Rechecked
+  2026-12-25: still no releases or tags, and no commits since 2026-11-04. The
+  specification page still states no spec version and has no security section (only
+  `allowed-tools` is marked experimental). The backlog has grown to about 65 open issues
+  and 88 open PRs. Seven weeks after the AAIF donation, nothing has been merged.
 - Does APM's `apm.yml` format stay Microsoft's, or move toward a shared packaging
   standard for skills? No other agent vendor has said it will read `apm.yml` (as of
   2026-11-04).
