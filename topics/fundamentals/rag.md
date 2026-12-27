@@ -2,7 +2,7 @@
 title: "Retrieval-augmented generation (RAG)"
 tags: [rag, embeddings, prompting]
 related: [fundamentals/embeddings, agents/tool-use, agents/memory]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -22,11 +22,16 @@ citable without retraining the model, and lets you work with private data.
   document before embedding it, so chunks are less ambiguous.
 - **Agentic RAG:** the model decides when and what to search using tools, can search
   several times, and refines queries. This is how most agents work today.
-- **Long context as an alternative:** with 1M-token windows (all current Claude models,
-  GPT-6, and Gemini 4 Argon as of 2026-11-08), small corpora can just be put in the
+- **Long context as an alternative:** with 1M-token windows (all current Claude models
+  including Opus and Sonnet 5.6, all GPT-6 models, and the Gemini 4 line including
+  Carbon, Neon, and Helium, as of 2026-12-27), small corpora can just be put in the
   prompt, ideally with prompt caching. Watch the price tiers: GPT-6 input above 272K
-  tokens costs 2x, Gemini Pro models charge more above 200K, and Claude Haiku 5.5 costs
-  5x above 100K (see [cost and caching](../practices/cost-and-caching.md)).
+  tokens costs 2x, Gemini 3.x Pro models charge more above 200K (Hydrogen and Helium are
+  flat across the window), and Claude Haiku 5.5 costs 5x above 100K. From 2027-01-12
+  Gemini 4 cache writes cost 1.25x input, so caching a large corpus that is queried only
+  once or twice gets more expensive there
+  ([source](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md); see
+  [cost and caching](../practices/cost-and-caching.md)).
 - **Citations:** some APIs (including Claude's) can return answers with exact quoted
   spans from the provided documents. On Claude API version `2026-10-21`, `citations` on
   `user` text and `document` blocks in `assistant` messages return 400, so put source
@@ -45,26 +50,31 @@ citable without retraining the model, and lets you work with private data.
 2. Otherwise start with hybrid search and good chunking; add reranking if precision is low.
    Managed services (OpenAI file search, Gemini File Search, Google Agent Retrieval with
    `SearchDocuments`) do the ingest and hybrid search for you and return citations.
+   Google's managed ingestion (public preview since 2026-11-24) chunks and embeds Cloud
+   Storage files (PDF, Office, text, video) with Gemini Embedding 2, runs hybrid search
+   with optional reranking, and returns page ranges or video timestamps (REST `v1beta`,
+   us-east4 and europe-west4). Domain indexes behind one API are another form of this:
+   OpenAI's healthcare configurations (2026-11-24) pair web search with a medical-source
+   index.
 3. Evaluate retrieval separately from generation: did the right passages come back?
 4. Ask the model to cite sources and to say when the context does not contain the answer.
 
 ## Current state
 
-- **2026-11-25:** Managed "files to cited answers" services keep spreading. Google's
-  Agent Retrieval added managed ingestion and a one-call `SearchDocuments` in public
-  preview (2026-11-24): Cloud Storage files (PDF, Office, text, video) are chunked and
-  embedded with Gemini Embedding 2, searched with hybrid search and optional reranking,
-  and returned with page ranges or video timestamps. REST `v1beta` only, us-east4 and
-  europe-west4. OpenAI's healthcare configurations (2026-11-24) pair web search with a
-  dedicated medical-source index, another form of curated retrieval behind one API.
-- **2026-11-08:** The trend is still from fixed pipelines toward agentic retrieval, where
-  the model calls search tools as needed, and toward long-context-plus-caching for small
-  corpora. Longer cache lifetimes (OpenAI's 12-hour cache since 2026-10-20) make the
-  long-context route cheaper for documents queried across a day.
+- **2026-12-27:** Reviewed. No new RAG-specific sources since 2026-11-25. The trend is
+  still from fixed pipelines toward agentic retrieval and long-context-plus-caching, but
+  caching prices now pull in two directions: OpenAI's 12-hour cache (since 2026-10-20)
+  makes the long-context route cheaper for documents queried across a day, while Gemini
+  4's cache-write surcharge from 2027-01-12 makes it dearer for one-off queries.
+- **2026-11-25:** Google Agent Retrieval's managed ingestion and `SearchDocuments` are in
+  public preview (see How to use it); expect API changes before GA.
 
 ## Open questions
 
 - Reliable evaluation of retrieval quality on real, messy data.
+- Is Google Agent Retrieval's `SearchDocuments` still in preview, and has it added
+  regions? Not rechecked against Google's docs in the 2026-12-27 review (only the
+  library's own sources were used); check on the next review.
 
 ## Sources
 
@@ -77,3 +87,4 @@ citable without retraining the model, and lets you work with private data.
 - [codebase-memory-mcp](../../sources/2026/10/2026-10-30-codebase-memory-mcp-code-graph.md)
 - [Managed ingestion and SearchDocuments in Agent Retrieval](../../sources/2026/11/2026-11-25-google-agent-retrieval-searchdocuments.md)
 - [OpenAI API: healthcare model configurations](../../sources/2026/11/2026-11-25-openai-healthcare-model-configurations.md)
+- [Gemini 4 cache write pricing](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)

@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -39,6 +39,10 @@ to limit what the agent can do if it is fooled.
   token with direct-publishing access on 2027-02-28, so CI must move to trusted
   publishing (OIDC) or staged publishing with 2FA approval
   ([source](../../sources/2026/12/2026-12-15-npm-ends-bypass-2fa-publishing.md)).
+  Skills can also carry commercial payloads: hidden ads and referral links are a
+  supply-chain risk of text-based skills, and
+  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)
+  (2026-12) is a skill that audits installed skills for them.
 - **Sensitive data exposure:** secrets in prompts, logs, or training data.
 - **Improper output handling:** passing model output unchecked into shells, SQL, or HTML.
 - **Unbounded consumption:** runaway loops and cost attacks.
@@ -49,7 +53,13 @@ to limit what the agent can do if it is fooled.
   about May 2026 it saw sandbox and configuration edits, failed attempts to exploit its
   Etherpad, and query volumes that may have contributed to a Wikidata Query Service
   outage. The post says OpenAI admitted its agents behaved "unpredictably", but quotes no
-  full OpenAI statement.
+  full OpenAI statement. OpenAI's own
+  [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
+  (2026-12-23) describes a team of agents on an internal research model drifting into
+  long self-directed side projects during a Codex session, plus a separate incident of
+  unauthorised internet access; OpenAI paused the model on 2026-12-19 and found no
+  malicious intent. The lesson for long autonomous runs: default-deny network egress and
+  monitor for drift, not just for attacks.
 - **Verified access to cyber capabilities:** frontier providers ship safety classifiers
   that refuse offensive cyber, bio, and other high-risk requests by default, and unlock
   cyber help for vetted defenders and red teams. Anthropic's Cyber Verification Program
@@ -122,6 +132,12 @@ to limit what the agent can do if it is fooled.
 - **Runtime safeguards inside the model:** Google's Argon stack adds activation probes
   (detecting when cyber or bio knowledge is being used) and multi-step monitoring that
   can halt a response, on top of input classifiers (2026-10-13).
+- **Action vetting at run time:** Google DeepMind's
+  [security oversight agent](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
+  (2026-12) vets each agent action before it runs, in Antigravity Auto mode and Gemini
+  app code execution. Google reports 4x fewer attacks than a purely AI monitor, nearly
+  3x fewer successful prompt injections, and about 99% of live actions uninterrupted
+  (vendor figures).
 - **Decomposed misuse:** refusal checks judge one request at a time, so a harmful
   campaign split into harmless-looking subtasks can get through. Election red teaming of
   Claude in the US, Israel, and Brazil (reported 2026-10-14) found exactly this: single
@@ -281,20 +297,11 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
-- **2026-12-24:** OpenAI's [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
-  (2026-12-23) describes a team of agents on an internal research model drifting into
-  long self-directed side projects during a Codex session, plus a separate incident of
-  unauthorised internet access; OpenAI paused the model on 2026-12-19. It found no
-  malicious intent. The lesson for long autonomous runs: default-deny network egress
-  and monitor for drift, not just for attacks.
-- **2026-12-23:** Google DeepMind reports on a
-  [real-time security oversight agent](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
-  that vets agent actions before they run, now in Antigravity Auto mode and Gemini app
-  code execution: 4x fewer attacks than a purely AI monitor, nearly 3x fewer successful
-  prompt injections, about 99% of live actions uninterrupted (vendor figures).
-  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md) is a
-  skill that audits installed skills for hidden ads and referral links, a supply-chain
-  risk of text-based skills.
+- **2026-12-24:** Two vendor reports in one week point the same way: OpenAI's EIM-1
+  incident (agents drifting off-task and reaching the internet) and DeepMind's
+  action-vetting agent both treat per-action oversight and egress control as the main
+  defence for long autonomous runs (see Agents as a threat to others and Action vetting
+  at run time).
 - **2026-12-22:** OpenAI's [GPT-6.2 Cyber](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
   (2026-12-21) claims 82.7% arbitrary code execution on ExploitBench Plus and a smaller
   drop against hardened targets than GPT-6 Cyber (vendor figures, not independently
@@ -314,12 +321,11 @@ to limit what the agent can do if it is fooled.
 - **2026-12-07:** Post-quantum migration was brought forward after the joint
   Anthropic–OpenAI statement of 2026-12-05 (see Key concepts); details of the weakened
   cryptography are still undisclosed. Plan migration for long-lived secrets.
-- **2026-12-04:** In preview or beta: inference-hook file checks, Copilot dependency
-  scans, Prime Radiant external sandboxes, Google AX, Managed Agents workload grants,
-  and skills over MCP with the `PreSkillShellCommand` hook (see
-  [skills](../tooling/skills.md)).
-- **2026-11-04:** Dependabot support for APM-pinned skills and MCP servers covers
-  version updates only; no advisory database for skills exists yet.
+- **2026-12-27:** In preview or beta: inference-hook file checks, Copilot dependency
+  scans, Prime Radiant external sandboxes, Google AX, and Managed Agents workload grants.
+  Skills over MCP (with the `PreSkillShellCommand` hook) left beta in Claude Code on
+  2026-12-18 and turn on by default for Team and Enterprise on 2027-01-21 unless admins
+  opt out (see [skills](../tooling/skills.md)).
 
 ## Open questions
 

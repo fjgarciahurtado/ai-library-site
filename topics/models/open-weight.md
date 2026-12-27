@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -29,6 +29,18 @@ data and code are usually not released, and licences range from fully permissive
 - Expect frontier closed models to remain ahead on the hardest agentic tasks; test on
   your own workload.
 - Quantised 4-bit versions trade a little quality for large memory savings.
+- For a local coding agent, Ollama's `ollama run -x <model>`
+  ([0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md),
+  pre-release) reads, edits, and runs code with local or cloud models. Its auto-mode
+  reviewer runs on the same local model only if that model has at least 128K context
+  allocated, so small-context setups need a separate `--review-model` (see
+  [coding agents](../tooling/coding-agents.md)).
+- For serving, check runtime requirements before upgrading: vLLM 0.35.0 (2026-12-08)
+  moved its default images to CUDA 13.2.1, ROCm 10.1, and Python 3.14. It added Kimi
+  K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2 Small (594B total,
+  17B active, 1M context) and Mini, NVIDIA Nemotron Labs Diffusion 3B/8B, and Liquid AI
+  LFM3-Omni (licences not checked here). Google's LiteRT has desktop accelerators for
+  Gemma 4 (TensorRT RTX, Apple Core AI, OpenVINO) since 2026-12-17.
 
 ## Main families
 
@@ -214,44 +226,21 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
-- **2026-12-24:** [Ollama 0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
-  turns `ollama run -x` into a local coding agent. Its auto-mode reviewer runs on the
-  same local model only if it has at least 128K context allocated, so small-context
-  local setups need a separate `--review-model`. Pre-release.
 - **2026-12-18:** [Mistral 5 Nano and Flash](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
-  (preview, 2026-12-17): open-weight MoE models built with NVIDIA, Flash 422B / 24B
-  active and Nano 95B / 7B active, under the new Mistral Ecosystem Open-Weight 5 licence
-  (modified MIT). API prices per 1M tokens: Flash $0.21 / $0.60, Nano $0.105 / $0.30.
-  Whether the weights are already downloadable was not checked. New in
+  are in preview (2026-12-17; see the table). API prices per 1M tokens: Flash $0.21 /
+  $0.60, Nano $0.105 / $0.30. Whether the weights are already downloadable was not
+  checked. New local models in
   [Ollama 0.40.23–0.40.24](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md):
   Ai2's MolmoWeb2 browser agents (2B–27B), Cloudflare's Clef 2, Nemotron 3.5 Decision
-  8B, and d3.1-nano (2.2B); licences not checked. Google's LiteRT added desktop
-  accelerators for Gemma 4 (TensorRT RTX, Apple Core AI, OpenVINO) on 2026-12-17
-  (Google-reported 1.4–1.6x faster than llama.cpp on an RTX 5080; no source note).
-- **2026-12-11:** Amazon Ergo (released 2026-12-01, added late) is the first open-weight
-  model from Amazon: 1.1T total / 55B active, permissive commercial licence, $1 / $3 on
-  Bedrock (see Main families). It is far too large for local hardware.
-- **2026-12-10:** Moonshot's API docs (now at platform.kimi.ai) confirm Kimi K3.1 Pro's
-  1M context, flat pricing with 60% batch rates, and K2 retirement by end of December
-  2026; the `Kimi-K3` Hugging Face repo is the original K3 base release (see Main
-  families).
-- **2026-12-09:** vLLM 0.35.0 (2026-12-08) can serve Kimi K3.1 Pro, Tencent HY4 and HY4
-  Flash, Thinking Machines Inkling 2 Small (594B total, 17B active, 1M context) and
-  Inkling 2 Mini, NVIDIA Nemotron Labs Diffusion 3B/8B, and Liquid AI LFM3-Omni. Its
-  default images move to CUDA 13.2.1, ROCm 10.1, and Python 3.14, so check drivers
-  before upgrading. Licences of the newly supported models are not checked here.
+  8B, and d3.1-nano (2.2B); licences not checked.
+- **2026-12-10:** Moonshot says Kimi K2-series models retire by the end of December
+  2026 (see Main families).
 - **2026-12-04:** GLM-5.4 still has no open weights (none on Hugging Face), but it now
   has API access outside Z.ai through Mistral Cloud (2026-12-02); Mistral's post names
   no licence (see GLM above).
 - **2026-12-04:** New local models in Ollama 0.40.20 and 0.40.21: MedGemma 2, Molmo 3,
   and Qwen4-35B-A3B. Model cards for MedGemma 2 and Qwen4-35B-A3B are not yet in the
   library, so their licences and sizes are unchecked here.
-- **2026-12-01:** Mistral's open releases are mixed: Mistral Multimodal Embed has Apache
-  2.0 weights, while Voxtral 3 weights are still not public and Large 4 uses a
-  restrictive licence (see Open questions).
-- **2026-11-25:** Licences keep adding carve-outs: Qwen Community 1.0 needs a separate
-  licence for model-as-a-service and coding or office assistant businesses, wider than
-  Mistral Large 4's or Kimi K3.1 Pro's, which target API hosting only (see the table).
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -122,9 +122,8 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
-- **2026-12-22:** Claude Opus 5.6 and Sonnet 5.6 (2026-12-21) introduce the
-  `schema_enforcement_failed` stop reason for strict tools and structured outputs; add a
-  handler before switching models (see Strict mode).
+- **2026-12-22:** Moving to Claude Opus or Sonnet 5.6? Add a handler for the new
+  `schema_enforcement_failed` stop reason first (see Strict mode).
 - **2026-12-17:** Computer use is moving fast and mostly in preview or early release:
   Copilot cloud sessions, Skydive (no API), localdive, droidpod, and MolmoWeb2 on Ollama
   0.40.24 (pre-release) all arrived in one week (see Hosted computer use).

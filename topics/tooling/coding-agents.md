@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -31,7 +31,37 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   (2026-11-30) adds Foundry and Azure OpenAI models with a thinking-effort setting and no
   longer supports JetBrains 2025.2. Google's Antigravity agents also run in Eclipse
   through an extension on the Eclipse Marketplace (December 2026; Ctrl+Alt+K or
-  Cmd+Option+E opens the panel).
+  Cmd+Option+E opens the panel). Copilot in Xcode is
+  [GA in Xcode 27.3](../../sources/2026/12/2026-12-17-copilot-xcode-ga.md) since
+  2026-12-16. Codex 0.178.0 (2026-12-16) defaults new chats to GPT-6.3 Astra
+  ([source](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)), and Claude Code
+  [2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md) (2026-12-21) makes
+  Opus 5.6 and Sonnet 5.6 the defaults on most plans (Enterprise orgs stay on Opus 5.5
+  until an admin enables 5.6; Copilot offers both 5.6 models too). Ollama has its own
+  terminal agent since
+  [0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
+  (pre-release, experimental): `ollama run -x gemma4` interactively, or
+  `ollama run -x gemma4 --auto "fix the failing tests"` headless with a reviewer model
+  (`--yolo` skips approval); tools are read, edit, write, shell, and web when signed in.
+- **Upgrade checks (December 2026):** after Claude Code
+  [2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md) (2026-12-18), a
+  proxy that uses `ANTHROPIC_AUTH_TOKEN` with a custom `ANTHROPIC_BASE_URL` gets
+  `x-api-key` only if `ANTHROPIC_API_KEY`, `apiKeyHelper`, or a custom header sets it
+  (fix 401s that way), and user-level `disableAllHooks` and `disableSkillShellExecution`
+  override project settings. It also added `ctrl+x d` (deny a blocked site or command and
+  move on) and `earlier_results` in `claude -p --output-format json`. After 2.1.354,
+  effort starts at `medium` (Shift+Up/Down changes it) and saved effort and auto-compact
+  settings do not carry over; Sonnet 5.6 errors if `CLAUDE_CODE_EXTRA_BODY` disables
+  thinking; the default Opus needs data retention unless your org has ZDR for it (pin
+  with `ANTHROPIC_DEFAULT_OPUS_MODEL`). 2.1.354 also added `sandbox.filesystem.ask`,
+  file transfer with connectors, an 8,000-character `/goal`, and corrected `/usage`
+  totals (they were 2–3x too high). Auto mode and permissions tightened again in 2.1.346
+  and 2.1.347, so re-test unattended setups after each update.
+- **Codex in scripts:** [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md)
+  (2026-12-22) adds `--effort` to `codex exec` and `codex review`, more `exec` flags, and
+  follow-through on long-running MCP tasks. Automatic approval review is now the default
+  for eligible `workspace-write` sessions. Codex 0.178.0 added `/goal`, `/persistent`
+  (persistent reasoning), and spend warnings in `/status`.
 - **Switching tools:** Codex's `/import` copies a Claude Code or Cursor setup
   (instructions, skills, hooks, MCP servers, subagents, memories) into Codex; in the CLI
   it is a one-time copy (Codex docs, read 2026-11-05; see [memory](../agents/memory.md)).
@@ -348,7 +378,13 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
   out as of 2026-10-28. Copilot for JetBrains has scheduled Automation too (preview,
   2026-11-30), with cron triggers and a stop button for active runs since 2026-12-24
   ([source](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)),
-  and its use of the IDE's built-in MCP server is GA (IDEs 2026.1+).
+  and its use of the IDE's built-in MCP server is GA (IDEs 2026.1+). The same release
+  adds Continue in Chat, answers to MCP elicitation forms, and "No proxy for" host
+  exclusions, and makes assisted approvals GA. VS Code 1.151 previews background
+  automations (`chat.automations.runInBackground`;
+  [source](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)), and
+  [Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
+  can use a browser and desktop apps to check their own work.
 - **Long-lived sessions:** sessions increasingly run on a host rather than in the editor
   window. Claude Code has background sessions and Remote Control (which takes
   `--settings <file>` since 2.1.321); VS Code's Agent Host
@@ -542,81 +578,30 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
-- **2026-12-25:** [Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)
-  (2026-12-24) adds cron-scheduled Automations (preview), Continue in Chat, answers to
-  MCP elicitation, and "No proxy for" host exclusions. Assisted approvals are now GA
-  there. Remote sessions can be started from other Copilot clients, and "Allow creating
-  new sessions" is on by default, so check it before you turn on remote access. Holiday
-  lull otherwise: no Claude Code release after 2.1.358, Codex is still on 0.181.0
-  alphas, and Gemini CLI has had no release since 2026-12-17.
-- **2026-12-24:** [Ollama 0.40.26-rc1](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
-  adds a native terminal coding agent: `ollama run -x gemma4` (interactive) or
-  `ollama run -x gemma4 --auto "fix the failing tests"` (headless, reviewer-checked;
-  `--yolo` skips approval). Tools: read, edit, write, shell, and web when signed in.
-  Experimental and pre-release. Claude Code 2.1.358 only widens Windows auto-mode
-  checks of `rm` in Git Bash; Codex 0.181.0 is still in alpha with no notes.
-- **2026-12-23:** [Skills from MCP servers are GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
-  in Claude Code (since 2026-12-18; on for Pro, Max, and Ultra, invoked as
-  `/<server>:<skill>`). Team and Enterprise flip to on by default on 2027-01-21 unless
-  admins set `Skills over MCP` to "Keep disabled" and `disableDirectMcpSkills: true`.
-  [Claude projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
-  (beta, 2026-12-22, Pro/Max/Ultra; switch in Project settings > General). Claude Code
-  2.1.355–2.1.357 were bug-fix-only releases.
-  [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md) adds `--effort`
-  to `codex exec` and `codex review`, more `exec` flags, follows long-running MCP tasks,
-  and makes automatic approval review the default for eligible `workspace-write` sessions.
-- **2026-12-22:** [Claude Code 2.1.354](../../sources/2026/12/2026-12-22-claude-code-2-1-354.md)
-  (2026-12-21) makes Opus 5.6 and Sonnet 5.6 the defaults on most plans (see
-  [Claude](../models/claude.md)). Check after upgrading: effort starts at `medium` and
-  saved effort and auto-compact settings do not carry over (Shift+Up/Down now changes
-  effort); Sonnet 5.6 errors if `CLAUDE_CODE_EXTRA_BODY` disables thinking; the default
-  Opus needs data retention unless your org has ZDR for it (pin with
-  `ANTHROPIC_DEFAULT_OPUS_MODEL`); Enterprise orgs stay on Opus 5.5 until an admin
-  enables 5.6. Also new: `sandbox.filesystem.ask`, file transfer with connectors, an
-  8,000-character `/goal`, horizontal scrolling in fullscreen, and corrected `/usage`
-  totals (were 2–3x too high). Copilot also offers both 5.6 models (Opus 5.6 needs an
-  admin policy outside ZDR orgs; GitHub changelog, 2026-12-21, no note added).
-- **2026-12-21:** [Claude Code 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
-  (2026-12-18) makes MCP-served skills GA, adds `ctrl+x d` (deny a blocked site or
-  command and move on), `earlier_results` in `claude -p --output-format json`, and
-  Opus 4.1 retirement warnings (Bedrock retires it on 2027-01-08). Check after
-  upgrading: behind a proxy using `ANTHROPIC_AUTH_TOKEN` with a custom
-  `ANTHROPIC_BASE_URL`, `x-api-key` is only sent if `ANTHROPIC_API_KEY`, `apiKeyHelper`,
-  or a custom header sets it (fix 401s that way); user-level `disableAllHooks` and
-  `disableSkillShellExecution` now override project settings. Pydantic AI 2.83 can now
-  drive Claude Code as a model backend (`claude-agent:` prefix; see
-  [frameworks](../frameworks/landscape.md)). Codex shipped only 0.180.0 alphas without
-  notes over the weekend.
-- **2026-12-18:** Week to 2026-12-18: Claude Code 2.1.346 to
-  [2.1.352](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md), Codex 0.178.0 and
-  0.179.0, Gemini CLI 0.74.0–0.74.1, and VS Code 1.151 shipped; their durable changes are
-  folded into the sections above. Auto mode and permissions tightened again (2.1.346,
-  2.1.347): re-test unattended setups after each update, since the built-in client-side
-  check is still ending on a date not yet given.
-- **2026-12-17:** Behind a TLS proxy or custom CA, some Claude Code requests now go to
-  `/v1/messages/` paths, for all paid plans from 2027-01-05; update proxy allow rules
-  ([source](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)).
-- **2026-12-16:** [Codex 0.178.0](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)
-  defaults new chats to GPT-6.3 Astra and adds `/goal`, `/persistent` (persistent
-  reasoning), and spend warnings in `/status`.
-  [VS Code 1.151](../../sources/2026/12/2026-12-16-vscode-1-151-agent-features.md)
-  previews background automations (`chat.automations.runInBackground`).
-  [Copilot cloud sessions](../../sources/2026/12/2026-12-16-copilot-computer-use-cloud.md)
-  can use a browser and desktop apps to check their own work.
-- **2026-12-15:** OpenAI's
-  [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md) brings
-  real-time Mac control to the ChatGPT app, with no API yet (see
-  [tool use](../agents/tool-use.md)). Copilot is
-  [GA in Xcode 27.3](../../sources/2026/12/2026-12-17-copilot-xcode-ga.md) since
-  2026-12-16.
-- **2026-12-11:** Still in preview or experimental: Copilot programmatic tool calling,
+- **2026-12-27:** Dates to act on: Copilot code review switches to organization billing
+  by default on 2026-12-30 (see Reviewing agent-written code); behind a TLS proxy or
+  custom CA, some Claude Code requests go to `/v1/messages/` paths for all paid plans
+  from 2027-01-05, so update proxy allow rules
+  ([source](../../sources/2026/12/2026-12-18-claude-code-2-1-352.md)); Bedrock retires
+  Opus 4.1 on 2027-01-08; and Team and Enterprise get
+  [skills from MCP servers](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+  on by default on 2027-01-21 unless admins set `Skills over MCP` to "Keep disabled"
+  and `disableDirectMcpSkills: true`. Claude Code's client-side auto mode check still
+  has no announced end date.
+- **2026-12-25:** Holiday lull: no Claude Code release after 2.1.358 (Windows `rm`
+  checks only), Codex is still on 0.181.0 alphas, and Gemini CLI has had no release
+  since 2026-12-17. In Copilot for JetBrains, "Allow creating new sessions" for remote
+  sessions is on by default; check it before you turn on remote access.
+- **2026-12-23:** [Claude projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
+  (beta, 2026-12-22, Pro/Max/Ultra; switch in Project settings > General).
+- **2026-12-27:** Still in preview or experimental: Copilot programmatic tool calling,
   Copilot code review dependency scans (extra AI credits), Copilot for JetBrains
-  Automation, Copilot connectors, browser use, and issue boards, `gh event listen`
+  Automations, Copilot connectors, browser use, and issue boards, `gh event listen`
   (needs Event Streams access), VS Code 1.149 AI secret detection, VS Code 1.148
-  sandbox-profile isolation and session inbox, skills served by MCP servers (Claude Code
-  beta), and Code Mode.
-- **2026-11-26:** Copilot code review switches to organization billing by default on
-  2026-12-30 (see Reviewing agent-written code).
+  sandbox-profile isolation and session inbox, VS Code background automations, Ollama's
+  `-x` agent, and Code Mode. OpenAI's
+  [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md) Mac
+  control is in the ChatGPT app only, with no API (see [tool use](../agents/tool-use.md)).
 
 ## Open questions
 

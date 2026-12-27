@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -47,8 +47,13 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   (2026-12-18); nothing needs enabling beyond connecting the server. VS Code 1.148
   (2026-11-25) lets extensions show them too, and Microsoft Agent Framework .NET 1.29
   (2026-12-07) replaced its archive-based skill discovery with the MCP skills extension
-  ([source](../../sources/2026/12/2026-12-21-microsoft-agent-framework-dotnet-1-29.md)). The `PreSkillShellCommand` hook (2.1.332) fires
-  before a skill runs a shell command, a control point for third-party skills.
+  ([source](../../sources/2026/12/2026-12-21-microsoft-agent-framework-dotnet-1-29.md)).
+  Anthropic's [GA announcement](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
+  (2026-12-22) names them `/<server>:<skill>`, turns them on for Pro, Max, and Ultra, and
+  changes the Team and Enterprise default on 2027-01-21: admins who want them off must
+  set `Skills over MCP` and `disableDirectMcpSkills` before then. `/skill-doctor` shows
+  what each loaded skill costs in context. The `PreSkillShellCommand` hook (2.1.332)
+  fires before a skill runs a shell command, a control point for third-party skills.
 - **Skills in unattended runs:** since Claude Code 2.1.325 (2026-11-13) scheduled tasks
   and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add
   `Skill(name)` to `permissions.allow` for unattended use.
@@ -221,7 +226,20 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   compiles persona browser tests to Playwright; [Icon Design](../../sources/2026/12/2026-12-15-icon-design-skill.md)
   is one icon skill for Claude Code, Codex, and Cursor (star count unverified); and
   quantum-safe migrates code to post-quantum crypto (see
-  [security](../practices/security.md)).
+  [security](../practices/security.md));
+  [Iris](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md) has 17
+  scientific-figure skills for Claude Code and Codex (`/plugin marketplace add
+  JLSteenwyk/iris`, then `/plugin install iris@iris`; young, single author);
+  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md) audits
+  your other skills for hidden ads and referral links (young; stars unverified); and
+  [Agentic Awesome Skills](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md)
+  is a 3,900+ skill catalog installable one skill at a time with
+  `gh skill install … --agent claude-code --pin v23.2.0` (use it as a search index and
+  check each skill's licence).
+- **Vendor skill updates:** Anthropic
+  [updated the `claude-api` skill](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
+  on 2026-12-22 for Opus and Sonnet 5.6, with new Rust, C#, Ruby, Terraform, and
+  async-tools guides; update the `anthropics/skills` marketplace to get it.
 
 ## How to use it
 
@@ -260,66 +278,17 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
-- **2026-12-25:** No changes in the Anthropic or OpenAI skills repos or the official
-  plugins since 2026-12-22. The agentskills spec is unchanged since 2026-11-04 (see
-  Open questions). From the trends list, nothing was added:
-  marketingskills and paperclip were skipped again for the reasons given on 2026-12-22
-  and 2026-12-24. paywall-expert (1,132 stars in one day) and pretrain-index were
-  skipped as unverified star spikes. The repeated two- to three-day-old Windows "app",
-  "CLI", and audio-plugin repos with about 230 stars each look like star farming and
-  possibly malware lures. Do not install them.
-- **2026-12-24:** No changes in the Anthropic or OpenAI skills repos or the official
-  plugins since 2026-12-22. From the trends list:
-  [Agentic Awesome Skills](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md),
-  a 3,900+ skill catalog installable one skill at a time with
-  `gh skill install … --agent claude-code --pin v23.2.0`; use it as a search index and
-  check each skill's licence. Skipped: `paperclipai/paperclip` (a company-scale agent
-  control plane, not everyday tooling) and the many two-day-old Windows "app" repos
-  with about 100 stars each, which look like star farming.
-- **2026-12-23:** Anthropic [updated the `claude-api` skill](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
-  for Opus and Sonnet 5.6 (new Rust, C#, Ruby, Terraform, and async-tools guides);
-  update the `anthropics/skills` marketplace to get it. Skills served by MCP servers
-  [are GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md), with a
-  2027-01-21 default change for Team and Enterprise; `/skill-doctor` shows what each
-  loaded skill costs in context. From the trends list:
-  [SkillBlock](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md), a skill
-  that audits your other skills for hidden ads and referral links (young; stars
-  unverified). Skipped: blender-anything (clear, but niche and stars far ahead of its
-  14 commits), kestrel (iPhone-control MCP server, honest early alpha, macOS-only niche),
-  agentic-awesome-skills (bulk catalogue), and a lookalike `rea` repo.
-- **2026-12-22:** No changes in the Anthropic or OpenAI skills repos since 2026-12-18.
-  From the trends list:
-  [i-have-adhd](../../sources/2026/12/2026-12-22-i-have-adhd-output-skill.md), an
-  output-style skill (see How to use it); its very high star count for a narrow skill is
-  unverified. Skipped: marketingskills (53 marketing skills, well maintained but heavy
-  on paid partner placements), donewell (promising Claude Code checks plugin, but
-  11 stars and an installer that rewrites global settings), and 3D-tool and
-  commercial-software wrappers.
-- **2026-12-21:** Skills served over MCP are GA in Claude Code 2.1.353 (2026-12-18),
-  the first client to drop the beta label (see Skills served by MCP servers). New skill
-  pack worth a look:
-  [Iris](../../sources/2026/12/2026-12-21-iris-scientific-visualization-skills.md), 17
-  scientific-figure skills for Claude Code and Codex (`/plugin marketplace add
-  JLSteenwyk/iris`, then `/plugin install iris@iris`); young, single author. Skipped
-  from the trends list: repos that only wrap commercial desktop software or are demos.
-- **2026-12-18:** Skills are becoming portable across a user's environments: Copilot
-  syncs personal skills to cloud sessions, and Claude Enterprise admins can push
-  required plugins from CI through the now-GA Plugins API (see Discovery in Copilot and
-  Plugins). The agentskills spec still has no versioned release or security guidance
-  (see Open questions).
-- **2026-12-04:** Large, fast-moving packs dominate new skill releases: gstack (about
-  143k stars, daily releases), HyperFrames (about 93k, near-daily), and last30days
-  (about 78k) were all added this week (see Key concepts). Young repos skipped as too
-  thin to recommend yet: inkworks-skill, generate-icons, SeniorMode, and unprompted.
-- **2026-12-14:** Skills served over MCP (SEP-2640) work in two clients, Claude Code
-  (beta since 2.1.332, GA since 2.1.353; on Bedrock, Vertex, and Foundry since 2.1.347)
-  and VS Code 1.148 (see Skills served by MCP servers).
-- **2026-11-24:** Packaging one repo as a skill, a plugin, and sometimes an MCP server
-  for several agents is becoming the norm: diagram-design (about 70,400 stars on
-  2026-11-23) ships for Claude Code, Codex, Copilot, Droid, and Pi, and open-artifact
-  (about 460 stars in its first week) for Claude Code, Codex, Cursor, Copilot, and
-  Antigravity.
-- **2026-11-18:** Copilot Evals for skills is a public preview (see How to use it).
+- **2026-12-27:** Team and Enterprise organizations get skills from MCP servers turned
+  on by default on 2027-01-21 unless admins opt out (see Skills served by MCP servers).
+  Copilot now syncs personal skills to cloud sessions, and Claude Enterprise admins push
+  required plugins from CI, so skills are following users across environments.
+- **2026-12-25:** The trends lists are full of noise. Skipped as unverified star spikes
+  or poor fits: paywall-expert, pretrain-index, marketingskills (heavy on paid partner
+  placements), paperclip (company-scale control plane), donewell (installer rewrites
+  global settings), blender-anything, kestrel, and wrappers around commercial desktop
+  software. The repeated two- to three-day-old Windows "app", "CLI", and audio-plugin
+  repos with 100 to 230 stars each look like star farming and possibly malware lures.
+  Do not install them.
 
 ## Open questions
 

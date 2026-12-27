@@ -9,37 +9,37 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Embeddings](fundamentals/embeddings.md) (reviewed 2026-12-01)
 - [Large language models](fundamentals/llms.md) (reviewed 2026-12-20)
 - [Reasoning models and extended thinking](fundamentals/reasoning-models.md) (reviewed 2026-12-14)
-- [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-11-25)
+- [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-12-27)
 - [Tokens and context windows](fundamentals/tokens-and-context.md) (reviewed 2026-12-20)
 - [Training and fine-tuning](fundamentals/training-and-fine-tuning.md) (reviewed 2026-12-20)
 - [Transformers](fundamentals/transformers.md) (reviewed 2026-12-18)
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-23)
-- [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-22)
-- [Gemini (Google)](models/gemini.md) (reviewed 2026-12-21)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-12-24)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-27)
+- [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-27)
+- [Gemini (Google)](models/gemini.md) (reviewed 2026-12-27)
+- [Open-weight models](models/open-weight.md) (reviewed 2026-12-27)
 
 ## Agents
 
-- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-24)
+- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-27)
 - [Memory for agents](agents/memory.md) (reviewed 2026-12-16)
-- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-22)
+- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-27)
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-25)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-25)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-23)
+- [Agent skills](tooling/skills.md) (reviewed 2026-12-27)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-27)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-27)
 
 ## Frameworks
 
-- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-24)
+- [Agent and LLM framework landscape](frameworks/landscape.md) (reviewed 2026-12-27)
 
 ## Practices
 
-- [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-23)
+- [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-27)
 - [Evaluating LLM applications](practices/evals.md) (reviewed 2026-12-15)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-12-13)
-- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-24)
+- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-27)

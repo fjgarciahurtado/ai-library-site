@@ -2,7 +2,7 @@
 title: "GPT (OpenAI)"
 tags: [openai, llm, reasoning]
 related: [models/claude, models/gemini, tooling/coding-agents]
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -14,7 +14,8 @@ Astra in early September, then Sol and Luna at API prices 50% below GPT-5.6 prom
 pricing. GPT-6.1 Sol replaced GPT-6 Sol on 2026-09-29. GPT-6.1 Terra, a mid-priced
 model between Sol and Luna, followed on 2026-10-26. GPT-6.2 Astra and GPT-6.2 Sol
 arrived on 2026-11-17: Astra at a lower price than GPT-6 Astra, Sol at the same price as
-GPT-6.1 Sol with a newer knowledge cutoff.
+GPT-6.1 Sol with a newer knowledge cutoff. GPT-6.3 Astra (2026-12-11) became OpenAI's
+recommended starting point for reasoning work at the same price as GPT-6.2 Astra.
 
 ## Key concepts
 
@@ -40,15 +41,35 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   ([source](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)). Images 2.6 (2026-11-04) adds
   `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`, with adjustable complexity, SVG
   output, and animated GIFs; markup-guided editing works on GPT Image 2.5 and 2.6. They
-  are also in ChatGPT and Codex.
+  are also in ChatGPT and Codex. Healthcare configurations for the Responses API
+  (2026-11-24: `gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`,
+  `gpt-6-astra-healthcare`, `gpt-6.1-sol-healthcare`) pair a model with a clinical
+  harness and a medical-source search index; legal ones (`gpt-6.2-astra-law`) are on the
+  pricing page too. Daybreak customers also get lower-refusal GPT-6.3 Astra (Red) or
+  GPT-6 Astra and GPT-6.1 Sol (Blue, testing).
+- **On Amazon Bedrock (since re:Invent, 2026-12-01):** GPT-6 Cyber (Daybreak Red) and
+  GPT-6 Sol and Luna (Daybreak Blue) for eligible AWS customers, with GPT-6.2 Cyber
+  following; Bedrock Managed Agents for OpenAI is in public preview. No regions or
+  prices were given.
+- **Energy use:** OpenAI's per-query figures for ChatGPT and Codex (2026-12-09, July 2026
+  traffic) give a median of 0.33 Wh and 0.002 mL of data-centre water, and averages of
+  2.9 Wh and 0.97 mL; API traffic and training are excluded. Average electricity per
+  query fell 27% from March to July.
 - **Reasoning built in:** reasoning effort is configurable instead of being a separate model line.
 - **Surfaces:** ChatGPT, Codex (coding agent), and the API (Responses API, Agents API,
   Agents SDK, and the Decisions API for typed classification answers).
+  [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
+  (2026-12-14) adds real-time Mac control to the ChatGPT desktop app for Pro and
+  Business Premium users, drawing on ChatGPT and Codex allowances (about 5–25 hours a
+  week depending on plan), with no API; its safety details are in the GPT-6.1 Terra
+  system card.
 - **Voice:** GPT-Live (`gpt-live-1`; `gpt-live-1.1` since 2026-11-19, with better
   multilingual pronunciation and transcription; GPT-Live-1.2 since 2026-12-18 adds
   full-duplex live video from a camera or shared screen, a `speech_eagerness`
   parameter, and 40 API voices, with no price stated in the announcement;
-  [source](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)) integrates natively with the Decisions API (since
+  [source](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md); it is the default
+  voice model in ChatGPT paid plans and Codex voice, with GPT-Live-1.2 Quip for Free and
+  Go) integrates natively with the Decisions API (since
   2026-10-15): it can delegate to Decisions directly, or Decisions calls can fire on
   transcript deltas, so a voice app can classify and act while the user is still
   speaking (no pricing or latency figures given). Since 2026-10-16 prompt-to-voice lets
@@ -56,7 +77,8 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   a voice is free and speech is billed at GPT-Live rates. Nine voices were added for
   German, French, Hindi, Japanese, and Korean
   ([OpenAI API changelog](https://developers.openai.com/api/docs/changelog), entries of
-  2026-10-15 and 2026-10-16).
+  2026-10-15 and 2026-10-16). GPT-Live standby (2026-11-19) pauses inference in idle
+  WebRTC sessions, which should lower the cost of long sessions (no figures given).
 - **Usage tiers (since 2026-10-06):** Free ($100 a month in eligible countries), then
   Build (after $5 of credit purchases, $500 a month), Launch (after $100, $5,000 a month),
   and Grow (after $500, $200,000 a month). These replaced the earlier five tiers.
@@ -92,6 +114,12 @@ GPT-6.1 Sol with a newer knowledge cutoff.
   from `low` to `max`. For problems that justify hours of compute, persistent reasoning
   (beta, Responses API and Codex) allows up to 24 hours per turn; leave effort out when
   you use it. The Responses API also adds a `video_read` tool and direct audio input.
+  OpenAI's [reasoning guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md)
+  says "Start with `gpt-6.3-astra` for most reasoning workloads"; it is also the default
+  for new Codex chats since Codex 0.178.0 (2026-12-15).
+- To catch problems early, set API health alerts (since 2026-12-03): rules on error
+  rate, prompt cache hit rate, rate-limit use, and service-tier spillover send email or
+  webhook notifications, per organization or project, in the dashboard or Admin APIs.
 - GPT-6.2 Astra and Sol reject reasoning effort `none`. Tool calling needs the Responses
   API, which with GPT-6.2 changes how reasoning is kept when you edit a conversation
   prefix and how top-level `instructions` are handled; read OpenAI's migration guide
@@ -138,57 +166,23 @@ GPT-6.1 Sol with a newer knowledge cutoff.
 - **2026-12-22:** [GPT-6.2 Cyber](../../sources/2026/12/2026-12-22-gpt-6-2-cyber.md)
   (2026-12-21) is OpenAI's most expensive API model so far, for approved Daybreak Red
   security work; OpenAI reports 82.7% arbitrary code execution on ExploitBench Plus
-  (vendor figure). Daybreak customers also get lower-refusal GPT-6.3 Astra (Red) or
-  GPT-6 Astra and GPT-6.1 Sol (Blue, testing). Wider access is planned "in the new
-  year". The same day OpenAI posted GPT-Ada research and Copilot private-preview items
-  and an "OpenAI Voyager" access programme, with no API details (not added).
+  (vendor figure). Wider access is planned "in the new year". The same day OpenAI posted
+  GPT-Ada research and Copilot private-preview items and an "OpenAI Voyager" access
+  programme, with no API details (not added).
 - **2026-12-21:** [GPT-Live-1.2](../../sources/2026/12/2026-12-21-gpt-live-1-2-video.md)
-  (2026-12-18) listens, speaks, and watches live video at once. It is the default voice
-  model in ChatGPT paid plans and Codex voice (GPT-Live-1.2 Quip for Free and Go), and
-  is in the API with `speech_eagerness`. Pricing and the API model ID were not in the
-  post; see the [Live guide](https://developers.openai.com/api/docs/guides/live).
-- **2026-12-15:** [Skydive](../../sources/2026/12/2026-12-15-openai-skydive-mac-computer-use.md)
-  (2026-12-14) adds real-time Mac control to the ChatGPT desktop app for Pro and
-  Business Premium users, drawing on ChatGPT and Codex allowances (about 5–25 hours a
-  week depending on plan). Its safety details are in the GPT-6.1 Terra system card.
+  pricing and API model ID were not in the announcement; see the
+  [Live guide](https://developers.openai.com/api/docs/guides/live).
 - **2026-12-14:** [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
-  (2026-12-11) costs the same as GPT-6.2 Astra ($8 / $0.40 / $40). It is in ChatGPT,
-  Codex, the API, and GitHub Copilot. New with it: persistent reasoning (beta, up to 24
-  hours per turn), `video_read`, and audio input in the Responses API. OpenAI reports
-  67.3% on Terminal-Bench 4.1, against 65.8% for Claude Opus 5.5 and Fable 5.2 (vendor
-  figures). OpenAI's decision model `gpt-6-luna-decisions` is now in the Copilot CLI and
-  SDK (see [coding agents](../tooling/coding-agents.md)). Since Codex 0.178.0
-  (2026-12-15) it is the default for new Codex chats, replacing GPT-6.2 Sol
-  ([source](../../sources/2026/12/2026-12-16-codex-cli-0-178.md)).
-- **2026-12-13:** OpenAI's
-  [reasoning guide](../../sources/2026/12/2026-12-13-openai-reasoning-guide.md) now says
-  "Start with `gpt-6.3-astra` for most reasoning workloads"; GPT-6.3 Astra accepts effort
-  `low` to `max` (no `none`).
-- **2026-12-10:** OpenAI published per-query energy and water figures for ChatGPT and
-  Codex (2026-12-09, July 2026 traffic): median 0.33 Wh and 0.002 mL of data-centre
-  water, averages 2.9 Wh and 0.97 mL; API traffic and training are excluded. Average
-  electricity per query fell 27% from March to July.
-- **2026-12-03:** The OpenAI API now has health alerts (changelog 2026-12-03): rules on
-  error rate, prompt cache hit rate, rate-limit use, and service-tier spillover send
-  email or webhook notifications, set per organization or project in the dashboard or
-  Admin APIs. The OpenAI Agents SDK 1.0 alphas (2026-12-02 and 2026-12-04) switch to the
-  Codex harness (see [frameworks](../frameworks/landscape.md)).
-- **2026-12-01:** At re:Invent, OpenAI brought GPT-6 Cyber (Daybreak Red) and GPT-6 Sol
-  and Luna (Daybreak Blue) to Amazon Bedrock for eligible AWS customers. GPT-6.2 Cyber
-  is "coming soon". Amazon Bedrock Managed Agents for OpenAI is in public preview.
-  Customers can get up to $50,000 in AWS credits each (from a $25M pool, expiring
-  2027-03-31). No regions or prices were given.
-- **2026-11-25:** OpenAI released healthcare model configurations for the Responses
-  API (2026-11-24): `gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`,
-  `gpt-6-astra-healthcare`, and `gpt-6.1-sol-healthcare` pair each model with a
-  clinical harness and a medical-source web search index. Standard prices match the
-  base models (6.2 Astra $8 / $0.40 / $40; 6.2 Sol $2 / $0.10 / $10 per 1M input /
-  cached / output), as a promotion "at least through December 31, 2026". Legal
-  configurations (`gpt-6.2-astra-law`) are also on the pricing page. `chat-latest` now
-  tracks the newest ChatGPT model. (OpenAI's production recommendation moved to GPT-6.3
-  Astra on 2026-12-13; see above.)
-- **2026-11-20:** GPT-Live standby (2026-11-19) pauses inference in idle WebRTC
-  sessions, which should lower the cost of long sessions (no figures given).
+  (2026-12-11): OpenAI reports 67.3% on Terminal-Bench 4.1, against 65.8% for Claude
+  Opus 5.5 and Fable 5.2 (vendor figures, before Claude Opus 5.6 shipped on
+  2026-12-21). OpenAI's decision model `gpt-6-luna-decisions` is in the Copilot CLI and
+  SDK (see [coding agents](../tooling/coding-agents.md)).
+- **2026-12-01:** AWS offers OpenAI-on-Bedrock customers up to $50,000 in credits each
+  (from a $25M pool, expiring 2027-03-31).
+- **2026-11-25:** Healthcare configurations cost the same as their base models
+  (6.2 Astra $8 / $0.40 / $40; 6.2 Sol $2 / $0.10 / $10 per 1M input / cached / output)
+  as a promotion "at least through December 31, 2026"; check the price in January.
+  `chat-latest` tracks the newest ChatGPT model.
 - **2026-10-29:** ChatGPT's $100, $200, and $500 plans now include an equal amount of
   expiring API credits for one API organization (reported by Simon Willison; OpenAI's
   help article returned 403; see Open questions).

@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -141,7 +141,12 @@ the de facto standard, with official SDKs in many languages.
   bypass modes, and project `.mcp.json` approvals must match the server's exact name.
   2.1.327 (2026-11-17) stopped project-scope `claude mcp add` and `remove` from deleting
   other top-level keys such as `$schema` from `.mcp.json`; 2.1.328 lets `mcp_tool` hooks
-  fail closed with `"onFailure": "block"`; and since 2.1.329 (2026-11-19) `/mcp` shows a
+  fail closed with `"onFailure": "block"` (since 2.1.353, 2026-12-18, they may block when a
+  server connection drops; set `"onFailure": "continue"` for the old behaviour;
+  [source](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)); the Claude API's
+  MCP connector passes tool images to Claude since 2026-12-18 (beta header
+  `mcp-client-2026-11-21`); [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md)
+  (2026-12-22) follows long-running MCP tasks to completion with live progress; and since 2.1.329 (2026-11-19) `/mcp` shows a
   remote HTTP server's JSON-RPC refusal error as a "Server message" row, which helps
   debug auth and connection failures. Since 2.1.335, in organizations managed in the
   Enterprise Admin Console, local MCP servers stop when "Allow local MCP servers" is off
@@ -287,18 +292,10 @@ the de facto standard, with official SDKs in many languages.
 
 - **2026-12-23:** Anthropic's [changelog entry for MCP skills GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
   sets a deadline: Team and Enterprise members get MCP skills on by default from
-  2027-01-21 unless admins change two settings (see Key concepts).
-  [Codex 0.180.0](../../sources/2026/12/2026-12-23-codex-cli-0-180.md) now follows
-  long-running MCP tasks to completion with live progress.
-- **2026-12-21:** MCP-served skills are GA in Claude Code 2.1.353 (2026-12-18), and the
-  Claude API's MCP connector now passes tool images to Claude (beta header
-  `mcp-client-2026-11-21`). In 2.1.353, `mcp_tool` hooks may block when a server
-  connection drops; set `"onFailure": "continue"` to keep the old behaviour. See Key
-  concepts.
-- **2026-12-17:** New client features are arriving behind flags: MCP events (Claude Code
-  beta), MCP Apps in the Copilot app (preview), and MCP-served skills, which Claude Code
-  2.1.347 extended to Bedrock, Vertex, and Foundry (beta then; GA since 2.1.353). See
-  Key concepts.
+  2027-01-21 unless admins change two settings (see Key concepts). MCP-served skills have
+  been GA in Claude Code since 2.1.353 (2026-12-18).
+- **2026-12-17:** Still behind flags: MCP events (Claude Code beta), MCP Apps in the
+  Copilot app (preview), and MCP tool images in the Claude API (beta). See Key concepts.
 - **2026-12-16:** MCP tunnels remain a research preview with no GA date, although the
   plugin README dropped its "preview" label on 2026-12-14 (see Open questions).
 - **2026-12-14:** The reference servers keep changing course on `mcp-server-git`: three

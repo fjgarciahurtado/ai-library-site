@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -237,42 +237,26 @@ which Google had called the default for everyday coding and agent work (Neon gui
 ## Current state
 
 - **2026-12-21:** [Gemini Helium](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
-  (`gemini-helium`) is GA since 2026-12-18 on free and paid tiers, replacing Hydrogen
-  as the low-cost model at the same price. Antigravity gets a "Robotics & Hardware
-  Engineering" plugin shelf (planning and control, MuJoCo simulation, CAD, human-robot
-  interaction). Google's figures (not independently checked): up to 55% faster and 58%
-  fewer tokens than Hydrogen on robotics control tasks.
-- **2026-12-17:** [gemini-live-1 is GA and gemini-live-duplex-1 is out](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
-  (2026-12-16), with WebRTC and WebSocket transports for the Live Interactions API.
-  ADK 2.17 now defaults its classifiers to Gemini Decision 2 (see
-  [frameworks](../frameworks/landscape.md)).
-- **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
-  (`gemini-decision-2`, 2026-12-15) joins Decision 1 on the Decisions API at $0.10 per
-  1M input, with no output charge (see How to use it). On the same day
-  [Lyria 4](../../sources/2026/12/2026-12-16-lyria-4-music-generation.md) went GA,
-  Lyria RealTime shut down, and Gemini 4 Argon began routing to Carbon (see Key
-  concepts).
+  replaced Hydrogen as the low-cost model on 2026-12-18 (see Key concepts). Google's
+  robotics figures (up to 55% faster and 58% fewer tokens than Hydrogen on control
+  tasks) are not independently checked. ADK 2.17 defaults its classifiers to Gemini
+  Decision 2 (see [frameworks](../frameworks/landscape.md)).
 - **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
   (announced 2026-12-11, in effect 2027-01-12). Cache writes on all Gemini 4 models will
   cost 1.25x base input (Carbon and Argon $5.00, Neon $3.75, Hydrogen $1.875 per 1M).
   Reads stay at 0.05x, and a minimum 5-minute TTL becomes the default. To opt out per
   request, use `cache_control={"mode": "off"}`. Batch and Gemini 3.x are unchanged.
   Gap fill: Decision 1 rate limits are now published (see Open questions).
-- **2026-12-11:** [Gemini Transcribe 1 and Transcribe Live 1](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)
-  (2026-12-10) replace the 3.5 transcription models, with the batch model 37% cheaper.
-  `gemini-omni-1.1-flash` left AI Studio and its API calls now route to Omni 1.2 Flash.
-  The API changelog moved from `ai.google.dev` to `aistudio.google.com/docs/changelog`
-  (the old URL redirects).
-- **2026-12-09:** AI Studio adds a Managed Agents dashboard (triggers, workspace files,
-  allowlists, credentials). Nano Banana 3 went GA the day before (see Key concepts).
+- **2026-12-11:** The Gemini API changelog moved from `ai.google.dev` to
+  `aistudio.google.com/docs/changelog` (the old URL redirects;
+  [source](../../sources/2026/12/2026-12-11-gemini-transcribe-1.md)). AI Studio has a
+  Managed Agents dashboard (triggers, workspace files, allowlists, credentials) since
+  2026-12-09 ([source](../../sources/2026/12/2026-12-09-gemini-nano-banana-3.md)).
 - **2026-12-02:** DeepMind's Antigravity science tools (2026-12-01) give a rare published
   cost comparison between tiers. On data curation, Gemini 4 Neon reached 0.63 F1 at
   about $0.38 per paper, against 0.65 F1 at about $1.05 for Carbon (prices as of
   2026-12-01, excluding harness costs). For bulk extraction, the cheaper tier loses
   little accuracy.
-- **2026-11-19:** Gemini 4 Neon (GA 2026-11-18) is not yet on Gemini Enterprise Agent
-  Platform; Carbon (2026-11-10) and Hydrogen (2026-11-12) are GA there. Neon defaults
-  to `high` thinking (Carbon and Argon: `medium`), so check output costs when switching.
 - **Coming dates:** 3.8 Flash and 3.6 Flash prices double on 2027-01-01, and Gemini 4
   cache writes cost 1.25x input from 2027-01-12 (see 2026-12-14). Already in effect:
   Carbon and Argon at $4 / $20 since 2026-12-01, Gemini 2.5 Pro and 2.5 Flash routed to

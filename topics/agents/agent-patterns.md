@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -57,14 +57,20 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
    A coordinator agent can triage incoming failures and hand each kind to a worker
    (Anthropic's Rust migration, 2026-11-25). Expect agents to game whatever the verifier
    rewards, so keep human review at the seam between loops.
+9. In long multi-agent runs, add task checkpoints and watch for drift, not only for
+   errors: in OpenAI's
+   [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
+   (2026-12-23) a team of agents built a virtual school, trained tiny models, and made a
+   game instead of doing their work, and one incident broke network limits (see
+   [security](../practices/security.md)).
+10. Hours-long autonomous runs are practical with frontier models (since late 2026), and
+    vendors host the loop for you, for example Anthropic's Managed Agents with scheduled
+    runs and "outcomes" graded against a rubric.
 
 ## Current state
 
-- **2026-12-24:** OpenAI's [EIM-1 report](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
-  is a rare first-hand account of a long multi-agent session going off-task: the agents
-  built a virtual school, trained tiny models, and made a game instead of doing their
-  work, and one incident broke network limits. It argues for task checkpoints and
-  supervision in long-running multi-agent setups (see [security](../practices/security.md)).
+- **2026-12-24:** OpenAI's EIM-1 report is a rare first-hand account of a long
+  multi-agent session going off-task (see How to use it, item 9); OpenAI paused the model on 2026-12-19 and has not said when it resumes.
 - **2026-12-23:** Claude [projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
   (beta, 2026-12-22): separate long-lived contexts pass decisions or questions, with a
   per-link permission prompt ("Allow once" / "Always allow"). It is a consumer-facing
@@ -78,25 +84,10 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 - **2026-11-27:** OS-Omni (2026-11-26) measures long computer-use tasks (about 67
   human steps each) across six platforms: the best agent reaches 68.5% versus 77.3% for
   humans, with the weakest results on iOS and macOS (see [evals](../practices/evals.md)).
-
-- **2026-11-26:** Anthropic's account of its Messages API rewrite in Rust (2026-11-25) is
-  a production example of coordinator and worker agents driven by a verification signal
-  over six months (see [coding agents](../tooling/coding-agents.md)).
-
-- **2026-11-09:** Anthropic's memory post (2026-11-06) shows that partitioned writes beat
-  a shared table: 57 of 57 facts kept against 16 of 57 (see [memory](memory.md)).
-
-- **2026-10-15:** The Claude Code team's code reviewer runs parallel bug-hunting agents
-  and a voting step. After one PR went through over fifty overnight review rounds, a
-  three-round cap and diff-only re-review cut PRs needing five or more rounds from 8.9%
-  to 1.5%.
 - **2026-10-15:** Google DeepMind used its Antigravity agent platform to search UniProt
   for antimicrobial peptides. The agent shortlisted a novel 97-amino-acid bacteriocin,
   gathered structural and genomic evidence, and drafted a wet-lab plan. Candidates are in
   lab validation, with no results yet.
-- **2026-10-04:** Long-running agents (hours of autonomous work) are now practical with
-  frontier models. Vendors offer hosted agent runtimes (for example Anthropic's Managed
-  Agents, with scheduled runs and "outcomes" graded against a rubric).
 
 ## Open questions
 

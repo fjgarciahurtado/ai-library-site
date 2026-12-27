@@ -2,7 +2,7 @@
 title: "Cost and caching"
 tags: [cost, caching, tokens]
 related: [fundamentals/tokens-and-context, models/claude, fundamentals/reasoning-models]
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -124,6 +124,38 @@ Other levers:
   limited time). GitHub claims Fusion Max nearly matches Claude Code with Opus 5.5 Max
   on a coding-agent index at about half the API cost and half the tokens (vendor
   figures, not independently checked; see [coding agents](../tooling/coding-agents.md)).
+- **Measure cost per task, not per token:** a new model at the same price can cost more
+  per job. [Claude Opus 5.6 and Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
+  (2026-12-21) keep 5.5 prices, but default effort is `medium` and Anthropic puts Sonnet
+  5.6 at about 10% more per task than 5.5 at default effort in Claude Code. In the other
+  direction, Anthropic says Fable 5.2 at `high` effort matches Opus 5.5's best
+  FrontierCode score for about half the cost per task (2026-11-09), and Google reports
+  that pairing Gemini 4 Carbon with Hydrogen workers used about 24% less quota than Carbon
+  alone (vendor figures).
+- **Don't pay twice for cut-off output:** Claude's
+  [Resumable Messages](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
+  (beta, 2026-12-22) continue a response stopped at `max_tokens` or a timeout instead of
+  regenerating it.
+- **Smaller tool lists save less than they seem:** outside tests of Claude Code's
+  experimental [Code Mode](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)
+  (v2.1.323) found about 35–37% fewer raw input tokens but only about 17% lower cost once
+  cache reads are priced in, because the trimmed tool list would have been cached anyway.
+  Runs were often slower; treat larger claims (up to 71%) as single anecdotes.
+- **Keeping caches warm:** the
+  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) plugin shows
+  how long Claude Code's prompt cache has left, and its optional Keep warm switch pings
+  idle sessions over 20k tokens to renew the cache (billed as cache reads, cheaper than a
+  new cache write). On Gemini 4, writes cost 1.25x input from 2027-01-12 with a 5-minute
+  minimum TTL ([source](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)),
+  so turn caching off for prompts that are written once and rarely reused.
+- **Send only the part you need:** the Gemini API can slice documents, spreadsheets,
+  video, and audio (page ranges, tabs, cell ranges, time intervals) so you pay only for
+  what you send (2026-11).
+- **Cheaper when you can wait, or when customers pay:** OpenAI's background completion
+  windows (Responses API beta, 2026-11-17) cut token rates by 30% for a 2-hour window or
+  40% for 8 hours, between real-time and Batch (50%). Anthropic's linked billing (beta,
+  2026-11-17) lets an app's customers pay for their own Claude usage from their own
+  organization, with their own spend cap (see [Claude](../models/claude.md)).
 
 ## Reference prices
 
@@ -148,7 +180,8 @@ on the date shown; prices change often, so recheck before relying on them.
 | Gemini Decision 1 | $0.10 / not listed / none | Decisions API only; input billed once per request | 2026-11-12 |
 | Gemini Decision 2 | $0.10 / not listed / none | Decisions API only (`v1beta`) | 2026-12-15 |
 | Gemini 4 Argon | $4 / $0.20 / $20 | $2 / $0.10 / $10 until 2026-11-30 (now the same as Opus 5.5; base rate from the 2026-12-11 changelog). Cached price applies to implicit cache hits only. 1M shared input-output limit. Gemini 4 cache writes cost 1.25x input from 2027-01-12 | 2026-12-14 |
-| Gemini 4 Hydrogen | $1.50 / $0.075 / $7.50 | Flat across the 1M context; free tier too. Cheapest Gemini 4 model; replaces 3.8 Flash for most work | 2026-11-13 |
+| Gemini Helium | $1.50 / $0.075 / $7.50 | GA 2026-12-18, replaces Hydrogen as Google's low-cost model at the same price. Implicit caching only; Batch and Flex $0.75 / $3.75; Priority $2.70 / $13.50; free tier ([source](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)) | 2026-12-21 |
+| Gemini 4 Hydrogen | $1.50 / $0.075 / $7.50 | Flat across the 1M context; free tier too. Replaced by Helium as the low-cost model (2026-12-18) | 2026-11-13 |
 | Gemini 4 Neon | $3 / $0.15 / $15 | Paid tier only; implicit caching only (no explicit caching); `high` thinking by default, so output costs more than the price suggests | 2026-11-19 |
 | Gemini 3.1 Pro Preview | $2.00 / $0.20 / $12.00 | Above 200K: $4.00 / $0.40 / $18.00 | 2026-10-07 |
 | Gemini 2.5 Pro | $1.25 / $0.125 / $10.00 | Above 200K: $2.50 / $0.25 / $15.00. Deprecated 2026-11-02; from 2026-12-01 routed to and billed as 3.8 Flash | 2026-10-07 |
@@ -167,49 +200,14 @@ legacy, costs $1 / $5.
 
 ## Current state
 
-- **2026-12-23:** Claude's [Resumable Messages beta](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
-  avoids paying twice for long outputs cut off at `max_tokens` or a timeout. The same
-  notes warn that Enterprise cost reports now include in-month costs and `null` fields
-  from 2026-11-01: re-request November and December 2026 and replace saved rows (these
-  are not new charges).
-- **2026-12-22:** [Claude Opus 5.6 and Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
-  (2026-12-21) keep 5.5 prices, but per-task cost can move: default effort is `medium`,
-  and Anthropic puts Sonnet 5.6 at about 10% more than 5.5 at default effort in Claude
-  Code. Re-measure cost per task rather than per token when switching. Eligible paid
-  Claude plans get up to 2x usage until 2027-01-03.
-- **2026-12-17:** Outside tests of Claude Code's experimental
-  [Code Mode](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md) (November
-  2026, v2.1.323) found about 35–37% fewer raw input tokens but only about 17% lower
-  cost once cache reads are priced in, because most of the saving is the smaller tool
-  list that would have been cached anyway. Runs were often slower. Treat larger claims
-  (up to 71%) as single anecdotes.
-- **2026-12-16:** [Gemini Decision 2](../../sources/2026/12/2026-12-16-gemini-decision-2.md)
-  (2026-12-15) keeps decision-model pricing at $0.10 per 1M input with no output charge,
-  the same as Decision 1 and OpenAI's Decisions API.
-- **2026-12-14:** [Gemini 4 caching changes](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
-  (in effect 2027-01-12). Cache writes cost 1.25x input on Gemini 4, reads stay at
-  0.05x, and a minimum 5-minute TTL is added. Prompts that are written once and rarely
-  reused will cost more, so turn caching off for them. [GPT-6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
-  keeps GPT-6.2 Astra's prices.
-- **2026-12-10:** New plugin
-  [cockpit](../../sources/2026/12/2026-12-10-cockpit-claude-code-plugin.md) shows how long
-  Claude Code's prompt cache has left, and its optional Keep warm switch pings idle
-  sessions over 20k tokens to renew the cache (billed as cache reads, cheaper than a new
-  cache write). Moonshot's docs show Kimi K3.1 Pro batch inference at 60% of the standard
-  price and K2-series models retiring by the end of December 2026.
-- **2026-11-19:** Since Carbon and Argon rose to $4 / $20 on 2026-12-01, Gemini 4 Neon
-  ($3 / $15) is the cheaper of the two tiers. The Gemini API can now slice documents,
-  spreadsheets, video, and audio (page ranges, tabs, cell ranges, time intervals) so you
-  pay only for the part you send.
-- **2026-11-18:** OpenAI's background completion windows (Responses API, beta) cut token
-  rates by 30% for a 2-hour window or 40% for 8 hours, a middle option between real-time
-  and Batch (50%). Anthropic's linked billing (beta, 2026-11-17) lets an app's customers
-  pay for their own Claude usage from their own organization, with their own spend cap
-  (see [Claude](../models/claude.md)). Both are betas and may change.
-- **2026-11-13:** Google reports that pairing Gemini 4 Carbon with Hydrogen workers used
-  about 24% less quota than Carbon alone (vendor figure). Anthropic likewise says Fable
-  5.2 at `high` effort matches Opus 5.5's best FrontierCode score for about half the
-  cost per task (2026-11-09, vendor figure); worth testing before defaulting to Opus.
+- **2026-12-23:** Enterprise Claude cost reports now include in-month costs and `null`
+  fields from 2026-11-01: re-request November and December 2026 and replace saved rows
+  (these are not new charges;
+  [source](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)).
+- **2026-12-22:** Eligible paid Claude plans get up to 2x usage until 2027-01-03, after
+  the 5.6 launch.
+- **2026-12-10:** Moonshot's docs show Kimi K2-series models retiring by the end of
+  December 2026.
 - **Coming dates:** Gemini 3.8 Flash and 3.6 Flash prices double on 2027-01-01 (see
   [Gemini](../models/gemini.md)); Gemini 4 cache writes cost 1.25x input from
   2027-01-12. GitHub Copilot Fusion's 30% discount has no end date yet. Already in
@@ -235,6 +233,7 @@ legacy, costs $1 / $5.
 
 ## Sources
 
+- [Gemini Helium GA](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
 - [Claude Platform release notes: Resumable Messages beta, usage report nulls, Claude Tag API (2026-12-22)](../../sources/2026/12/2026-12-23-claude-resumable-messages-beta.md)
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
 - [Claude Code's Code Mode: does it actually save tokens?](../../sources/2026/12/2026-12-17-claude-code-mode-token-test.md)

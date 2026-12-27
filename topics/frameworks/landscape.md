@@ -2,7 +2,7 @@
 title: "Agent and LLM framework landscape"
 tags: [frameworks, agents, sdk]
 related: [agents/agent-patterns, agents/tool-use, tooling/mcp]
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-27
 ---
 
 ## Overview
@@ -258,36 +258,32 @@ Latest versions from GitHub release feeds or PyPI, with the check date in each r
 
 Release features are described under Key concepts.
 
-- **2026-12-22:** OpenAI Agents SDK 0.29 adds the A2A server side, so with 0.28's client
-  the stable line can both call and serve A2A agents. A2UI gains an experimental
-  decision-model path for cheaper generative UI. Claude Agent SDK Python 0.2.201 and
-  TypeScript 0.3.354 (2026-12-21) track Claude Code 2.1.354 (Opus and Sonnet 5.6; the
-  Python release has no notes; TypeScript `fastMode` on Google Cloud now runs Opus 5.6);
-  their table rows were not otherwise updated.
-
-- **2026-12-21:** Pydantic AI 2.83 can use Claude Code as a model backend
-  (`ClaudeAgentModel`); OpenAI Agents SDK 0.28 brings A2A and per-call MCP approval to
-  the stable line; Microsoft Agent Framework Python 1.29 adds budgets for autonomous
-  loops. .NET users of Microsoft Agent Framework face many breaking changes in 1.29
-  (2026-12-07), including dropped `net8.0`/`net9.0` targets.
+- **2026-12-22:** A2A is now in the stable OpenAI Agents SDK both ways: 0.28 added the
+  client and 0.29 the server side. Pydantic AI 2.83 can use Claude Code as a model
+  backend (`ClaudeAgentModel`), and Microsoft Agent Framework Python 1.29 adds budgets
+  for autonomous loops. A2UI gains an experimental decision-model path for cheaper
+  generative UI. Claude Agent SDK Python 0.2.201 and TypeScript 0.3.354 (2026-12-21)
+  track Claude Code 2.1.354 (Opus and Sonnet 5.6; the Python release has no notes;
+  TypeScript `fastMode` on Google Cloud now runs Opus 5.6); their table rows were not
+  otherwise updated.
+- **2026-12-21:** Breaking changes: Microsoft Agent Framework .NET 1.29 (2026-12-07)
+  drops `net8.0`/`net9.0` targets among many others, and OpenAI Agents SDK 0.29 saved
+  runs may need RunState schema 1.28 (upgrade workers before sharing checkpoints).
 - **2026-12-18:** Breaking or behaviour changes to check this week: ADK 2.17 switches
   classifiers to `gemini-decision-2`; Microsoft Agent Framework Python 1.28 moves Foundry
   hosting imports to `agent_framework.foundry`; Claude Agent SDK TypeScript 0.3.347
   sends more shell-syntax commands to `canUseTool`; and Python apps that start
   background sub-agents should set `wait_for_background_agents` (0.2.194;
   [source](../../sources/2026/12/2026-12-15-claude-agent-sdk-py-0-2-194.md)).
-- **2026-12-15:** [OpenAI Agents SDK 1.0.0-alpha.7](../../sources/2026/12/2026-12-15-openai-agents-sdk-1-0-alpha-7.md)
-  continues the fast GitHub-only alpha line (see the next entry and the table).
-- **2026-12-10:** The OpenAI Agents SDK 1.0 line moves fast in GitHub-only alphas
-  (alpha.3 to alpha.6 between 2026-12-02 and 2026-12-09; details in the table). alpha.6
-  removes the default 10-turn limit (set `max_turns` yourself), turns off server-side
-  history by default, and has Guardian review every MCP tool call when enabled. Expect a
-  real migration from 0.x when 1.0 ships; 0.26.x stays the stable line.
+- **2026-12-15:** The OpenAI Agents SDK 1.0 line moves fast in GitHub-only alphas
+  (alpha.3 to [alpha.7](../../sources/2026/12/2026-12-15-openai-agents-sdk-1-0-alpha-7.md)
+  between 2026-12-02 and 2026-12-14; details in the table). alpha.6 removes the default
+  10-turn limit (set `max_turns` yourself), turns off server-side history by default, and
+  has Guardian review every MCP tool call when enabled. Expect a real migration from 0.x
+  when 1.0 ships; 0.29.x is the stable line.
 - **2026-12-09:** The Claude Agent SDK (TypeScript) is switching its MCP dependency to
   MCP SDK v2 (`@modelcontextprotocol/server`) in a 0.3.x release after 2026-12-15 (see
   table and [MCP](../tooling/mcp.md)).
-- **2026-12-17:** Pydantic AI ships near-daily (2.71 to 2.82 in about four weeks);
-  expect its table row to go stale fast.
 - **2026-12-03:** Microsoft Agent Framework (Python) deprecates its experimental
   `MemoryStore` family for removal after 2026-12-31; move to `FileMemoryProvider` before
   then (no automatic migration).
