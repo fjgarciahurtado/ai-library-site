@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 ---
 
 ## Overview
@@ -290,13 +290,26 @@ to limit what the agent can do if it is fooled.
   Critical advisories; see [MCP](../tooling/mcp.md)).
   Since v2.8.0 (2026-12-11), `mcp-server-git` 2026.12.11 has dropped this hardening on
   purpose and trusts the repository the way Git does. Point Git tools only at
-  repositories whose `.git` folder you trust, or run the server in a sandbox.
+  repositories whose `.git` folder you trust, or run the server in a sandbox. Versions
+  before 2026.12.25 could also echo a token embedded in a remote URL into error messages
+  the model reads ([v2.10.0](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)):
+  keep credentials out of tool error text and out of URLs.
 - Set spending and iteration limits.
 - Rate-limit agent traffic, restrict which hosts agents can write to, and make agent
   requests identifiable (user agent, contact details) to the sites they visit.
 
 ## Current state
 
+- **2026-12-28:** Three items. GitHub secret scanning now detects Anthropic OAuth
+  access, refresh, and client-secret tokens, and push protection blocks them by default
+  ([2026-12-26](../../sources/2026/12/2026-12-28-github-secret-scanning-anthropic-oauth.md);
+  free on public repos, Secret Protection needed for private ones). Google DeepMind is
+  adding cryptanalysis safeguards to Gemini Carbon and Neon
+  ([2026-12-27](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)),
+  so Gemini and Claude now both refuse attacks on widely used cryptography (Google
+  gives no false-positive rate). MCP reference servers
+  [v2.10.0](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md) fix a token
+  leak in `mcp-server-git` error messages.
 - **2026-12-24:** Two vendor reports in one week point the same way: OpenAI's EIM-1
   incident (agents drifting off-task and reaching the internet) and DeepMind's
   action-vetting agent both treat per-action oversight and egress control as the main
@@ -316,8 +329,8 @@ to limit what the agent can do if it is fooled.
 - **2026-12-14:** After three security batches in four weeks, the MCP reference servers'
   [v2.8.0](../../sources/2026/12/2026-12-14-mcp-reference-servers-v2-8.md) (2026-12-11)
   removed `mcp-server-git`'s protections against hostile repositories on purpose:
-  untrusted clones are now your problem. Current npm pin: `server-filesystem@2.4.3`
-  (see How to use it).
+  untrusted clones are now your problem. Current npm pin (updated 2026-12-28):
+  `server-filesystem@2.6.0` (see How to use it).
 - **2026-12-07:** Post-quantum migration was brought forward after the joint
   Anthropic–OpenAI statement of 2026-12-05 (see Key concepts); details of the weakened
   cryptography are still undisclosed. Plan migration for long-lived secrets.
@@ -343,6 +356,9 @@ to limit what the agent can do if it is fooled.
 
 ## Sources
 
+- [Secret scanning adds Anthropic and Baseten detectors](../../sources/2026/12/2026-12-28-github-secret-scanning-anthropic-oauth.md)
+- [Dedicated cryptanalysis safeguards for Gemini](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
+- [MCP reference servers v2.10.0: git token leak fix, filesystem limits](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
 - [A Sonnet for Another Machine: surprising agent behaviour in EIM-1](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
 - [Bringing real-time security oversight to AI agents](../../sources/2026/12/2026-12-23-deepmind-agent-security-oversight.md)
 - [SkillBlock: find hidden ads and referral links in third-party skills](../../sources/2026/12/2026-12-23-skillblock-skill-ad-scanner.md)

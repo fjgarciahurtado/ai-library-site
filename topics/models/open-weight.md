@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 ---
 
 ## Overview
@@ -39,7 +39,11 @@ data and code are usually not released, and licences range from fully permissive
   moved its default images to CUDA 13.2.1, ROCm 10.1, and Python 3.14. It added Kimi
   K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2 Small (594B total,
   17B active, 1M context) and Mini, NVIDIA Nemotron Labs Diffusion 3B/8B, and Liquid AI
-  LFM3-Omni (licences not checked here). Google's LiteRT has desktop accelerators for
+  LFM3-Omni (licences not checked here).
+  [vLLM 0.36.0](../../sources/2026/12/2026-12-28-vllm-v0-36.md) (2026-12-25) adds Qwen4
+  MoE, Amazon Ergo, and Molmo3, FP8 and NVFP4 KV-cache options, and an Anthropic-style
+  `/v1/messages` endpoint, so tools written for the Claude API can call a local vLLM
+  server directly. Check its breaking changes (`ChatTemplateConfig`) first. Google's LiteRT has desktop accelerators for
   Gemma 4 (TensorRT RTX, Apple Core AI, OpenVINO) since 2026-12-17.
 
 ## Main families
@@ -226,6 +230,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-28:** [vLLM 0.36.0](../../sources/2026/12/2026-12-28-vllm-v0-36.md)
+  (2026-12-25) serves Qwen4 MoE and Amazon Ergo and speaks the Anthropic Messages API
+  (see How to use it).
 - **2026-12-18:** [Mistral 5 Nano and Flash](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
   are in preview (2026-12-17; see the table). API prices per 1M tokens: Flash $0.21 /
   $0.60, Nano $0.105 / $0.30. Whether the weights are already downloadable was not
@@ -297,6 +304,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [vLLM v0.36.0](../../sources/2026/12/2026-12-28-vllm-v0-36.md)
 - [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Mistral 5: Nano and Flash (preview)](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
 - [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)

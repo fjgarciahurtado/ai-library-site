@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 ---
 
 ## Overview
@@ -236,6 +236,12 @@ which Google had called the default for everyday coding and agent work (Neon gui
 
 ## Current state
 
+- **2026-12-28:** Google DeepMind began rolling out
+  [cryptanalysis safeguards](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
+  on Carbon and Neon (2026-12-27) and will name the topic in the Prohibited Use Policy.
+  Defensive work, post-quantum porting, teaching, and proof checking stay allowed;
+  expect occasional false refusals (no rate given, and the covered surfaces are not
+  named). See [security](../practices/security.md).
 - **2026-12-21:** [Gemini Helium](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
   replaced Hydrogen as the low-cost model on 2026-12-18 (see Key concepts). Google's
   robotics figures (up to 55% faster and 58% fewer tokens than Hydrogen on control
@@ -296,6 +302,7 @@ which Google had called the default for everyday coding and agent work (Neon gui
 
 ## Sources
 
+- [Dedicated cryptanalysis safeguards for Gemini](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
 - [Gemini Helium generally available, with robotics plugins for Antigravity](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
 - [Gemini API changelog: gemini-live-1 GA and gemini-live-duplex-1 (2026-12-16)](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
 - [Gemini Decision 2: a frontier decision model](../../sources/2026/12/2026-12-16-gemini-decision-2.md)

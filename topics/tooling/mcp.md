@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 ---
 
 ## Overview
@@ -267,11 +267,17 @@ the de facto standard, with official SDKs in many languages.
   server now simplifies at most 4 pages at once (`--max-concurrent-extractions`, 1–64).
   If you launch servers with
   `uvx`, pin `mcp-server-fetch>=2026.12.11` and choose a git server version on purpose
-  (2026.12.5 is the last hardened one; 2026.12.11 trusts the repository) so a cached
-  old version is not reused. For npm, pin `@modelcontextprotocol/server-filesystem@2.4.3`
-  and `@modelcontextprotocol/server-memory@2.2.3` (or later) explicitly: npm ranks the
-  new 2.x versions below the old date-based ones. Note that server-memory 2.2.3 errors
-  if the directory of `MEMORY_FILE_PATH` does not exist.
+  (2026.12.5 is the last hardened one; 2026.12.11 and later trust the repository) so a
+  cached old version is not reused. If you use the newer git server, take at least
+  2026.12.25 ([v2.10.0](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)):
+  earlier versions could leak a token embedded in a remote URL to the model through
+  error messages. The git and time servers now need Python 3.11 or later; on 3.10, pip
+  silently keeps the old unfixed versions. For npm, pin
+  `@modelcontextprotocol/server-filesystem@2.6.0` and
+  `@modelcontextprotocol/server-memory@2.2.4` (or later) explicitly: npm ranks the
+  new 2.x versions below the old date-based ones. server-filesystem 2.6.0 caps
+  whole-file reads at 4 MiB and adds `--compact-tree`. Note that server-memory 2.2.3+
+  errors if the directory of `MEMORY_FILE_PATH` does not exist.
 - For local search over a big repo plus its logs and docs, try XERJ: install the binary
   (`curl -fsSL https://xerj.org/get | sh`; read the script first), start a node with
   `xerj --insecure --data-dir ~/xerj-data &` (localhost, single user only), run
@@ -290,6 +296,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-28:** Reference servers
+  [v2.10.0](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
+  (2026-12-25) fix a token leak through `mcp-server-git` error messages
+  (GHSA-wmqp-mjqx-wrvr), harden filesystem and git tools, and raise the Python floor to
+  3.11 for git and time. Upgrade pins (see How to use it).
 - **2026-12-23:** Anthropic's [changelog entry for MCP skills GA](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
   sets a deadline: Team and Enterprise members get MCP skills on by default from
   2027-01-21 unless admins change two settings (see Key concepts). MCP-served skills have
@@ -335,6 +346,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [MCP reference servers v2.10.0: git token leak fix, filesystem limits](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)
 - [Claude Platform release notes: MCP tool images beta, TLS P-384, plugin update scanning (2026-12-18)](../../sources/2026/12/2026-12-21-claude-mcp-tool-images-beta.md)

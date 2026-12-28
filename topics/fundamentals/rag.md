@@ -2,7 +2,7 @@
 title: "Retrieval-augmented generation (RAG)"
 tags: [rag, embeddings, prompting]
 related: [fundamentals/embeddings, agents/tool-use, agents/memory]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 ---
 
 ## Overview
@@ -53,7 +53,10 @@ citable without retraining the model, and lets you work with private data.
    Google's managed ingestion (public preview since 2026-11-24) chunks and embeds Cloud
    Storage files (PDF, Office, text, video) with Gemini Embedding 2, runs hybrid search
    with optional reranking, and returns page ranges or video timestamps (REST `v1beta`,
-   us-east4 and europe-west4). Domain indexes behind one API are another form of this:
+   us-east4 and europe-west4 at launch). The underlying Agent Retrieval vector store is a
+   separate, older layer: GA since 2026-03-05 in 12 regions, with published pricing
+   ([overview](../../sources/2026/12/2026-12-28-google-agent-retrieval-overview.md)).
+   Domain indexes behind one API are another form of this:
    OpenAI's healthcare configurations (2026-11-24) pair web search with a medical-source
    index.
 3. Evaluate retrieval separately from generation: did the right passages come back?
@@ -61,6 +64,9 @@ citable without retraining the model, and lets you work with private data.
 
 ## Current state
 
+- **2026-12-28:** Checked Google's docs: Agent Retrieval (formerly Vector Search 2.0) is
+  GA since 2026-03-05 in 12 regions, but no Google doc page states the status of
+  managed ingestion or `SearchDocuments`; treat them as still in preview.
 - **2026-12-27:** Reviewed. No new RAG-specific sources since 2026-11-25. The trend is
   still from fixed pipelines toward agentic retrieval and long-context-plus-caching, but
   caching prices now pull in two directions: OpenAI's 12-hour cache (since 2026-10-20)
@@ -73,8 +79,13 @@ citable without retraining the model, and lets you work with private data.
 
 - Reliable evaluation of retrieval quality on real, messy data.
 - Is Google Agent Retrieval's `SearchDocuments` still in preview, and has it added
-  regions? Not rechecked against Google's docs in the 2026-12-27 review (only the
-  library's own sources were used); check on the next review.
+  regions? Partly answered 2026-12-28: the core Agent Retrieval service is GA (since
+  2026-03-05) in 12 regions, including the two preview regions. But the
+  [overview page](../../sources/2026/12/2026-12-28-google-agent-retrieval-overview.md)
+  and the Vertex AI release notes (read back to 2026-02) do not mention managed
+  ingestion or `SearchDocuments`, and the docs folder index returns 404. No GA has
+  been announced, so the preview status, the two-region limit, and `v1beta` from the
+  2026-11-24 blog post still stand. Still open: a dedicated doc page or GA date.
 
 ## Sources
 
@@ -88,3 +99,4 @@ citable without retraining the model, and lets you work with private data.
 - [Managed ingestion and SearchDocuments in Agent Retrieval](../../sources/2026/11/2026-11-25-google-agent-retrieval-searchdocuments.md)
 - [OpenAI API: healthcare model configurations](../../sources/2026/11/2026-11-25-openai-healthcare-model-configurations.md)
 - [Gemini 4 cache write pricing](../../sources/2026/12/2026-12-14-gemini-4-cache-write-pricing.md)
+- [Agent Retrieval (formerly Vector Search 2.0) overview](../../sources/2026/12/2026-12-28-google-agent-retrieval-overview.md)
