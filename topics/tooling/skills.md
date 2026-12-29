@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-29
 ---
 
 ## Overview
@@ -48,6 +48,9 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
   (2026-11-25) lets extensions show them too, and Microsoft Agent Framework .NET 1.29
   (2026-12-07) replaced its archive-based skill discovery with the MCP skills extension
   ([source](../../sources/2026/12/2026-12-21-microsoft-agent-framework-dotnet-1-29.md)).
+  Pydantic AI 2.85 (2026-12-28) reads them with `MCP(..., include_skills=True)` and loads
+  them as deferred capabilities
+  ([source](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)).
   Anthropic's [GA announcement](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
   (2026-12-22) names them `/<server>:<skill>`, turns them on for Pro, Max, and Ultra, and
   changes the Team and Enterprise default on 2027-01-21: admins who want them off must
@@ -278,6 +281,9 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-29:** [Pydantic AI 2.85](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)
+  (2026-12-28) supports skills from MCP servers via `MCP(include_skills=True)`, so the
+  same server skills work in Claude Code and in Python agents.
 - **2026-12-27:** Team and Enterprise organizations get skills from MCP servers turned
   on by default on 2027-01-21 unless admins opt out (see Skills served by MCP servers).
   Copilot now syncs personal skills to cloud sessions, and Claude Enterprise admins push
@@ -316,6 +322,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [Pydantic AI v2.85.0: MCP skills as deferred capabilities](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)
 - [Agentic Awesome Skills: catalog of 3,900+ skills with a gh skill installer](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md)
 - [anthropics/skills: claude-api skill updated for Opus and Sonnet 5.6](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)

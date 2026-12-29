@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 ---
 
 ## Overview
@@ -48,7 +48,8 @@ data and code are usually not released, and licences range from fully permissive
 
 ## Main families
 
-As of 2026-10-22, checked against official model cards and announcements:
+As of 2026-10-22, with later rows added as models arrive (last on 2026-12-29), checked
+against official model cards and announcements:
 
 | Model | Released | Parameters (total / active) | Context | Licence |
 |---|---|---|---|---|
@@ -63,7 +64,9 @@ As of 2026-10-22, checked against official model cards and announcements:
 | Flint (Recursive, coding agents) | 2026-10-21 (on Ollama) | 39.8B / ~2.5B (MoE), per model card | 262K | Apache 2.0 |
 | Gemma 4 (E2B to 31B) | 2026-04-03 | 2.3B effective to 31B dense; 26B A4B MoE | 128K–256K | Apache 2.0 |
 | Kimi K3.1 Pro (Moonshot) | 2026-10-23 (API); weights ~2026-11-02 | 2.8T / 104B (MoE, MXFP4) | 1M | Kimi K3.1-Pro License (MIT-style; agreement for MaaS over $20M/yr, attribution above 100M MAU) |
-| Mistral 5 Flash / Nano | 2026-12-17 (preview) | 422B / 24B and 95B / 7B (MoE) | not stated | Mistral Ecosystem Open-Weight 5 (modified MIT) |
+| Mistral 5 Flash / Nano | 2026-12-17 (preview; weights public as `NemoChonk-*-Preview`) | 422.1B / 24.1B and 95.2B / 6.7B (multimodal MoE) | 1M | Mistral 5 Ecosystem Open-Weight (modified MIT; agreement needed for MaaS or revenue over $1B) |
+| Ling-3.3-flash (Ant Group) | ~2026-12-25 | 560B / 25B (hybrid linear MoE); text, image, video in | 1M | MIT |
+| Qwen4-35B-A3B | 2026-12-04 | 35B / 3B (MoE), plus 20B n-gram embeddings and 2B MTP; image and video in | 1M native | Apache 2.0 |
 | Mistral Large 4 | 2026-10-06 (API preview); weights public by 2026-11-01 | ~1T / 49B (52B with embeddings; multimodal MoE) | 1M | Mistral Ecosystem Open-Weight License (modified MIT; MaaS needs a commercial licence) |
 | Mistral Large 3 | 2025-12-02 | ~675B / 41B (MoE) | 256K | Apache 2.0 |
 | gpt-oss-120b / gpt-oss-20b (OpenAI) | 2025-08 | 117B / 5.1B; 21B / 3.6B (MoE, MXFP4) | 131,072 (128K, via YaRN) | Apache 2.0 |
@@ -201,6 +204,27 @@ Runner. On Bedrock it costs $1 / $3 per 1M tokens ($0.03 cached input). Amazon c
 the strongest US open-weight coding model, but its own card shows Kimi K3.1 Pro ahead on
 DeepSWE (77.9 vs 74.2) and Terminal-Bench 4.0 (63.3 vs 46.2).
 
+Ant Group's [Ling-3.3-flash](../../sources/2026/12/2026-12-29-ling-3-3-flash-model-card.md)
+(around 2026-12-25) is a native multimodal hybrid-linear MoE (560B total, 25B active,
+512 experts, 7:1 KDA to CSA attention) with 1M context under plain MIT. Ant reports a
+jump on the Artificial Analysis Intelligence Index from 30 to 41 over Ling-3.2-flash
+(publisher figure). It needs 8 H200-class or 4 Blackwell GPUs on SGLang or a source
+build of vLLM.
+
+[Qwen4-35B-A3B](../../sources/2026/12/2026-12-29-qwen4-35b-a3b-model-card.md)
+(2026-12-04) is the first Qwen4 open model and returns to Apache 2.0. It has 35B total
+and 3B active parameters, plus 20B of n-gram embeddings (as in Qwen3.8-Flash-Next) and
+a 2B MTP module. It mixes Gated DeltaNet linear attention with Qwen Sparse Attention in
+a 3:1 ratio, takes image and video input, has 1M native context, and offers
+`reasoning_effort` from `off` to `xhigh`.
+
+The [Mistral 5 preview weights](../../sources/2026/12/2026-12-29-mistral-5-nemochonk-weights.md)
+are public on Hugging Face under the internal name NemoChonk (checked 2026-12-29):
+Flash (422.1B / 24.1B) runs on 2 B200s, and Nano (95.2B / 6.7B, MXFP4) fits one H100. Both
+are multimodal with 1M context. Their licence adds something new for Mistral: besides
+model-as-a-service hosts, any organisation with over $1B annual revenue needs a separate
+agreement. Mistral recommends its own vLLM fork for now.
+
 Meta has not released open weights since Llama 4. Its newer Muse models are API-only:
 Muse Spark 1.1 (2026-07-09) and Muse Wonder / Muse Wonder Full (2026-10-12), its
 strongest agent models, with cross-session "Active Memory". Muse Wonder is on the Meta
@@ -230,13 +254,17 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2026-12-29:** New in the library: [Ling-3.3-flash](../../sources/2026/12/2026-12-29-ling-3-3-flash-model-card.md)
+  (Ant Group, 560B / 25B, MIT, 1M context, around 2026-12-25). The
+  [Qwen4-35B-A3B card](../../sources/2026/12/2026-12-29-qwen4-35b-a3b-model-card.md)
+  confirms Apache 2.0, and the [Mistral 5 preview weights](../../sources/2026/12/2026-12-29-mistral-5-nemochonk-weights.md)
+  are downloadable under a licence with a new $1B revenue limit (see Main families).
 - **2026-12-28:** [vLLM 0.36.0](../../sources/2026/12/2026-12-28-vllm-v0-36.md)
   (2026-12-25) serves Qwen4 MoE and Amazon Ergo and speaks the Anthropic Messages API
   (see How to use it).
 - **2026-12-18:** [Mistral 5 Nano and Flash](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
   are in preview (2026-12-17; see the table). API prices per 1M tokens: Flash $0.21 /
-  $0.60, Nano $0.105 / $0.30. Whether the weights are already downloadable was not
-  checked. New local models in
+  $0.60, Nano $0.105 / $0.30. The weights are downloadable (confirmed 2026-12-29). New local models in
   [Ollama 0.40.23–0.40.24](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md):
   Ai2's MolmoWeb2 browser agents (2B–27B), Cloudflare's Clef 2, Nemotron 3.5 Decision
   8B, and d3.1-nano (2.2B); licences not checked.
@@ -246,8 +274,8 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   has API access outside Z.ai through Mistral Cloud (2026-12-02); Mistral's post names
   no licence (see GLM above).
 - **2026-12-04:** New local models in Ollama 0.40.20 and 0.40.21: MedGemma 2, Molmo 3,
-  and Qwen4-35B-A3B. Model cards for MedGemma 2 and Qwen4-35B-A3B are not yet in the
-  library, so their licences and sizes are unchecked here.
+  and Qwen4-35B-A3B. The Qwen4-35B-A3B card was added on 2026-12-29 (Apache 2.0); the
+  MedGemma 2 card is still not in the library, so its licence is unchecked.
 
 ## Open questions
 
@@ -277,7 +305,14 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
   the Large 4 repo went public is not known.
 - Which Qwen repos use the Qwen Community 1.0 licence besides Qwen3.8-Flash-Next? Its
   terms were read on 2026-11-25 (see the table); Qwen3.5-397B-A17B and Qwen3.8-27B are
-  Apache 2.0.
+  Apache 2.0, and so is the first Qwen4 model, Qwen4-35B-A3B (checked 2026-12-29). Still
+  open: whether larger Qwen4 models will use the community licence.
+- Ling-3.3-flash: the exact release date. The Hugging Face card is undated, and no Ant
+  or inclusionAI announcement page was found (2026-12-29). The 2026-12-24/25/26 dates
+  come from one news report.
+- Mistral 5 licence: does the $1B revenue limit carry over to the final (non-preview)
+  release? The full licence text was not read on 2026-12-29, only the model card's
+  summary.
 - Did Llama 4 Behemoth ever ship? No primary source has been found.
 - Did Alibaba's Qwen 3.7 Max (May 2026) ship as API-only, without weights? Only a
   secondary report says so (noted 2026-10-04); no primary source has been found.
@@ -304,6 +339,9 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [Ling-3.3-flash model card (inclusionAI, Ant Group)](../../sources/2026/12/2026-12-29-ling-3-3-flash-model-card.md)
+- [Qwen4-35B-A3B model card](../../sources/2026/12/2026-12-29-qwen4-35b-a3b-model-card.md)
+- [Mistral 5 Flash and Nano Preview weights on Hugging Face (NemoChonk)](../../sources/2026/12/2026-12-29-mistral-5-nemochonk-weights.md)
 - [vLLM v0.36.0](../../sources/2026/12/2026-12-28-vllm-v0-36.md)
 - [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Mistral 5: Nano and Flash (preview)](../../sources/2026/12/2026-12-18-mistral-5-nano-flash.md)
