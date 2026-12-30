@@ -11,27 +11,27 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Reasoning models and extended thinking](fundamentals/reasoning-models.md) (reviewed 2026-12-14)
 - [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-12-28)
 - [Tokens and context windows](fundamentals/tokens-and-context.md) (reviewed 2026-12-20)
-- [Training and fine-tuning](fundamentals/training-and-fine-tuning.md) (reviewed 2026-12-20)
+- [Training and fine-tuning](fundamentals/training-and-fine-tuning.md) (reviewed 2026-12-30)
 - [Transformers](fundamentals/transformers.md) (reviewed 2026-12-18)
 
 ## Models
 
-- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-27)
+- [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-30)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-27)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-12-28)
 - [Open-weight models](models/open-weight.md) (reviewed 2026-12-29)
 
 ## Agents
 
-- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-27)
+- [Agent patterns](agents/agent-patterns.md) (reviewed 2026-12-30)
 - [Memory for agents](agents/memory.md) (reviewed 2026-12-16)
-- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-27)
+- [Tool use (function calling)](agents/tool-use.md) (reviewed 2026-12-30)
 
 ## Tooling
 
 - [Agent skills](tooling/skills.md) (reviewed 2026-12-29)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-27)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-28)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-30)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-30)
 
 ## Frameworks
 

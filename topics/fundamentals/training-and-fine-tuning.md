@@ -2,7 +2,7 @@
 title: "Training and fine-tuning"
 tags: [training, fine-tuning, llm]
 related: [fundamentals/llms, fundamentals/reasoning-models, models/open-weight]
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -51,6 +51,13 @@ scam detector (fine-tuned Gemma, announced 2026-10-14) is an example.
 
 ## Current state
 
+- **2026-12-30:** A new route besides data and algorithm: agents that edit weights
+  directly. [When Agents Can Rewrite Model Weights](../../sources/2026/12/2026-12-30-agents-rewrite-model-weights.md)
+  (arXiv 2612.44245, 2026-12-28) finds that such edits control existing behaviour well,
+  for example rule-following, attack resistance, and less repetition. It finds little
+  sign that they add reasoning ability: a claimed MATH-500 gain largely disappeared under
+  a fairer baseline. Stronger editing agents produce better edits. The results come from
+  one group on Qwen3.5 checkpoints and have not been reproduced.
 - **2026-12-20:** Most capability gains now come from post-training, especially RL on
   verifiable tasks and agentic environments, rather than from pre-training scale alone.
   Open labs ship post-training-only updates: GLM-5.3 (August 2026) is on the same base
@@ -76,6 +83,7 @@ scam detector (fine-tuned Gemma, announced 2026-10-14) is an example.
 
 ## Sources
 
+- [When Agents Can Rewrite Model Weights](../../sources/2026/12/2026-12-30-agents-rewrite-model-weights.md)
 - [InstructGPT: training with human feedback](../../sources/2026/10/2026-10-04-instructgpt-rlhf.md)
 - [LoRA](../../sources/2026/10/2026-10-04-lora-low-rank-adaptation.md)
 - [Physical Intelligence API Beta](../../sources/2026/10/2026-10-14-physical-intelligence-api-beta.md)

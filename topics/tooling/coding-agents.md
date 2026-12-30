@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -578,6 +578,13 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-30:** Still in the holiday lull. There have been no releases since
+  2026-12-25 from Claude Code (2.1.358), Codex (alphas only), Gemini CLI, or VS Code
+  (1.151). New in the library:
+  [Paperclip](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md),
+  which runs several coding agents as a managed team with budgets and approvals, and
+  [phone-cli](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md), which
+  lets an agent test mobile apps on real phones over MCP.
 - **2026-12-27:** Dates to act on: Copilot code review switches to organization billing
   by default on 2026-12-30 (see Reviewing agent-written code); behind a TLS proxy or
   custom CA, some Claude Code requests go to `/v1/messages/` paths for all paid plans
@@ -626,6 +633,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [Paperclip: open-source orchestration for teams of AI agents](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
 - [Automations cron trigger and more in Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)
 - [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)

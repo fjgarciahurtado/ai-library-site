@@ -2,7 +2,7 @@
 title: "Claude (Anthropic)"
 tags: [anthropic, llm, reasoning, cost]
 related: [models/gpt, models/gemini, tooling/skills, tooling/mcp, tooling/coding-agents]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -301,6 +301,8 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   or `max`; the docs are treated as authoritative here.
 - Who governs the Public Benefit Fund, and what is the valuation baseline for the extra
   2% grants? Anthropic says it will publish this in the coming months (noted 2026-10-19).
+  Rechecked 2026-12-30: the post (dated 2026-10-18) still has no update. What is known is
+  that the Fund is a wholly owned LLC, not a 501(c)(3).
 - Haiku 4.5 retirement date: still not announced (checked 2026-11-02). The deprecations
   page lists it as Active with "not sooner than 2026-10-15", a date already past, and
   Haiku 5.5 is not yet named as its replacement. Still unchanged on 2026-11-24, when the
@@ -314,14 +316,18 @@ speed. Claude is especially strong at coding, agentic work, and long documents.
   migration guide: `budget_tokens`, sampling parameters, and assistant prefill can
   return 400 errors on Haiku 5.5. Rechecked 2026-12-22 after the 5.6 launch: still Active
   with the same past date, and no deprecations dated December 2026 (latest is Opus 4.5
-  on 2026-11-23).
+  on 2026-11-23). Rechecked 2026-12-30: the row has not changed, and there are still no
+  deprecations dated December 2026. Haiku 5.5's row says "Not sooner than October 7,
+  2027".
 - Text watermark: answered 2026-11-10 (model list in Key concepts; no public text
   detector, detection API in private preview). Still open: when detection opens up, and
   why Opus 4.6 and the 4.5 models are unmarked on cloud partners.
 - Fable 5.2's knowledge cutoff: answered 2026-11-11 (June 2026 on the models overview
   page; see How to use it).
 - When will API version `2023-06-01` be retired? The versioning page gives no date
-  (checked 2026-10-22).
+  (checked 2026-10-22). Rechecked 2026-12-30: there is still no date for `2023-06-01` or
+  `2026-10-21`, and the page only says Anthropic "recommends using the latest API version
+  whenever possible."
 
 ## Sources
 

@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -69,6 +69,12 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Current state
 
+- **2026-12-30:** [Paperclip](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
+  (MIT) puts a management layer above existing coding agents (Claude Code, Codex,
+  Cursor, Gemini CLI). It has an org chart, task assignment, budgets, approval rules,
+  and heartbeats. Start it with `npx paperclipai@latest onboard --yes`. It is the
+  orchestrator-workers pattern run as a long-lived service rather than inside a single
+  session.
 - **2026-12-24:** OpenAI's EIM-1 report is a rare first-hand account of a long
   multi-agent session going off-task (see How to use it, item 9); OpenAI paused the model on 2026-12-19 and has not said when it resumes.
 - **2026-12-23:** Claude [projects can now message each other](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
@@ -98,6 +104,7 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Sources
 
+- [Paperclip: open-source orchestration for teams of AI agents](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
 - [A Sonnet for Another Machine: surprising agent behaviour in EIM-1](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
 - [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)
 - [Declare AI agent workloads once and run them from your laptop to Kubernetes with AX](../../sources/2026/12/2026-12-11-google-ax-agent-executor.md)

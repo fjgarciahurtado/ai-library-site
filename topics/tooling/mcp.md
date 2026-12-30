@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -296,6 +296,11 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2026-12-30:** [phone-cli](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md)
+  (MIT, a few days old) is a stdio MCP server that drives real iPhones and Android
+  phones. Add it with `claude mcp add phone-cli -- npx -y phone-cli mcp`. It is young and
+  has no releases yet, and one of its commands uninstalls the Claude app from the
+  connected phone, so review commands before an agent runs them.
 - **2026-12-28:** Reference servers
   [v2.10.0](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
   (2026-12-25) fix a token leak through `mcp-server-git` error messages
@@ -346,6 +351,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [phone-cli: control real iPhones and Android phones from the CLI or MCP](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md)
 - [MCP reference servers v2.10.0: git token leak fix, filesystem limits](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)
 - [Claude Code release 2.1.353](../../sources/2026/12/2026-12-21-claude-code-2-1-353.md)

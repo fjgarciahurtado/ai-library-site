@@ -2,7 +2,7 @@
 title: "Tool use (function calling)"
 tags: [tool-use, agents, structured-output]
 related: [agents/agent-patterns, tooling/mcp, tooling/skills]
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-30
 ---
 
 ## Overview
@@ -122,6 +122,10 @@ how LLMs act in the world and the core of every agent.
 
 ## Current state
 
+- **2026-12-30:** Computer use now reaches physical phones through MCP.
+  [phone-cli](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md) lets a
+  coding agent tap through apps on real iPhones (iOS 27+, no Xcode) and Android devices
+  (adb). It joins droidpod and the desktop agents listed under Hosted computer use.
 - **2026-12-22:** Moving to Claude Opus or Sonnet 5.6? Add a handler for the new
   `schema_enforcement_failed` stop reason first (see Strict mode).
 - **2026-12-17:** Computer use is moving fast and mostly in preview or early release:
@@ -150,6 +154,7 @@ how LLMs act in the world and the core of every agent.
 
 ## Sources
 
+- [phone-cli: control real iPhones and Android phones from the CLI or MCP](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md)
 - [Claude Platform release notes: Opus and Sonnet 5.6, thinking titles beta, schema_enforcement_failed (2026-12-21)](../../sources/2026/12/2026-12-22-claude-platform-5-6-thinking-titles.md)
 - [Ollama 0.40.23 and 0.40.24: MolmoWeb2 browser agents, Clef 2, Nemotron 3.5 Decision](../../sources/2026/12/2026-12-18-ollama-molmoweb2-clef-2.md)
 - [localdive: local voice-driven computer use with an MCP server](../../sources/2026/12/2026-12-17-localdive-local-voice-computer-use.md)
