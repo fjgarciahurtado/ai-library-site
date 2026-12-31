@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-31
 ---
 
 ## Overview
@@ -281,6 +281,16 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2026-12-31:** [wondelai/skills](../../sources/2026/12/2026-12-31-wondelai-book-method-skills.md)
+  (MIT, about 4,800 stars) packages 67 skills built on methods from well-known books.
+  Fifteen "metaskills" are multi-phase journeys that keep their state in `docs/`, so
+  they resume across sessions. Install one pack at a time:
+  `/plugin marketplace add wondelai/skills`, then
+  `/plugin install product-strategy@wondelai-skills`. The README's book links carry
+  affiliate tags. Skipped from the trends lists: wet-pixels, shrooms.md, not-just-x, and
+  binkljinokef/anthropics-skills (one- to five-day star spikes, the last apparently a
+  copy of anthropics/skills), plus cinetic and stickman-video-director (video
+  generation, not everyday work).
 - **2026-12-29:** [Pydantic AI 2.85](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)
   (2026-12-28) supports skills from MCP servers via `MCP(include_skills=True)`, so the
   same server skills work in Claude Code and in Python agents.
@@ -322,6 +332,7 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [wondelai/skills: 67 agent skills based on methods from well-known books](../../sources/2026/12/2026-12-31-wondelai-book-method-skills.md)
 - [Pydantic AI v2.85.0: MCP skills as deferred capabilities](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)
 - [Agentic Awesome Skills: catalog of 3,900+ skills with a gh skill installer](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md)
 - [anthropics/skills: claude-api skill updated for Opus and Sonnet 5.6](../../sources/2026/12/2026-12-23-claude-api-skill-5-6-update.md)

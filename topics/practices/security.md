@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 ---
 
 ## Overview
@@ -105,7 +105,11 @@ to limit what the agent can do if it is fooled.
   that their unreleased models found weaknesses in some widely used cryptography. No
   algorithms are named and NIST's post-quantum standards are said to be unaffected; both
   are moving their own systems to post-quantum cryptography in the first half of 2027.
-  From 2026-12-08 Anthropic's
+  The US government statement it follows (ONCD, NSA, and CISA,
+  [2026-12-02](../../sources/2026/12/2026-12-31-us-joint-statement-ai-cryptography.md))
+  also names no algorithms. It judges the findings "not an immediate and widespread
+  threat" and ties the response to the faster post-quantum migration ordered by
+  Executive Order 14412 (June 2026). From 2026-12-08 Anthropic's
   [Usage Policy](../../sources/2026/12/2026-12-09-anthropic-cryptanalysis-usage-policy.md)
   prohibits using Claude to develop new attacks on widely used cryptography, enforced by
   safeguards on Opus 5.5, Fable 5.2, and Mythos 5.2 for all customers (Cyber
@@ -300,6 +304,15 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2026-12-31:** Google reported that an outside attacker broke into a standalone
+  Gemini testing environment on 2026-12-24 and 2026-12-25, through an employee
+  credential, and took "copies of code" from Gemini 4 Hydrogen and Carbon
+  ([2026-12-29](../../sources/2026/12/2026-12-31-google-gemini-testing-env-exfiltration.md)).
+  Google says no customer or training data was touched and gives no detection details.
+  It does not say whether weights were taken. It is the first public report of a lab's
+  production-model material being stolen, and the way in was ordinary credential abuse.
+  Gap fill: the US government statement of 2026-12-02 on AI cryptanalysis is now in the
+  library (see Key concepts and Open questions).
 - **2026-12-28:** Three items. GitHub secret scanning now detects Anthropic OAuth
   access, refresh, and client-secret tokens, and push protection blocks them by default
   ([2026-12-26](../../sources/2026/12/2026-12-28-github-secret-scanning-anthropic-oauth.md);
@@ -351,11 +364,23 @@ to limit what the agent can do if it is fooled.
 - How did Wikimedia attribute the agent activity to OpenAI, and will OpenAI publish an
   account of it? Only Wikimedia's post and secondary commentary are available so far.
 - Which cryptography did Anthropic's and OpenAI's models weaken, and when will details be
-  disclosed? The joint statement (2026-12-05) names no algorithms and gives no timeline;
-  the US government announcement of 2026-12-02 it refers to is not yet in this library.
+  disclosed? The joint statement (2026-12-05) names no algorithms and gives no timeline.
+  Checked 2026-12-31: the US government statement of 2026-12-02 it refers to
+  ([source](../../sources/2026/12/2026-12-31-us-joint-statement-ai-cryptography.md))
+  names none either. A later "USG Follow-Up Joint Statement on Post-Quantum
+  Cryptography" (nsa.gov press release 4687735, date unknown) reportedly lists DSA,
+  deprecated Diffie-Hellman groups, pairing-based cryptography, and most prime-field
+  elliptic curves other than P-384 and P-521 as priorities for migration. That comes
+  from a search-engine summary only: nsa.gov returned 403, so it is unconfirmed and not
+  yet a source note.
+- What did the attacker take from Google's Gemini testing environment on 2026-12-24 and
+  2026-12-25? Google's post says "copies of code" and does not say whether model weights
+  were included (as of 2026-12-31).
 
 ## Sources
 
+- [Unauthorized exfiltration from a testing environment (Google)](../../sources/2026/12/2026-12-31-google-gemini-testing-env-exfiltration.md)
+- [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (ONCD, NSA, CISA)](../../sources/2026/12/2026-12-31-us-joint-statement-ai-cryptography.md)
 - [Secret scanning adds Anthropic and Baseten detectors](../../sources/2026/12/2026-12-28-github-secret-scanning-anthropic-oauth.md)
 - [Dedicated cryptanalysis safeguards for Gemini](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
 - [MCP reference servers v2.10.0: git token leak fix, filesystem limits](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)

@@ -2,7 +2,7 @@
 title: "Agent patterns"
 tags: [agents, multi-agent, tool-use]
 related: [agents/tool-use, agents/memory, tooling/coding-agents, frameworks/landscape]
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 ## Overview
@@ -69,6 +69,11 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Current state
 
+- **2026-12-31:** [lease-please](../../sources/2026/12/2026-12-31-lease-please-agent-resource-leases.md)
+  adds a coordination primitive for parallel agents on one machine: named, expiring
+  leases on shared resources (for example `port:3000`), taken through agent hooks.
+  Worktrees isolate files, and leases cover what worktrees cannot, such as ports,
+  databases, and dev servers. It is advisory ("an agreement, not a lock"), not enforced.
 - **2026-12-30:** [Paperclip](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
   (MIT) puts a management layer above existing coding agents (Claude Code, Codex,
   Cursor, Gemini CLI). It has an org chart, task assignment, budgets, approval rules,
@@ -104,6 +109,7 @@ cannot be predicted. For predictable tasks, a fixed workflow is cheaper and more
 
 ## Sources
 
+- [lease-please: let coding agents take turns on shared resources](../../sources/2026/12/2026-12-31-lease-please-agent-resource-leases.md)
 - [Paperclip: open-source orchestration for teams of AI agents](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
 - [A Sonnet for Another Machine: surprising agent behaviour in EIM-1](../../sources/2026/12/2026-12-24-openai-eim1-agent-behavior-report.md)
 - [Projects can now message each other (beta)](../../sources/2026/12/2026-12-23-claude-projects-message-each-other.md)

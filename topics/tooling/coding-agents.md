@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 ## Overview
@@ -578,6 +578,15 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2026-12-31:** The lull continues: still no releases from Claude Code (2.1.358),
+  Codex (alphas only), Gemini CLI (latest stable v0.74.1; only nightlies since), VS Code
+  (1.151), or the Agent SDKs, and Ollama 0.41.0 is still at rc1. New in the library:
+  [lease-please](../../sources/2026/12/2026-12-31-lease-please-agent-resource-leases.md)
+  (MIT), a plugin for Claude Code, Codex, Pi, and OpenCode. Parallel agents take named
+  leases on ports and dev servers, so they wait for each other instead of colliding.
+  Install it with `claude plugin marketplace add andykog/lease-please`, then
+  `claude plugin install lease-please@andykog`. It is young (35 stars) and can stop
+  processes, so try it on a non-critical machine first.
 - **2026-12-30:** Still in the holiday lull. There have been no releases since
   2026-12-25 from Claude Code (2.1.358), Codex (alphas only), Gemini CLI, or VS Code
   (1.151). New in the library:
@@ -633,6 +642,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [lease-please: let coding agents take turns on shared resources](../../sources/2026/12/2026-12-31-lease-please-agent-resource-leases.md)
 - [Paperclip: open-source orchestration for teams of AI agents](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
 - [Automations cron trigger and more in Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)
 - [Ollama 0.40.26-rc1: native coding agent in `ollama run -x`](../../sources/2026/12/2026-12-24-ollama-native-agent-runtime.md)

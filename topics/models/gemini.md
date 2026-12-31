@@ -2,7 +2,7 @@
 title: "Gemini (Google)"
 tags: [google, llm, multimodal]
 related: [models/claude, models/gpt, models/open-weight]
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 ---
 
 ## Overview
@@ -236,6 +236,11 @@ which Google had called the default for everyday coding and agent work (Neon gui
 
 ## Current state
 
+- **2026-12-31:** Google disclosed that an attacker took "copies of code" from versions
+  of Gemini 4 Hydrogen and Carbon in a standalone testing environment on 2026-12-24 and
+  2026-12-25 ([2026-12-29](../../sources/2026/12/2026-12-31-google-gemini-testing-env-exfiltration.md)).
+  Google says products are unaffected and no customer data was accessed, but does not
+  say whether weights were included. See [security](../practices/security.md).
 - **2026-12-28:** Google DeepMind began rolling out
   [cryptanalysis safeguards](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
   on Carbon and Neon (2026-12-27) and will name the topic in the Prohibited Use Policy.
@@ -302,6 +307,7 @@ which Google had called the default for everyday coding and agent work (Neon gui
 
 ## Sources
 
+- [Unauthorized exfiltration from a testing environment (Google)](../../sources/2026/12/2026-12-31-google-gemini-testing-env-exfiltration.md)
 - [Dedicated cryptanalysis safeguards for Gemini](../../sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards.md)
 - [Gemini Helium generally available, with robotics plugins for Antigravity](../../sources/2026/12/2026-12-21-gemini-helium-ga.md)
 - [Gemini API changelog: gemini-live-1 GA and gemini-live-duplex-1 (2026-12-16)](../../sources/2026/12/2026-12-17-gemini-live-1-ga-duplex.md)
