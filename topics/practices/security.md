@@ -2,7 +2,7 @@
 title: "Security for LLM apps and agents"
 tags: [security, safety, agents, mcp]
 related: [tooling/mcp, tooling/skills, tooling/coding-agents, agents/tool-use]
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -304,6 +304,17 @@ to limit what the agent can do if it is fooled.
 
 ## Current state
 
+- **2027-01-01:** The US government's
+  [follow-up statement of 2026-12-30](../../sources/2027/01/2027-01-01-usg-follow-up-pqc-statement.md)
+  (ODNI, ONCD, NSA, CISA, and NIST) names the algorithms weakened by AI-found
+  mathematics. DSA, deprecated Diffie-Hellman groups (IKE 22–24), and pairing-based
+  curves should be replaced immediately. Prime-field elliptic curves other than P-384
+  and P-521, including P-256 ECDH and ECDSA and Ed25519, should be replaced quickly.
+  There are no dates. For developers: plan to move SSH keys, JWT signing, and code
+  signing off Ed25519 and P-256. The statement points to the algorithms in NIST's
+  revised guidelines as the interim target. Also new: [unkernel](../../sources/2027/01/2027-01-01-unkernel-linux-kernel-in-webassembly.md),
+  a Linux-in-WebAssembly that could serve as a light local sandbox for agents. Its
+  isolation is unreviewed.
 - **2026-12-31:** Google reported that an outside attacker broke into a standalone
   Gemini testing environment on 2026-12-24 and 2026-12-25, through an employee
   credential, and took "copies of code" from Gemini 4 Hydrogen and Carbon
@@ -367,18 +378,20 @@ to limit what the agent can do if it is fooled.
   disclosed? The joint statement (2026-12-05) names no algorithms and gives no timeline.
   Checked 2026-12-31: the US government statement of 2026-12-02 it refers to
   ([source](../../sources/2026/12/2026-12-31-us-joint-statement-ai-cryptography.md))
-  names none either. A later "USG Follow-Up Joint Statement on Post-Quantum
-  Cryptography" (nsa.gov press release 4687735, date unknown) reportedly lists DSA,
-  deprecated Diffie-Hellman groups, pairing-based cryptography, and most prime-field
-  elliptic curves other than P-384 and P-521 as priorities for migration. That comes
-  from a search-engine summary only: nsa.gov returned 403, so it is unconfirmed and not
-  yet a source note.
+  names none either. Largely answered 2027-01-01: the
+  [follow-up statement of 2026-12-30](../../sources/2027/01/2027-01-01-usg-follow-up-pqc-statement.md),
+  read on NIST's site, confirms the list: DSA, deprecated DH groups, pairing-based
+  curves, and prime-field curves other than P-384 and P-521. Still open: what the
+  underlying "mathematical discoveries" are, whether P-384 and P-521 are safe or only
+  lower priority, and any migration deadlines. The statement gives none.
 - What did the attacker take from Google's Gemini testing environment on 2026-12-24 and
   2026-12-25? Google's post says "copies of code" and does not say whether model weights
   were included (as of 2026-12-31).
 
 ## Sources
 
+- [USG Follow-Up Joint Statement on Post Quantum Cryptography](../../sources/2027/01/2027-01-01-usg-follow-up-pqc-statement.md)
+- [unkernel: a real Linux kernel compiled to WebAssembly](../../sources/2027/01/2027-01-01-unkernel-linux-kernel-in-webassembly.md)
 - [Unauthorized exfiltration from a testing environment (Google)](../../sources/2026/12/2026-12-31-google-gemini-testing-env-exfiltration.md)
 - [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (ONCD, NSA, CISA)](../../sources/2026/12/2026-12-31-us-joint-statement-ai-cryptography.md)
 - [Secret scanning adds Anthropic and Baseten detectors](../../sources/2026/12/2026-12-28-github-secret-scanning-anthropic-oauth.md)

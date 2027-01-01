@@ -2,7 +2,7 @@
 title: "Large language models"
 tags: [llm, training]
 related: [fundamentals/transformers, fundamentals/tokens-and-context, fundamentals/training-and-fine-tuning, fundamentals/reasoning-models]
-last_reviewed: 2026-12-20
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -45,8 +45,18 @@ can "think" before answering (see [reasoning models](reasoning-models.md)).
 
 ## Current state
 
-- **2026-12-20:** Frontier families are Claude (Anthropic; Fable 5.2, Opus 5.5, Sonnet
-  5.5, Haiku 5.5), GPT-6 (OpenAI; [6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
+- **2027-01-01:** A fourth lab reached the frontier tier:
+  [Grok 5](../../sources/2027/01/2027-01-01-grok-5-beta-announcement.md) (SpaceX Super
+  Intelligence, beta since 2026-12-31, access by request) scores 60 on Artificial
+  Analysis's Intelligence Index v5.1.1, against Gemini 4 Neon 59, GPT-6.3 Astra 61, and
+  Claude Opus 5.6 65 (figures as shown on SpaceX's announcement). It is a
+  1.8T-parameter looped transformer. The API costs $2 / $6 per million input / output
+  tokens, with 50% off during the beta. The same day River released the 2.66T open-weight
+  base model [River-1-Base](../../sources/2027/01/2027-01-01-river-1-base-open-weights.md)
+  (see [open-weight models](../models/open-weight.md)).
+- **2026-12-20:** Frontier families are Claude (Anthropic; Fable 5.2, Opus 5.6 and Sonnet
+  5.6 since [2026-12-21](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md),
+  Haiku 5.5), GPT-6 (OpenAI; [6.3 Astra](../../sources/2026/12/2026-12-14-gpt-6-3-astra.md)
   since 2026-12-11, [6.2 Sol](../../sources/2026/11/2026-11-18-gpt-6-2-astra-sol.md),
   6.1 Terra, Luna), and Gemini (Google; Gemini 4 Carbon, Neon, and Hydrogen; Argon
   routes to Carbon since 2026-12-15). About 1M-token context windows are standard at
@@ -68,8 +78,15 @@ can "think" before answering (see [reasoning models](reasoning-models.md)).
 
 - How far will scaling post-training and test-time compute keep improving results?
 - How to make models reliably say "I don't know" instead of guessing.
+- Grok 5 (2026-12-31): what are its standard context length and active parameter count,
+  and will independent tests confirm the self-reported coding benchmarks? The promised
+  model card was not yet published on 2027-01-01.
 
 ## Sources
+
+- [Grok 5 (SpaceX Super Intelligence)](../../sources/2027/01/2027-01-01-grok-5-beta-announcement.md)
+- [River-1-Base: a 2.66T-parameter open-weight base model (River)](../../sources/2027/01/2027-01-01-river-1-base-open-weights.md)
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](../../sources/2026/12/2026-12-22-claude-opus-sonnet-5-6.md)
 
 - [Attention Is All You Need](../../sources/2026/10/2026-10-04-attention-is-all-you-need.md)
 - [InstructGPT: training with human feedback](../../sources/2026/10/2026-10-04-instructgpt-rlhf.md)

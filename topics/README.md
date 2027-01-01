@@ -7,7 +7,7 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 ## Fundamentals
 
 - [Embeddings](fundamentals/embeddings.md) (reviewed 2026-12-01)
-- [Large language models](fundamentals/llms.md) (reviewed 2026-12-20)
+- [Large language models](fundamentals/llms.md) (reviewed 2027-01-01)
 - [Reasoning models and extended thinking](fundamentals/reasoning-models.md) (reviewed 2026-12-14)
 - [Retrieval-augmented generation (RAG)](fundamentals/rag.md) (reviewed 2026-12-28)
 - [Tokens and context windows](fundamentals/tokens-and-context.md) (reviewed 2026-12-20)
@@ -19,7 +19,7 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Claude (Anthropic)](models/claude.md) (reviewed 2026-12-30)
 - [GPT (OpenAI)](models/gpt.md) (reviewed 2026-12-27)
 - [Gemini (Google)](models/gemini.md) (reviewed 2026-12-31)
-- [Open-weight models](models/open-weight.md) (reviewed 2026-12-29)
+- [Open-weight models](models/open-weight.md) (reviewed 2027-01-01)
 
 ## Agents
 
@@ -29,9 +29,9 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 
 ## Tooling
 
-- [Agent skills](tooling/skills.md) (reviewed 2026-12-31)
-- [Coding agents](tooling/coding-agents.md) (reviewed 2026-12-31)
-- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2026-12-30)
+- [Agent skills](tooling/skills.md) (reviewed 2027-01-01)
+- [Coding agents](tooling/coding-agents.md) (reviewed 2027-01-01)
+- [Model Context Protocol (MCP)](tooling/mcp.md) (reviewed 2027-01-01)
 
 ## Frameworks
 
@@ -42,4 +42,4 @@ Long-lived knowledge pages, kept current. Each page cites the source notes it dr
 - [Cost and caching](practices/cost-and-caching.md) (reviewed 2026-12-27)
 - [Evaluating LLM applications](practices/evals.md) (reviewed 2026-12-15)
 - [Prompting and context engineering](practices/prompting.md) (reviewed 2026-12-13)
-- [Security for LLM apps and agents](practices/security.md) (reviewed 2026-12-31)
+- [Security for LLM apps and agents](practices/security.md) (reviewed 2027-01-01)

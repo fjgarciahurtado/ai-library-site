@@ -2,7 +2,7 @@
 title: "Coding agents"
 tags: [coding-agents, agents, cli, ide]
 related: [agents/agent-patterns, tooling/skills, tooling/mcp, practices/security]
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -578,6 +578,15 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Current state
 
+- **2027-01-01:** Still no releases from Claude Code (2.1.358), Codex (alphas only),
+  Gemini CLI (stable v0.74.1, preview v0.75.0-preview.1), VS Code (1.151), or the Agent
+  SDKs. Ollama 0.41.0 reached rc2 (a small fix). New in the library:
+  [unkernel](../../sources/2027/01/2027-01-01-unkernel-linux-kernel-in-webassembly.md),
+  a real Linux kernel compiled to WebAssembly that boots Alpine or Debian in under a
+  second. Try it with `npx unkernel --mount .:/work`. Its images include `claude` and
+  `opencode` shims, and the SDK can allow-list outbound network traffic. That makes it a
+  possible lightweight local sandbox for agents without Docker, but its isolation has not
+  been independently reviewed (see [security](../practices/security.md)).
 - **2026-12-31:** The lull continues: still no releases from Claude Code (2.1.358),
   Codex (alphas only), Gemini CLI (latest stable v0.74.1; only nightlies since), VS Code
   (1.151), or the Agent SDKs, and Ollama 0.41.0 is still at rc1. New in the library:
@@ -642,6 +651,7 @@ that open pull requests by themselves. In 2026 they are the most widely used kin
 
 ## Sources
 
+- [unkernel: a real Linux kernel compiled to WebAssembly](../../sources/2027/01/2027-01-01-unkernel-linux-kernel-in-webassembly.md)
 - [lease-please: let coding agents take turns on shared resources](../../sources/2026/12/2026-12-31-lease-please-agent-resource-leases.md)
 - [Paperclip: open-source orchestration for teams of AI agents](../../sources/2026/12/2026-12-30-paperclip-agent-team-orchestration.md)
 - [Automations cron trigger and more in Copilot for JetBrains](../../sources/2026/12/2026-12-25-copilot-jetbrains-cron-automations.md)

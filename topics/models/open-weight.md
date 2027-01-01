@@ -2,7 +2,7 @@
 title: "Open-weight models"
 tags: [open-source, llm, deployment, fine-tuning]
 related: [fundamentals/training-and-fine-tuning, practices/cost-and-caching]
-last_reviewed: 2026-12-29
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -254,6 +254,16 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Current state
 
+- **2027-01-01:** [River-1-Base](../../sources/2027/01/2027-01-01-river-1-base-open-weights.md)
+  (River, 2026-12-31) is the largest open-weight model in the library: 2.66T total and
+  52.8B active parameters (MoE, 1,536 experts, top-16), with 1M-token native context. It
+  is a base model only, not instruction-tuned. The River Open Model License allows
+  commercial use and distillation but requires "River" in the names of distributed
+  derivatives. The weights are 5.32 TB in BF16, with vLLM and SGLang instructions, and
+  there is no hosted inference API yet. River reports beating DeepSeek-V4-Pro-Base on
+  SWE-bench Verified (function-level), MATH, and GPQA Diamond, and losing on SimpleQA and
+  TriviaQA. It estimates the training cost at about $7.5M. None of this is independently
+  checked yet.
 - **2026-12-29:** New in the library: [Ling-3.3-flash](../../sources/2026/12/2026-12-29-ling-3-3-flash-model-card.md)
   (Ant Group, 560B / 25B, MIT, 1M context, around 2026-12-25). The
   [Qwen4-35B-A3B card](../../sources/2026/12/2026-12-29-qwen4-35b-a3b-model-card.md)
@@ -313,6 +323,10 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 - Mistral 5 licence: does the $1B revenue limit carry over to the final (non-preview)
   release? The full licence text was not read on 2026-12-29, only the model card's
   summary.
+- River-1-Base (2026-12-31): what does the full River Open Model License text say
+  beyond River's summary (for example about acceptable use or revenue limits)? Will
+  independent evaluations confirm River's benchmark table? Not read or available on
+  2027-01-01.
 - Did Llama 4 Behemoth ever ship? No primary source has been found.
 - Did Alibaba's Qwen 3.7 Max (May 2026) ship as API-only, without weights? Only a
   secondary report says so (noted 2026-10-04); no primary source has been found.
@@ -339,6 +353,7 @@ half of those. See [cost and caching](../practices/cost-and-caching.md).
 
 ## Sources
 
+- [River-1-Base: a 2.66T-parameter open-weight base model (River)](../../sources/2027/01/2027-01-01-river-1-base-open-weights.md)
 - [Ling-3.3-flash model card (inclusionAI, Ant Group)](../../sources/2026/12/2026-12-29-ling-3-3-flash-model-card.md)
 - [Qwen4-35B-A3B model card](../../sources/2026/12/2026-12-29-qwen4-35b-a3b-model-card.md)
 - [Mistral 5 Flash and Nano Preview weights on Hugging Face (NemoChonk)](../../sources/2026/12/2026-12-29-mistral-5-nemochonk-weights.md)

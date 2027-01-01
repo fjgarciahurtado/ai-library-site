@@ -2,7 +2,7 @@
 title: "Model Context Protocol (MCP)"
 tags: [mcp, tool-use, security]
 related: [agents/tool-use, tooling/skills, practices/security]
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -296,6 +296,16 @@ the de facto standard, with official SDKs in many languages.
 
 ## Current state
 
+- **2027-01-01:** [picgrep](../../sources/2027/01/2027-01-01-picgrep-local-image-search-mcp.md)
+  (MIT, Rust, a few days old) searches local image folders by objects, OCR text, CLIP
+  similarity, and near-duplicates, and serves 9 MCP tools. Install the binary with brew
+  or `cargo binstall picgrep-cli`, then add
+  `{"mcpServers": {"picgrep": {"command": "picgrep", "args": ["mcp"]}}}`, or use the
+  Claude Code plugin (`/plugin install picgrep --marketplace sunmodza/picgrep`). Its
+  `picgrep_install` and `picgrep_add_pack` tools download models, so consider denying
+  them. Also seen but not added: NHTanvir/awesome-remote-mcp-servers, a CC0 list of 138
+  hosted MCP endpoints with transport and auth for each (vendor-submitted, a few days
+  old). No releases from the MCP spec, reference servers, or blog since 2026-12-25.
 - **2026-12-30:** [phone-cli](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md)
   (MIT, a few days old) is a stdio MCP server that drives real iPhones and Android
   phones. Add it with `claude mcp add phone-cli -- npx -y phone-cli mcp`. It is young and
@@ -351,6 +361,7 @@ the de facto standard, with official SDKs in many languages.
 
 ## Sources
 
+- [picgrep: grep for local images, with an MCP server and agent skill](../../sources/2027/01/2027-01-01-picgrep-local-image-search-mcp.md)
 - [phone-cli: control real iPhones and Android phones from the CLI or MCP](../../sources/2026/12/2026-12-30-phone-cli-phone-control-mcp.md)
 - [MCP reference servers v2.10.0: git token leak fix, filesystem limits](../../sources/2026/12/2026-12-28-mcp-reference-servers-v2-10.md)
 - [Skills from MCP servers are now generally available](../../sources/2026/12/2026-12-23-skills-from-mcp-servers-ga.md)

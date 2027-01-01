@@ -2,7 +2,7 @@
 title: "Agent skills"
 tags: [skills, agents, anthropic]
 related: [tooling/mcp, agents/tool-use, tooling/coding-agents]
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 ---
 
 ## Overview
@@ -281,6 +281,18 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Current state
 
+- **2027-01-01:** [elemental-agent-skills](../../sources/2027/01/2027-01-01-elemental-agent-skills-principles-goals-research.md)
+  (MIT) has three skills that give an agent written project files to check decisions
+  against: `PRINCIPLES.md`, `GOALS.md` (metric, baseline, target, guardrail), and
+  experiment verdicts in `docs/research/`. Install it with
+  `/plugin marketplace add frankchu91/elemental-agent-skills`, then
+  `/plugin install elemental@elemental-agent-skills`. It is four days old, and its
+  evaluation is the author's own. [picgrep](../../sources/2027/01/2027-01-01-picgrep-local-image-search-mcp.md)
+  also ships as a cross-agent skill (`npx skills add sunmodza/picgrep`; see
+  [MCP](mcp.md)). No commits to anthropics/skills since 2026-12-22 or to
+  claude-plugins-official since 2026-12-18. Skipped from the trends lists: career-ops
+  and marketingskills (not everyday engineering work), no-slop and Core-Caffe (too new,
+  under 20 stars), and tvckit and rolldot (video production).
 - **2026-12-31:** [wondelai/skills](../../sources/2026/12/2026-12-31-wondelai-book-method-skills.md)
   (MIT, about 4,800 stars) packages 67 skills built on methods from well-known books.
   Fifteen "metaskills" are multi-phase journeys that keep their state in `docs/`, so
@@ -332,6 +344,8 @@ then loads the rest. Skills package *know-how*; [MCP](mcp.md) provides *connecti
 
 ## Sources
 
+- [elemental-agent-skills: principles, goals, and empirical-research skills](../../sources/2027/01/2027-01-01-elemental-agent-skills-principles-goals-research.md)
+- [picgrep: grep for local images, with an MCP server and agent skill](../../sources/2027/01/2027-01-01-picgrep-local-image-search-mcp.md)
 - [wondelai/skills: 67 agent skills based on methods from well-known books](../../sources/2026/12/2026-12-31-wondelai-book-method-skills.md)
 - [Pydantic AI v2.85.0: MCP skills as deferred capabilities](../../sources/2026/12/2026-12-29-pydantic-ai-2-85.md)
 - [Agentic Awesome Skills: catalog of 3,900+ skills with a gh skill installer](../../sources/2026/12/2026-12-24-agentic-awesome-skills-catalog.md)
